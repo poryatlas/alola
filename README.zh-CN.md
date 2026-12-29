@@ -1,15 +1,20 @@
-<p align="center">
-  <img src="assets/alola-sun.svg" width="64" height="64" alt="日 · 朱日下的红发双子">
-  <img src="assets/alola-moon.svg" width="64" height="64" alt="月 · 满月下的蓝发双子">
-</p>
-
-# Alola
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-moon.webp">
+    <img src="assets/banner-sun.webp" width="100%" alt="Alola · 染坊前的折扇舞，日光或月色照亮山谷">
+  </picture>
+</h1>
 
 [English](README.md) · **简体中文**
 
-为 Neovim、T3 Code 和 Pi 设计的日月双色主题。Sun 用暖纸衬墨色，Moon 用深靛衬月白。切换工具时，函数、字符串和代码增删沿用相同的颜色含义。
+**设计预览** · Neovim、T3 Code 和 Pi 的日月配色。
 
-**目前处于设计预览阶段。** 可以审阅配色和规划，尚无可安装的主题或发布版本。
+两套色表，同一段 Lua 代码。主题尚未开放安装。
+
+<p align="center">
+  <a href="docs/PALETTE.zh-CN.md"><img src="assets/sample-sun.svg" width="388" alt="Sun · 暖纸背景、墨蓝文字与朱红焦点的代码和差异试色"></a>
+  <a href="docs/PALETTE.zh-CN.md"><img src="assets/sample-moon.svg" width="388" alt="Moon · 深靛背景、月白文字与浅蓝焦点的代码和差异试色"></a>
+</p>
 
 | 外观 | 背景 | 正文 | 焦点 | 色值 |
 | --- | --- | --- | --- | --- |
@@ -18,7 +23,7 @@
 
 ## 审阅设计
 
-先读[配色说明](docs/PALETTE.zh-CN.md)，用同一段代码和一行改动对比两套配色。重点看选中、新增和删除三种状态能否分辨。用 Markdown 阅读器即可查看，不会改动任何应用设置。
+先读[配色说明](docs/PALETTE.zh-CN.md)，用同一段代码和一行改动对比两套配色。重点看当前行、新增行和删除行能否分辨。用 Markdown 阅读器即可查看，不会改动任何应用设置。
 
 [设计说明](docs/DESIGN.zh-CN.md)介绍三端如何共用一套色表、各自独立使用。[路线图](docs/ROADMAP.zh-CN.md)从独立的 Neovim 插件开始，随后适配 T3 Code 和 Pi。终端底色会影响 Pi 的实际观感。
 

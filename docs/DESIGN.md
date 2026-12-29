@@ -10,7 +10,7 @@ When you edit Lua in Neovim and review the same change in T3 Code or Pi Coding A
 
 ## What carries across tools
 
-The name recalls the Alola region in *Pokémon Sun and Moon*. The [Sun](../assets/alola-sun.svg) and [Moon](../assets/alola-moon.svg) emblems each show one of the *Fate/Grand Order* twins in a woodblock print style. Keep the portraits and texture in the artwork so that code sits on a flat background. See the [artwork credits](credits.md).
+The name recalls the Alola region in *Pokémon Sun and Moon*. A five-color folding fan identifies both [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg). The two dancers take turns on the same stage at a hillside dye studio. Keep the figures and print texture in the landscape. The code sits on a flat background. See the [artwork credits](credits.md).
 
 The [Sun palette](../palette/sun.json) and [Moon palette](../palette/moon.json) give the same roles different values. Functions stay blue, strings teal, keywords plum and numbers amber. Focus moves from vermilion to pale blue. Preserve the host's `+` and `−` signs, warning symbols and status labels so color alone never has to explain a change or failure.
 

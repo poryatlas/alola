@@ -2,9 +2,15 @@
 
 [README](../README.md) · [Palette guide](PALETTE.md)
 
-## Project emblems
+## Folding fan and dye studio
 
-The [Sun](../assets/alola-sun.svg) and [Moon](../assets/alola-moon.svg) SVGs are the editable originals. Display them side by side at 64 px in both READMEs. For a future Pory Atlas listing, test a single 52 px seal on each background. The paper rim, indigo stroke and viewBox follow the [Pory Atlas emblem series](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/docs/ARTWORK.md).
+The [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems are editable SVGs drawn for a 52 px project slot. Their five paper panels echo dye samples. The disks, tassels and carved valley shapes distinguish the two versions. [The renderer](../scripts/render-samples.mjs) embeds the fan paths and applies both palettes to the [Lua example](PALETTE.md). The resulting SVGs are color studies. Client screenshots await implementation.
+
+The [sunrise](../assets/banner-sun.webp) and [moonlit](../assets/banner-moon.webp) prints are original 2172 × 724 compositions. The built-in image generation tool used the unlettered background of the Pory Atlas [Azalea banner](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/assets/banners/azalea.png) as a style reference for Sun, then used Sun as the reference for Moon. The hair ribbons recall the earlier portraits. The Pory Atlas outline lettering and new fan seal were set separately and both scenes exported to WebP. See the [plate prompts](art-prompts.md).
+
+## Earlier portrait studies
+
+The [Sun](../assets/alola-sun.svg) and [Moon](../assets/alola-moon.svg) SVGs are the editable originals. The initial READMEs showed them together at 64 px. They remain as references for the character design. The paper rim, indigo stroke and viewBox follow the [Pory Atlas emblem series](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/docs/ARTWORK.md).
 
 The portraits are fan interpretations of the Fate/Grand Order twins in the maintainer's avatar. [Event artwork](https://news.fate-go.jp/2026/08/11th_anniversary_fes/) and the [paired illustration](https://static.atlasacademy.io/JP/CharaGraph/9312240/9312240a.png) informed the hairstyle and collars. The name Alola refers to the setting of [Pokémon Sun and Moon](https://www.pokemon.com/uk/pokemon-news/take-a-different-kind-of-alola-island-challenge-with-the-alola-region-quiz).
 
