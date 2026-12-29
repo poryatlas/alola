@@ -15,7 +15,18 @@
 
 ## Compare both appearances
 
-Use the same example in each preview. The Markdown viewer applies its own highlighting here.
+Both studies below use the palette files. Open the [README](../README.md) to compare individual Neovim scenes. Your Markdown viewer colors the code blocks.
+
+<p align="center">
+  <img src="../assets/sample-sun.svg" width="388" alt="Sun · Lua and a one-line diff">
+  <img src="../assets/sample-moon.svg" width="388" alt="Moon · Lua and a one-line diff">
+</p>
+
+| Role | [Sun](../palette/sun.json) | [Moon](../palette/moon.json) |
+| --- | --- | --- |
+| Background | `#FAF7EF` | `#0A1F30` |
+| Text | `#112F47` | `#FBECD3` |
+| Focus | `#A83820` | `#A8C4FF` |
 
 ```lua
 -- Read the editor's appearance
@@ -44,4 +55,4 @@ For this design, aim for at least 7∶1 for body text and 4.5∶1 for secondary 
 | Added line | 5.68∶1 | 7.51∶1 |
 | Removed line | 5.95∶1 | 6.35∶1 |
 
-These calculations assume opaque fills. Recheck real terminal backgrounds, selections and 256-color fallbacks before release. Search, diagnostics, tool states and terminal ANSI mappings are still open design work.
+These calculations assume opaque fills. Recheck real terminal backgrounds, selections and 256-color fallbacks before release. The [Neovim proposal](NEOVIM.md) covers search and diagnostics. Tool states and terminal ANSI mappings remain open.

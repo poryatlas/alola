@@ -1,11 +1,14 @@
 // Reads actual JSON role values. Pass a palette directory as the first argument.
-import {readFileSync as read,writeFileSync as write} from 'node:fs'
+import {mkdirSync,readFileSync as read,writeFileSync as write} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {neovimScenes} from './neovim-scenes.mjs'
+
 const base=fileURLToPath(new URL('../',import.meta.url))
 const dir=process.argv[2]||resolve(base,'palette')
-// Validate both palettes and read both fans before replacing either study.
-const samples = ['sun','moon'].map(id => {
+const gallery=resolve(base,'assets','neovim')
+// Prepare the entire gallery before writing any files.
+const samples = ['sun','moon'].flatMap(id => {
  const p=JSON.parse(read(resolve(dir,id+'.json'),'utf8'))
  const roles='canvas panel row ink muted accent keyword fn str number add remove plus minus line'.split(' ')
  for (const role of roles) {
@@ -43,6 +46,11 @@ ${code.map((t,i)=>line(75+20*i,t.trimStart(),p.ink,17+(t.length-t.trimStart().le
 ${line(225,'− local name = theme("dark")',p.remove)}
 ${line(249,'+ local name = theme(vim.o.background)',p.add)}
 </g></svg>\n`
- return [resolve(base,'assets','sample-'+id+'.svg'), svg]
+ const scenes=Object.entries(neovimScenes(p,label,icon))
+ return [
+  [resolve(base,'assets','sample-'+id+'.svg'),svg],
+  ...scenes.map(([name,study]) => [resolve(gallery,name+'-'+id+'.svg'),study]),
+ ]
 })
+mkdirSync(gallery,{recursive:true})
 for (const [file, svg] of samples) write(file, svg)

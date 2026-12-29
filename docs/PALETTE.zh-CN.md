@@ -15,7 +15,18 @@
 
 ## 对比两种外观
 
-在两种配色下查看同一个示例。本页的代码高亮由 Markdown 阅读器提供。
+下方的试色图由两份色表生成。[项目首页](../README.zh-CN.md)可以逐项展开 Neovim 场景。代码块的高亮由 Markdown 阅读器决定。
+
+<p align="center">
+  <img src="../assets/sample-sun.svg" width="388" alt="Sun · 同一段 Lua 和一行改动的配色">
+  <img src="../assets/sample-moon.svg" width="388" alt="Moon · 同一段 Lua 和一行改动的配色">
+</p>
+
+| 角色 | [Sun](../palette/sun.json) | [Moon](../palette/moon.json) |
+| --- | --- | --- |
+| 背景 | `#FAF7EF` | `#0A1F30` |
+| 正文 | `#112F47` | `#FBECD3` |
+| 焦点 | `#A83820` | `#A8C4FF` |
 
 ```lua
 -- Read the editor's appearance
@@ -44,4 +55,4 @@ local name = theme(vim.o.background)
 | 新增行 | 5.68∶1 | 7.51∶1 |
 | 删除行 | 5.95∶1 | 6.35∶1 |
 
-上表使用不透明色值计算。发布前还需在真实终端底色、选区和 256 色环境下复查。搜索、诊断、工具状态及终端 ANSI 色的映射仍待设计。
+上表使用不透明色值计算。发布前还需在真实终端底色、选区和 256 色环境下复查。[Neovim 提案](NEOVIM.zh-CN.md)列出了搜索和诊断的映射。工具状态和终端 ANSI 色仍待设计。
