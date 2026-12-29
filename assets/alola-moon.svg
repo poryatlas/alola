@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" fill="#102f4b" stroke-linejoin="round" stroke-linecap="round" role="img">
+  <title>Alola Moon · A blue-haired twin under the moon</title>
+  <defs>
+    <clipPath id="moon-sky"><circle cx="128" cy="128" r="118"/></clipPath>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#102f4b"/><stop offset=".72" stop-color="#427893"/></linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="126" fill="#fff1d5"/>
+  <circle cx="128" cy="128" r="121" fill="none" stroke="#102f4b" stroke-width="6"/>
+  <g clip-path="url(#moon-sky)">
+    <path fill="url(#dusk)" d="M0 0h256v256H0z"/>
+    <circle cx="66" cy="61" r="20" fill="#fff1d5"/>
+    <path d="M119 19Q120 31 130 33Q120 35 119 47Q117 35 108 33Q117 31 119 19M98 35Q99 43 106 45Q99 46 98 53Q97 46 90 45Q97 43 98 35" fill="#ffcb64"/>
+    <path d="M-2 93H47q19 0 5 5t13 1h12q-7 6-34 6-15 0-6-6H-2ZM132 48q4-5 27-6 13 0 3-4t24-4h47v7h-54q11 8-47 7M0 129H45q8 0-4 6H0z" fill="#fff1d5"/>
+    <g stroke="#102f4b" stroke-width="6">
+      <path fill="#719cc4" d="M62 241C35 157 53 63 149 65Q198 36 221 92Q245 139 249 210L204 254Z"/>
+      <path fill="#fff1d5" d="M41 252Q60 204 105 202L112 182L149 187L159 204Q194 212 216 253Z"/>
+      <path fill="#fff1d5" d="M85 204L116 220L162 198L157 184L110 189L107 200Z"/>
+      <path d="M73 201L114 220L162 196L181 210L124 230L123 248H107L109 230L58 213Z" fill="#427893" stroke-width="4"/>
+      <path fill="#fff1d5" d="M187 147C191 108 154 76 113 83Q56 92 59 158C59 185 98 204 140 193Q159 189 174 170Q205 175 206 148Q203 136 187 147Z"/>
+      <path fill="#a7c4e4" d="M96 83Q62 111 60 171Q58 190 65 214L45 228Q34 161 57 116Q54 93 87 77C96 48 160 47 184 76Q221 112 191 184Q181 204 154 219L165 186Q113 154 96 83Z"/>
+      <path d="M96 83Q131 137 169 156Q168 171 165 186Q115 145 96 83M169 216Q221 166 211 115Q228 168 203 218Z" stroke="none" fill="#719cc4"/>
+      <path fill="none" stroke="#fff1d5" stroke-width="4" d="M119 65Q146 58 166 75M66 116Q75 98 86 93"/>
+      <path d="M125 59Q135 62 144 75Q160 77 165 90L177 96M170 167Q165 191 156 215M201 105Q205 140 189 171" stroke-width="4" fill="none"/>
+      <path fill="#fff1d5" d="M171 69Q153 45 181 40Q193 42 196 62Q221 50 227 69Q223 89 213 91L192 78Q174 85 171 69Z"/>
+      <path fill="#fff1d5" d="M192 66Q190 75 198 75Q210 71 199 65Z" stroke-width="3"/>
+      <path d="M172 87L149 102L176 112Z" fill="#64d6cb" stroke-width="5"/>
+      <path d="M182 113L157 122L178 139Z" fill="#fff1d5" stroke-width="5"/>
+    </g>
+    <path d="M72 152C75 131 105 129 112 151Q92 135 72 152Z" stroke="#102f4b" stroke-width="4"/>
+    <path d="M83 128Q92 123 100 127" fill="none" stroke="#102f4b" stroke-width="3"/>
+    <path d="M99 163Q109 159 127 162Q130 182 114 183Q101 182 99 163Z" fill="#f48e72" stroke="#102f4b" stroke-width="4"/>
+    <path d="M77 160l-5 6m15-6l-5 6m52-2l-4 5m12-5l-4 5" fill="none" stroke="#ce6651" stroke-width="3.5"/>
+  </g>
+</svg>

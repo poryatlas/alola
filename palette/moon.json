@@ -1,0 +1,17 @@
+{
+  "canvas": "#0A1F30",
+  "panel": "#122C40",
+  "row": "#1A394F",
+  "ink": "#FBECD3",
+  "muted": "#A2B9C4",
+  "accent": "#A8C4FF",
+  "keyword": "#F1ABD4",
+  "fn": "#9BCDFB",
+  "str": "#8DDAC0",
+  "number": "#F7BF70",
+  "add": "#94D7A2",
+  "remove": "#FF9389",
+  "plus": "#153933",
+  "minus": "#392934",
+  "line": "#314859"
+}

@@ -1,0 +1,30 @@
+# Alola artwork and palette sources
+
+[README](../README.md) · [Palette guide](PALETTE.md)
+
+## Project emblems
+
+The [Sun](../assets/alola-sun.svg) and [Moon](../assets/alola-moon.svg) SVGs are the editable originals. Display them side by side at 64 px in both READMEs. For a future Pory Atlas listing, test a single 52 px seal on each background. The paper rim, indigo stroke and viewBox follow the [Pory Atlas emblem series](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/docs/ARTWORK.md).
+
+The portraits are fan interpretations of the Fate/Grand Order twins in the maintainer's avatar. [Event artwork](https://news.fate-go.jp/2026/08/11th_anniversary_fes/) and the [paired illustration](https://static.atlasacademy.io/JP/CharaGraph/9312240/9312240a.png) informed the hairstyle and collars. The name Alola refers to the setting of [Pokémon Sun and Moon](https://www.pokemon.com/uk/pokemon-news/take-a-different-kind-of-alola-island-challenge-with-the-alola-region-quiz).
+
+The built-in image generation tool produced a paired portrait study from the maintainer's twilight avatar concept. The two SVGs were drawn separately as paths. The smaller designs preserve the expressions and opposing gazes, simplify the braids and leave space between each disk and the hair. Render the SVGs directly without fonts, external images or a build step.
+
+The canvas and body text colors come from the [Pory Atlas website stylesheet](https://github.com/poryatlas/poryatlas.github.io/blob/ef5891f068cbb1dc51a6563f617e461718f90fd2/public/site.css). The additional roles are draft choices for this project.
+
+## Reuse
+
+This is an unofficial fan project. Acknowledgment of sources does not grant permission to reuse third-party characters or marks. The project has not chosen a code license. Revisit artwork distribution separately before a public release.
+
+<details>
+<summary>Final prompt for the paired portrait study</summary>
+
+```text
+Use case: identity-preserve. Design a single, balanced horizontal diptych illustration, aspect ratio 2:1 landscape. The attached image is the edit reference. Separate this exact loved double portrait into a matching pair of illustrated medallions, one per twin, as one continuous print. We want two highly legible round portrait emblems that belong together, with absolutely NO typography. They must look like the same artist as the reference.
+Composition: very clean plain warm white paper outside, two identical-size perfect circular frames with the same slim dark navy ink rim, one centered at 25% x 50% and one centered at 75% x 50% of the wide sheet. Diameter 90% of the sheet height. A narrow clear gutter between; margins on all sides, circles entirely within the image, never touching. Nothing outside the two circles. Both icons closely cropped from sailor collar up, very large chibi heads, small neck, shoulders end at bottom of circle, matching height of eyes. Recompose each full head entirely within its own circle, completing missing hair, do not simply crop. The two face very slightly inward toward one another, with a strong contrasting emotion and matching scale. No hats. No hands.
+LEFT MEDALLION, SUN: only the red-haired twin from the left of the reference, alone, looking towards the right with exactly that unimpressed half-lidded amber eye and tiny pouting mouth, black bow, dark-red hair, crossed red clips and a small black flower with a gold center at the inner fringe, slim braid, dark sailor collar with fine red piping. One visible eye only, the other fully obscured by long burgundy side bangs. Pale peach and ivory sky, a single distinctly visible solid vermilion sun disk in the open upper-right of this circle, with one or two pale traditional horizontal cloud wisps.
+RIGHT MEDALLION, MOON: only the pale cornflower blue-haired twin from the right of the reference, leaning a bit towards the left, her one visible eye a joyous closed black arch and open smiling mouth, other eye obscured by long side-swept blue hair, white bow at high ponytail, two small hollow triangle clips one mint and one ivory, braid, white sailor collar with blue piping. Deep Prussian blue sky, a single distinctly visible full ivory moon disk in the open upper-left of this circle and two small golden four-point stars, with similar pale horizontal cloud wisps. Make the sky details breathe.
+Keep the reference's bright flat colors, exquisite cuteness, bold tapering navy contour lines, a few expressive woodcut hatches, delicate subtle washi grain, modest cheek blush, large cream faces. Simplify fine hair lines, flatter lighting for superb visibility at 64px. Balanced and geometric. No additional characters, no letters, no numbers, no mockup, no double frame, no decorative objects outside the circles, no watermark, no shadows or bevels.
+```
+
+</details>
