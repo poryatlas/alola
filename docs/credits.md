@@ -4,7 +4,7 @@
 
 ## Folding fan and dye studio
 
-The [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems are editable SVGs drawn for a 52 px project slot. Their five paper panels echo dye samples. The disks, tassels and carved valley shapes distinguish the two versions. [The renderer](../scripts/render-samples.mjs) embeds the fan paths and applies both palettes to the [Lua example](PALETTE.md). The resulting SVGs are color studies. Client screenshots await implementation.
+The [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems are editable SVGs drawn for a 52 px project slot. Their five paper panels echo dye samples. The disks, tassels and carved valley shapes distinguish the two versions. [The renderer](../scripts/render-samples.mjs) embeds the fan paths and applies both palettes to the [Lua example](PALETTE.md). The [Neovim scenes](../scripts/neovim-scenes.mjs) use the same fan paths and palette values. Each scene pairs Sun and Moon and computes contrast from the displayed colors. The resulting SVGs are design studies. Client screenshots await implementation.
 
 The [sunrise](../assets/banner-sun.webp) and [moonlit](../assets/banner-moon.webp) prints are original 2172 × 724 compositions. The built-in image generation tool used the unlettered background of the Pory Atlas [Azalea banner](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/assets/banners/azalea.png) as a style reference for Sun, then used Sun as the reference for Moon. The hair ribbons recall the earlier portraits. The Pory Atlas outline lettering and new fan seal were set separately and both scenes exported to WebP. See the [plate prompts](art-prompts.md).
 

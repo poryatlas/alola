@@ -7,23 +7,85 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Design preview** · Sun and Moon palettes for Neovim, T3 Code and Pi.
+Sun and Moon palettes for Neovim, T3 Code and Pi. **Design preview** · No installable themes yet.
 
-One Lua sample in both palettes. No installable theme yet.
+## Neovim palette preview
+
+Expand a scene to compare Sun and Moon on the same Lua code. The ratios below each mockup show text contrast.
+
+<details name="alola-neovim" open>
+<summary><strong>Editing</strong> · Follow the current line</summary>
 
 <p align="center">
-  <a href="docs/PALETTE.md"><img src="assets/sample-sun.svg" width="388" alt="Sun · Lua and diff in ink on warm paper with vermilion focus"></a>
-  <a href="docs/PALETTE.md"><img src="assets/sample-moon.svg" width="388" alt="Moon · Lua and diff in ivory on deep indigo with pale blue focus"></a>
+  <img src="assets/neovim/edit-sun.svg" width="388" alt="Sun · Lua syntax with the current line marked at the return statement">
+  <img src="assets/neovim/edit-moon.svg" width="388" alt="Moon · Lua syntax with the current line marked at the return statement">
 </p>
 
-| Appearance | Background | Text | Focus | Color data |
-| --- | --- | --- | --- | --- |
-| Sun · light | `#FAF7EF` | `#112F47` | `#A83820` | [sun.json](palette/sun.json) |
-| Moon · dark | `#0A1F30` | `#FBECD3` | `#A8C4FF` | [moon.json](palette/moon.json) |
+</details>
 
-## Review the design
+<details name="alola-neovim">
+<summary><strong>Selection</strong> · Read across syntax colors</summary>
 
-Start with the [palette guide](docs/PALETTE.md). Compare the same code and a one-line change in both appearances. Check that the current line, an addition and a deletion each have a distinct cue. Reading the files needs no tools beyond a Markdown viewer and leaves your settings untouched.
+<p align="center">
+  <img src="assets/neovim/selection-sun.svg" width="388" alt="Sun · A three-line selection keeps the same foreground across keywords and strings">
+  <img src="assets/neovim/selection-moon.svg" width="388" alt="Moon · A three-line selection keeps the same foreground across keywords and strings">
+</p>
+
+</details>
+
+<details name="alola-neovim">
+<summary><strong>Search</strong> · Find the current match</summary>
+
+<p align="center">
+  <img src="assets/neovim/search-sun.svg" width="388" alt="Sun · Two matches for theme with an underline on the active call">
+  <img src="assets/neovim/search-moon.svg" width="388" alt="Moon · Two matches for theme with an underline on the active call">
+</p>
+
+</details>
+
+<details name="alola-neovim">
+<summary><strong>Completion</strong> · Choose a native menu item</summary>
+
+<p align="center">
+  <img src="assets/neovim/completion-sun.svg" width="388" alt="Sun · The selected completion fills the row and underlines the typed prefix">
+  <img src="assets/neovim/completion-moon.svg" width="388" alt="Moon · The selected completion fills the row and underlines the typed prefix">
+</p>
+
+</details>
+
+<details name="alola-neovim">
+<summary><strong>Blink</strong> · Keep type icons legible</summary>
+
+<p align="center">
+  <img src="assets/neovim/blink-sun.svg" width="388" alt="Sun · An underlined selection on a quieter background preserves the blue type icon">
+  <img src="assets/neovim/blink-moon.svg" width="388" alt="Moon · An underlined selection on a quieter background preserves the blue type icon">
+</p>
+
+</details>
+
+<details name="alola-neovim">
+<summary><strong>Diagnostics</strong> · Trace an error to its source</summary>
+
+<p align="center">
+  <img src="assets/neovim/diagnostics-sun.svg" width="388" alt="Sun · An unused parameter and an unknown function have distinct signs and undercurls">
+  <img src="assets/neovim/diagnostics-moon.svg" width="388" alt="Moon · An unused parameter and an unknown function have distinct signs and undercurls">
+</p>
+
+</details>
+
+<details name="alola-neovim">
+<summary><strong>Diff</strong> · Compare removed and added lines</summary>
+
+<p align="center">
+  <img src="assets/neovim/diff-sun.svg" width="388" alt="Sun · Minus and plus signs mark a change from a fixed dark theme to the editor background">
+  <img src="assets/neovim/diff-moon.svg" width="388" alt="Moon · Minus and plus signs mark a change from a fixed dark theme to the editor background">
+</p>
+
+</details>
+
+[Neovim proposal](docs/NEOVIM.md) · [Palette guide](docs/PALETTE.md) · [Sun](palette/sun.json) · [Moon](palette/moon.json)
+
+## Project plan
 
 The [design](docs/DESIGN.md) describes how one palette feeds three independently usable themes. The [roadmap](docs/ROADMAP.md) starts with a standalone Neovim plugin, then covers T3 Code and Pi. Terminal colors may change the appearance of Pi.
 

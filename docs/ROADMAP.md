@@ -18,6 +18,8 @@ Test each tool separately. Install Alola in a clean configuration and confirm th
 
 ### v0.1 · Neovim
 
+Review the [Neovim proposal](NEOVIM.md) for switching behavior, highlight mappings and the test plan.
+
 Load the standalone plugin in plain Neovim. Change `background` in both directions and try both fixed choices. Verify that syntax, diagnostics, search and diff highlights return to their original colors after a round trip. Check truecolor over SSH and record any loss of contrast with fewer colors.
 
 Try Alola in Azalea.nvim without changing its default. Check that Devon.nvim popups, the selected Blink completion and the status line remain legible. Neither project is a dependency.
