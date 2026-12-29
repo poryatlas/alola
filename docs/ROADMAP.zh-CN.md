@@ -8,7 +8,7 @@
 
 ## 当前工作 · 评审 Sun 与 Moon
 
-- 在深浅两种背景上，以 52 和 64 px 对照 [Sun](../assets/alola-sun.svg) 和 [Moon](../assets/alola-moon.svg) 圆章。单独展示任意一枚时，都应能认出人物和对应的日或月。
+- 在深浅两种背景上，以 52 和 64 px 对照 [Sun](../assets/fan-sun.svg) 和 [Moon](../assets/fan-moon.svg) 圆章。单独展示任意一枚时，都应能认出折扇和对应的日或月。
 - 核对 [Sun 色表](../palette/sun.json)和 [Moon 色表](../palette/moon.json)的角色是否一致。用同一份 [Lua 示例和单行改动](PALETTE.zh-CN.md)对比两套外观，记录主背景和当前行上的文字对比度，标出选中、新增和删除容易混淆的地方。
 - 开始开发 Neovim 插件前，列出诊断、搜索、选区、工具状态与终端配色还缺哪些角色，区分需要三端共用的值和取决于客户端的值。
 

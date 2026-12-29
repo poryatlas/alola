@@ -32,6 +32,10 @@ Expect `sun 15 roles` and `moon 15 roles`. The diff checks should print nothing.
 | Documents | Follow local links, compare translations and distinguish plans from available features. |
 | Platform support | When a port exists, record the client version, background, installation path, switching and recovery. Keep live results separate from mockups and automated tests. |
 
+## Rebuild the palette studies
+
+After changing the color data or fan artwork, run `node scripts/render-samples.mjs` from the repository root with Node.js 22 or later. It rewrites only `assets/sample-sun.svg` and `assets/sample-moon.svg`. Check both at 388 px and phone widths. Run the command twice to check that the output is stable.
+
 ## Submit a change
 
 Start a topic branch from `main`. Use separate worktrees for concurrent changes. Keep a change focused, review the author identity and inspect the staged diff before committing. Exclude local profiles, credentials, personal paths, build caches and temporary screenshots.

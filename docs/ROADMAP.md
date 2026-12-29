@@ -8,7 +8,7 @@
 
 ## Now · Review Sun and Moon
 
-- Compare the [Sun](../assets/alola-sun.svg) and [Moon](../assets/alola-moon.svg) emblems at 52 and 64 px on light and dark backgrounds. Each portrait and its sun or moon should remain recognizable on its own.
+- Compare the [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems at 52 and 64 px on light and dark backgrounds. Check that the fan and its sun or moon are legible at both sizes.
 - Check that [Sun](../palette/sun.json) and [Moon](../palette/moon.json) define the same roles. Use the [Lua sample and one-line diff](PALETTE.md) to compare both appearances. Record text contrast on the canvas and current row. Flag any confusion between selection, addition and deletion.
 - Before implementing the Neovim plugin, list missing roles for diagnostics, search, selection, tool states and terminal colors. Record which need shared values and which depend on the client.
 

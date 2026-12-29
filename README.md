@@ -1,15 +1,20 @@
-<p align="center">
-  <img src="assets/alola-sun.svg" width="64" height="64" alt="Sun · Red-haired twin under a vermilion sun">
-  <img src="assets/alola-moon.svg" width="64" height="64" alt="Moon · Blue-haired twin under an ivory moon">
-</p>
-
-# Alola
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-moon.webp">
+    <img src="assets/banner-sun.webp" width="100%" alt="Alola · A fan dance above the valley in sunlight or moonlight">
+  </picture>
+</h1>
 
 **English** · [简体中文](README.zh-CN.md)
 
-A pair of color themes for Neovim, T3 Code and Pi. Sun puts dark ink on warm paper. Moon pairs ivory text with deep indigo. Functions, strings and changes keep their meaning as you move between tools.
+**Design preview** · Sun and Moon palettes for Neovim, T3 Code and Pi.
 
-**Design preview.** You can review the palettes and the plan today. There is no installable theme or release yet.
+One Lua sample in both palettes. No installable theme yet.
+
+<p align="center">
+  <a href="docs/PALETTE.md"><img src="assets/sample-sun.svg" width="388" alt="Sun · Lua and diff in ink on warm paper with vermilion focus"></a>
+  <a href="docs/PALETTE.md"><img src="assets/sample-moon.svg" width="388" alt="Moon · Lua and diff in ivory on deep indigo with pale blue focus"></a>
+</p>
 
 | Appearance | Background | Text | Focus | Color data |
 | --- | --- | --- | --- | --- |
@@ -18,7 +23,7 @@ A pair of color themes for Neovim, T3 Code and Pi. Sun puts dark ink on warm pap
 
 ## Review the design
 
-Start with the [palette guide](docs/PALETTE.md). Compare the same code and a one-line change in both appearances. Check that a selection, an addition and a deletion each have a distinct cue. Reading the files needs no tools beyond a Markdown viewer and leaves your settings untouched.
+Start with the [palette guide](docs/PALETTE.md). Compare the same code and a one-line change in both appearances. Check that the current line, an addition and a deletion each have a distinct cue. Reading the files needs no tools beyond a Markdown viewer and leaves your settings untouched.
 
 The [design](docs/DESIGN.md) describes how one palette feeds three independently usable themes. The [roadmap](docs/ROADMAP.md) starts with a standalone Neovim plugin, then covers T3 Code and Pi. Terminal colors may change the appearance of Pi.
 
