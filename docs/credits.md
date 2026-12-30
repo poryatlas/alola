@@ -4,7 +4,7 @@
 
 ## Folding fan and dye studio
 
-The [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems are editable SVGs drawn for a 52 px project slot. Their five paper panels echo dye samples. The disks, tassels and carved valley shapes distinguish the two versions. [The renderer](../scripts/render-samples.mjs) embeds the fan paths and applies both palettes to the [Lua example](PALETTE.md). The [Neovim scenes](../scripts/neovim-scenes.mjs) use the same fan paths and palette values. Each scene pairs Sun and Moon and computes contrast from the displayed colors. The resulting SVGs are design studies. Client screenshots await implementation.
+The [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems are editable SVGs drawn for a 52 px project slot. Their five paper panels echo dye samples. The disks, tassels and carved valley shapes distinguish the two versions. [The renderer](../scripts/render-samples.mjs) embeds the fan paths and applies both palettes to the [Lua example](PALETTE.md). The [Neovim scenes](../scripts/neovim-scenes.mjs) use the same fan paths and palette values. Each scene pairs Sun and Moon and computes contrast from the displayed colors. The resulting SVGs are design studies. The editing and diff studies show the optional filetype seal. The [display notes](DISPLAY.md) record checks in running clients.
 
 The [sunrise](../assets/banner-sun.webp) and [moonlit](../assets/banner-moon.webp) prints are original 2172 × 724 compositions. The built-in image generation tool used the unlettered background of the Pory Atlas [Azalea banner](https://github.com/poryatlas/poryatlas/blob/9ba4fe6bcf7d182fcdafdc3259d6ca30d2f0983e/assets/banners/azalea.png) as a style reference for Sun, then used Sun as the reference for Moon. The hair ribbons recall the earlier portraits. The Pory Atlas outline lettering and new fan seal were set separately and both scenes exported to WebP. See the [plate prompts](art-prompts.md).
 
@@ -16,7 +16,19 @@ The portraits are fan interpretations of the Fate/Grand Order twins in the maint
 
 The built-in image generation tool produced a paired portrait study from the maintainer's twilight avatar concept. The two SVGs were drawn separately as paths. The smaller designs preserve the expressions and opposing gazes, simplify the braids and leave space between each disk and the hair. Render the SVGs directly without fonts, external images or a build step.
 
-The canvas and body text colors come from the [Pory Atlas website stylesheet](https://github.com/poryatlas/poryatlas.github.io/blob/ef5891f068cbb1dc51a6563f617e461718f90fd2/public/site.css). The additional roles are draft choices for this project.
+## Palette and lettering
+
+The [Pory Atlas website stylesheet](https://github.com/poryatlas/poryatlas.github.io/blob/ef5891f068cbb1dc51a6563f617e461718f90fd2/public/site.css) informed the first studies. The current [art direction](DESIGN.md#art-guidelines) draws directly on the two prints. Sample positions below use the original 2172 × 724 banners, measured from the top left. Average each sRGB channel in a square centered at the indicated pixel and round to the nearest integer.
+
+| Source | Center and size | Use in the editor |
+| --- | --- | --- |
+| Title, both banners | (230, 330), 20 × 20 | Sun `#0F2F4B` and Moon `#FFF1D8` body ink |
+| Vermilion stamps | (723, 370), 4 × 4 | Sun `#B8422C` and Moon `#B9422C` optional filetype fill |
+| Sun sky | (900, 400), 40 × 40 | Apricot `#FCE1C3` inspired the quieter current line `#F0DECC` |
+| Moon platform | (1440, 690), 20 × 20 | Gray indigo `#313B49` for the canvas |
+| Moon cloth | (1970, 239), 16 × 16 | Field names in `#B3CBD6` |
+
+The five syntax inks follow the fan panels in order, adjusted for readable small type. The optional status line stamp is text drawn by Neovim. The original banners and fan paths are unchanged.
 
 ## Reuse
 

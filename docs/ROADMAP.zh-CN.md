@@ -4,13 +4,14 @@
 
 [项目概览](../README.zh-CN.md) · [设计说明](DESIGN.zh-CN.md) · [配色说明](PALETTE.zh-CN.md)
 
-**尚未发布任何版本。** 目前正在评审设计。以下版本号均为拟议里程碑，没有承诺发布日期。
+**尚未发布任何版本。** 独立的 [Neovim 插件](NEOVIM.zh-CN.md)已实现日月配色和可选的文件类型朱印。后续调整以[美术准则](DESIGN.zh-CN.md#美术准则)为基准。以下版本号均为拟议里程碑，没有承诺发布日期。
 
-## 当前工作 · 评审 Sun 与 Moon
+## 当前工作 · 在真实编辑器里评审
 
-- 在深浅两种背景上，以 52 和 64 px 对照 [Sun](../assets/fan-sun.svg) 和 [Moon](../assets/fan-moon.svg) 圆章。单独展示任意一枚时，都应能认出折扇和对应的日或月。
-- 核对 [Sun 色表](../palette/sun.json)和 [Moon 色表](../palette/moon.json)的角色是否一致。用同一份 [Lua 示例和单行改动](PALETTE.zh-CN.md)对比两套外观，记录主背景和当前行上的文字对比度，标出选中、新增和删除容易混淆的地方。
-- 开始开发 Neovim 插件前，列出诊断、搜索、选区、工具状态与终端配色还缺哪些角色，区分需要三端共用的值和取决于客户端的值。
+1. 在[干净会话](../README.zh-CN.md)中打开 [Lua 示例](../examples/theme.lua)。交替安排不同读者先看 Sun 或 Moon。先记录他们自己的第一印象，再介绍[设计思路](DESIGN.zh-CN.md)。
+2. 请读者找到当前行，在 `theme` 的匹配项之间跳转，关闭补全菜单，再从[补丁](PALETTE.zh-CN.md)中认出新增行。换成读者常看的文件再试。记下终端、复用器、字体、颜色模式和跟丢位置的具体步骤。
+3. 固定窗口大小和屏幕亮度，阅读几分钟后再问对底色的感受。如果 Sun 显得太亮，在同一客户端里只把纸色调暗一档，与原版对照，再检查当前行和菜单。若 Moon 偏冷，先对照单窗和分屏的效果。
+4. 在相同[显示条件](DISPLAY.zh-CN.md)下复现问题。一次只改一处，重复任务，并检查另一套外观。将使用中的发现与对[示意图](../README.zh-CN.md)和圆章的意见分开记录。
 
 ## 拟议里程碑
 
@@ -18,7 +19,7 @@
 
 ### v0.1 · Neovim
 
-请审阅 [Neovim 设计提案](NEOVIM.zh-CN.md)中的切换行为、高亮映射和测试计划。
+按 [Neovim 指南](NEOVIM.zh-CN.md)复测主题切换，结合实际使用场景评审高亮。对照[配套终端主题](TERMINAL.zh-CN.md)和[显示实测](DISPLAY.zh-CN.md)，分别检查直连和经过复用器的表现。内嵌 shell 另作实验。
 
 先在纯 Neovim 中加载独立插件。来回切换 `background`，再试两套固定外观。检查往返切换后，语法、诊断、搜索和差异高亮能否恢复到切换前的配色。通过 SSH 验证真彩色，并记录颜色受限时的对比度损失。
 
@@ -38,4 +39,4 @@
 
 ## 待定事项
 
-根据试用结果决定各端最低版本和受限颜色终端的回退方案。评估是否通过 [`pi.themes`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) 一起分发两份 Pi 主题。分发前确定代码许可，另行核对[图像使用范围](credits.md)。
+根据试用结果确认各端最低版本，决定不足 256 色的终端如何回退。评估是否通过 [`pi.themes`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) 一起分发两份 Pi 主题。分发前确定代码许可，另行核对[图像使用范围](credits.md)。

@@ -7,11 +7,31 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Sun and Moon palettes for Neovim, T3 Code and Pi. **Design preview** · No installable themes yet.
+Alola is a woodblock-inspired color scheme for Neovim. **The standalone plugin is implemented and unreleased.** T3 Code and Pi Coding Agent are planned.
 
-## Neovim palette preview
+**Sun · Light.** The warmth is in the paper. Indigo ink sits on warm gray paper with a thin wash of apricot under the current line.
 
-Expand a scene to compare Sun and Moon on the same Lua code. The ratios below each mockup show text contrast.
+**Moon · Dark.** The warmth moves into the letters. Ivory strokes rest on gray indigo. A pale blue line number guides you back.
+
+Both appearances draw on the five panels of the folding fan. The definition on line 2 reads like a title. The return on line 4 leaves a stroke of vermilion or coral. See the [art direction and guidelines](docs/DESIGN.md#art-guidelines).
+
+## Try it in Neovim
+
+From the repository root, open the [Lua example](examples/theme.lua) with Neovim 0.12 or later. This starts a clean session in Sun and leaves your configuration untouched.
+
+```sh
+nvim --clean -c "lua vim.opt.rtp:prepend(vim.fn.getcwd())" -c "set number cursorline background=light" -c "colorscheme alola" -c "lua pcall(vim.treesitter.start)" +4 examples/theme.lua
+```
+
+Run `:set background=dark` for Moon and `:set background=light` to return. Try `/theme`, press `n` and clear the matches with `:nohlsearch`. Close with `:q`. See the [Neovim guide](docs/NEOVIM.md) for fixed appearances, installation and recovery.
+
+The example tries to start Lua Tree-sitter highlighting. For the optional filetype seal, run `:let g:alola_seal = 1` followed by `:colorscheme alola`. Set it to `0` and reload to turn it off. The plugin leaves the status line alone by default.
+
+## Neovim color studies
+
+The editing and diff illustrations show the optional seal. The Blink study shows an alternative selection style. Your font and parser affect the result.
+
+Read `name` on line 9, then locate line number 4. Open **Search** to see the same accent behind the current match. The ratios below each study show text contrast.
 
 <details name="alola-neovim" open>
 <summary><strong>Editing</strong> · Follow the current line</summary>
@@ -37,8 +57,8 @@ Expand a scene to compare Sun and Moon on the same Lua code. The ratios below ea
 <summary><strong>Search</strong> · Find the current match</summary>
 
 <p align="center">
-  <img src="assets/neovim/search-sun.svg" width="388" alt="Sun · Two matches for theme with an underline on the active call">
-  <img src="assets/neovim/search-moon.svg" width="388" alt="Moon · Two matches for theme with an underline on the active call">
+  <img src="assets/neovim/search-sun.svg" width="388" alt="Sun · Both matches for theme are underlined and the current call has a solid accent fill">
+  <img src="assets/neovim/search-moon.svg" width="388" alt="Moon · Both matches for theme are underlined and the current call has a solid accent fill">
 </p>
 
 </details>
@@ -54,7 +74,7 @@ Expand a scene to compare Sun and Moon on the same Lua code. The ratios below ea
 </details>
 
 <details name="alola-neovim">
-<summary><strong>Blink</strong> · Keep type icons legible</summary>
+<summary><strong>Blink study</strong> · Alternative selection for colored icons</summary>
 
 <p align="center">
   <img src="assets/neovim/blink-sun.svg" width="388" alt="Sun · An underlined selection on a quieter background preserves the blue type icon">
@@ -83,11 +103,13 @@ Expand a scene to compare Sun and Moon on the same Lua code. The ratios below ea
 
 </details>
 
-[Neovim proposal](docs/NEOVIM.md) · [Palette guide](docs/PALETTE.md) · [Sun](palette/sun.json) · [Moon](palette/moon.json)
+[Design and artwork](docs/DESIGN.md) · [Palette guide](docs/PALETTE.md) · [Sun](palette/sun.json) · [Moon](palette/moon.json)
 
 ## Project plan
 
-The [design](docs/DESIGN.md) describes how one palette feeds three independently usable themes. The [roadmap](docs/ROADMAP.md) starts with a standalone Neovim plugin, then covers T3 Code and Pi. Terminal colors may change the appearance of Pi.
+The [roadmap](docs/ROADMAP.md) starts with a standalone [Neovim theme](docs/NEOVIM.md). Reader feedback on the running theme will guide revisions to both palettes. The planned T3 Code and Pi themes will each work independently.
+
+The [companion terminal profiles](docs/TERMINAL.md) are also proposals. See the [display study](docs/DISPLAY.md) for measured differences between truecolor, 256 colors and ANSI in terminal emulators and multiplexers.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Artwork and credits](docs/credits.md)
 
