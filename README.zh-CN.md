@@ -7,11 +7,31 @@
 
 [English](README.md) · **简体中文**
 
-**设计预览** · 为 Neovim、T3 Code 和 Pi 设计的日月配色，暂未提供安装包。
+Alola 是一套受木版画启发的 Neovim 配色。**独立插件已实现，尚未发布。** T3 Code 和 Pi Coding Agent 仍在规划中。
 
-## Neovim 试色
+**Sun · 浅色**　暖意在纸上。靛墨落在米灰纸上，当前行薄铺一层杏色。
 
-展开场景，对照同一段 Lua 的日月配色。每张试样下方标有文字与底色的对比度。
+**Moon · 深色**　暖意在字里。灰靛底托着暖白的正文，浅蓝行号引你回到原处。
+
+两版共用折扇的五色来写代码。第 2 行的函数定义像题字，第 4 行的返回语句像一笔朱墨。详见[美术风格与准则](docs/DESIGN.zh-CN.md#美术准则)。
+
+## 在 Neovim 中试用
+
+用 Neovim 0.12 或更高版本，在仓库根目录运行下面的命令。它会在干净会话中以 Sun 打开 [Lua 示例](examples/theme.lua)，保留你的个人配置。
+
+```sh
+nvim --clean -c "lua vim.opt.rtp:prepend(vim.fn.getcwd())" -c "set number cursorline background=light" -c "colorscheme alola" -c "lua pcall(vim.treesitter.start)" +4 examples/theme.lua
+```
+
+输入 `:set background=dark` 切到 Moon，用 `:set background=light` 切回 Sun。试试 `/theme`，按 `n` 跳到下一处，再用 `:nohlsearch` 清除搜索高亮。输入 `:q` 退出。固定外观、安装和恢复步骤见 [Neovim 指南](docs/NEOVIM.zh-CN.md)。
+
+示例会尝试启用 Lua 的 Tree-sitter 高亮。要试用文件名旁的朱印，依次运行 `:let g:alola_seal = 1` 和 `:colorscheme alola`。改为 `0` 后重载即可关闭。插件默认沿用原有状态栏。
+
+## Neovim 配色示例
+
+下图是设计示意。编辑和差异两组展示可选朱印，Blink 展示备选样式。实际字形和语法区分取决于字体与解析器。
+
+先读第 9 行的 `name`，再找行号 4。展开「搜索」，看看行号的颜色怎样衬出当前命中的词。每张试样下方标有文字和底色的对比度。
 
 <details name="alola-neovim" open>
 <summary><strong>编辑</strong> · 当前行与语法高亮</summary>
@@ -37,8 +57,8 @@
 <summary><strong>搜索</strong> · 区分当前命中和其他匹配</summary>
 
 <p align="center">
-  <img src="assets/neovim/search-sun.svg" width="388" alt="Sun · 两处 theme 同时高亮，当前匹配的函数调用带下划线">
-  <img src="assets/neovim/search-moon.svg" width="388" alt="Moon · 两处 theme 同时高亮，当前匹配的函数调用带下划线">
+  <img src="assets/neovim/search-sun.svg" width="388" alt="Sun · 两处 theme 都有下划线，当前命中的调用用实色底">
+  <img src="assets/neovim/search-moon.svg" width="388" alt="Moon · 两处 theme 都有下划线，当前命中的调用用实色底">
 </p>
 
 </details>
@@ -47,14 +67,14 @@
 <summary><strong>原生补全</strong> · 选中行与已输入的前缀</summary>
 
 <p align="center">
-  <img src="assets/neovim/completion-sun.svg" width="388" alt="Sun · 焦点色铺满选中行，已输入的前缀带下划线">
-  <img src="assets/neovim/completion-moon.svg" width="388" alt="Moon · 焦点色铺满选中行，已输入的前缀带下划线">
+  <img src="assets/neovim/completion-sun.svg" width="388" alt="Sun · 正文墨色铺满选中行，已输入的前缀带下划线">
+  <img src="assets/neovim/completion-moon.svg" width="388" alt="Moon · 正文墨色铺满选中行，已输入的前缀带下划线">
 </p>
 
 </details>
 
 <details name="alola-neovim">
-<summary><strong>Blink 补全</strong> · 保留选中项的类型图标色</summary>
+<summary><strong>Blink 试样</strong> · 保留图标颜色的备选样式</summary>
 
 <p align="center">
   <img src="assets/neovim/blink-sun.svg" width="388" alt="Sun · 候选项用加粗和下划线标记，蓝色类型图标保持可见">
@@ -83,11 +103,13 @@
 
 </details>
 
-[Neovim 提案](docs/NEOVIM.zh-CN.md) · [配色说明](docs/PALETTE.zh-CN.md) · [Sun](palette/sun.json) · [Moon](palette/moon.json)
+[设计与美术](docs/DESIGN.zh-CN.md) · [配色说明](docs/PALETTE.zh-CN.md) · [Sun](palette/sun.json) · [Moon](palette/moon.json)
 
 ## 项目规划
 
-[设计说明](docs/DESIGN.zh-CN.md)介绍三端如何共用一套色表、各自独立使用。[路线图](docs/ROADMAP.zh-CN.md)从独立的 Neovim 插件开始，随后适配 T3 Code 和 Pi。终端底色会影响 Pi 的实际观感。
+[路线图](docs/ROADMAP.zh-CN.md)从独立的 [Neovim 主题](docs/NEOVIM.zh-CN.md)开始。先根据读者的实际使用反馈调整日月配色，后续的 T3 Code 和 Pi 主题都计划支持独立选用。
+
+[配套终端主题](docs/TERMINAL.zh-CN.md)也在设计中。[显示实测](docs/DISPLAY.zh-CN.md)记录了经过不同终端模拟器和复用器后，真彩、256 色和 ANSI 色的表现。
 
 [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [美术与来源](docs/credits.md)
 

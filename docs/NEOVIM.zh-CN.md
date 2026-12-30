@@ -1,14 +1,16 @@
-# Alola 与 Neovim · v0.1 设计提案
+# Alola 与 Neovim · 独立插件
 
 [English](NEOVIM.md) · **简体中文**
 
-[设计说明](DESIGN.zh-CN.md) · [配色与 Lua 示例](PALETTE.zh-CN.md) · [路线图](ROADMAP.zh-CN.md)
+[设计说明](DESIGN.zh-CN.md) · [配色与 Lua 示例](PALETTE.zh-CN.md) · [配套终端主题](TERMINAL.zh-CN.md) · [路线图](ROADMAP.zh-CN.md)
 
-**方案待审核，尚无可安装的插件。** 在 Lua 示例里搜索 `theme`，找到当前匹配项，选中函数调用，再从补全菜单里挑出候选。Sun 用暖纸衬靛蓝，Moon 用深靛衬月白，两版都应让人看清每一步。五色折扇留在插画里，代码区使用平整底色。
+**当前仓库已可试用[独立插件](../README.zh-CN.md)。** 在[日月试样](../README.zh-CN.md)里找到 `theme` 的当前匹配项，选中函数调用，再从补全菜单里挑出候选。Sun 用暖纸衬靛蓝，Moon 用灰靛衬象牙白，两版都应让人看清每一步。关闭菜单后，凭行号和一层淡淡的底色，就应该能找回刚才那行代码。
 
 ## 选择、切换与恢复
 
-安装后保留当前主题。以下[配色方案命令](https://neovim.io/doc/user/syntax/#%3Acolorscheme)要等插件实现后才能试用。
+先按[首页说明](../README.zh-CN.md)在干净会话中打开与试样相同的 [Lua 文件](../examples/theme.lua)。也可以在仓库根目录启动自己常用的 Neovim，等启动完成后执行 `:lua vim.opt.rtp:prepend(vim.fn.getcwd())`。主动选择[配色方案](https://neovim.io/doc/user/syntax/#%3Acolorscheme)后才会切换主题。
+
+长期使用时，可将本地仓库添加为本地插件，也可用 `:echo stdpath('data')` 查看数据目录，将仓库放入其下的 `site/pack/themes/start/alola`。保留 [colors/](../colors/) 和 [lua/alola/](../lua/alola/) 两个目录。需要启动时生效，才把主题选择写入个人配置。无需构建、调用 `setup()` 或安装其他插件。
 
 | 选择 | 首次加载与后续切换 |
 | --- | --- |
@@ -20,52 +22,66 @@
 
 试用前用 `:colorscheme` 和 `:set background?` 记下原值。退出时先恢复自己改过的选项，再选回原主题。加载失败可用 `:colorscheme default` 恢复。重置高亮会清除临时改色，个人覆盖可在 [`ColorScheme`](https://neovim.io/doc/user/autocmd/#ColorScheme) 事件后重设。卸载前移除启动配置里的主题选择，重启确认外观恢复。
 
+## 可选的文件类型朱印
+
+默认关闭。使用原生状态栏时，在选择主题前设置开关。
+
+```lua
+vim.g.alola_seal = true
+vim.cmd.colorscheme("alola")
+```
+
+[朱印模块](../lua/alola/seal.lua)把文件名排成粗斜体，后面紧跟暖白字的朱红印记，例如 `LUA`。原来的只读、修改、诊断和行列信息仍由 Neovim 显示。窗宽小于 48 列、特殊缓冲区、文件类型为空或超过 8 列时，印记收起。自定义全局状态栏和窗口局部格式保持原样。
+
+将 `vim.g.alola_seal` 设为 `false` 并重载主题，或直接切换到其他主题。只有状态栏仍是 Alola 写入的格式时，才恢复原生格式。使用自己的状态栏时，可以单独引用 `AlolaFilename` 和 `AlolaSeal` 两个高亮组。
+
 ## 编辑时看到什么
 
-以下按**前景 / 背景**列出，沿用现有的 [15 个颜色角色](PALETTE.zh-CN.md)。
+以下按**前景 / 背景**列出，沿用现有的 [20 个颜色角色](PALETTE.zh-CN.md)。
 
-| 操作 | 拟议的[原生高亮组](https://neovim.io/doc/user/syntax/#highlight-groups) |
+| 操作 | [原生高亮组](https://neovim.io/doc/user/syntax/#highlight-groups) |
 | --- | --- |
 | 定位光标 | `Normal` 和 `NormalNC` 用 `ink / canvas`，`LineNr` 用 `muted`。`CursorLine` 只铺 `row` 底色，`CursorLineNr` 用加粗的 `accent`。`line` 只用于 `WinSeparator` 等装饰分隔线。 |
 | 选中文字 | `Visual` 和 `VisualNOS` 用 `canvas / ink`。选区内统一前景和背景，暂时舍弃语法色，让注释也能读清。 |
-| 寻找下一处匹配 | `Search` 用 `canvas / number`。`CurSearch` 和 `IncSearch` 用 `canvas / accent`，加粗并加下划线。用 `n` 和 `N` 跳转后检查当前命中位置。 |
-| 选取补全项 | `Pmenu` 用 `ink / panel`，`PmenuMatch` 用加粗的 `fn`。`PmenuSel`、`PmenuKindSel`、`PmenuExtraSel` 和 `PmenuMatchSel` 统一用加粗的 `canvas / accent`。选中行的匹配文字另加下划线，避免蓝字淹没在强调色里。 |
-| 读浮窗、切换分屏 | `NormalFloat` 用 `ink / panel`，`FloatBorder` 用 `muted / panel`，`FloatTitle` 用加粗的 `accent`。`StatusLine` 用加粗的 `ink / panel`，`StatusLineNC` 用 `muted / canvas`。 |
+| 寻找下一处匹配 | `Search` 用带下划线的 `ink / hit`。`CurSearch` 和 `IncSearch` 用 `canvas / accent`，加粗并加下划线。用 `n` 和 `N` 跳转后检查当前命中位置。 |
+| 选取补全项 | `Pmenu` 用 `ink / panel`，`PmenuMatch` 用加粗的 `fn`。`PmenuSel`、`PmenuKindSel`、`PmenuExtraSel` 和 `PmenuMatchSel` 统一用加粗的 `canvas / ink`。选中行的匹配文字另加下划线，避免蓝字淹没在强调色里。 |
+| 读浮窗、切换分屏 | `NormalFloat` 用 `ink / panel`，`FloatBorder` 用 `muted / panel`，`FloatTitle` 用粗斜体 `ink`。`StatusLine` 用常规字重的 `ink / panel`，`StatusLineNC` 用 `muted / canvas`。 |
 | 看补丁或[分屏差异](https://neovim.io/doc/user/diff/) | `Added` 和 `DiffAdd` 用 `add / plus`，`Removed` 和 `DiffDelete` 用 `remove / minus`。保留补丁的增删符号。分屏时 `DiffDelete` 表示对齐用的填充行。`DiffChange` 只铺 `panel`，行内修改 `DiffText` 用 `ink / row`，若出现行内新增 `DiffTextAdd` 则用 `add / plus`，两者都加粗并加下划线。 |
 
 ### 高亮重叠时
 
-- **语法**采用 `Comment → muted`、`Identifier → ink`、`Statement → keyword`、`Keyword → keyword`、`Function → fn`、`String → str`、`Number → number`。[Tree-sitter](https://neovim.io/doc/user/treesitter/#treesitter-highlight-groups) 的捕获组链接到对应原生组，覆盖 `@function`、`@function.call`、`@function.method` 和 `@function.method.call`。`@keyword.function` 保留关键字色。未识别的文字沿用正文色。
-- **语言服务器**的[语义标记](https://neovim.io/doc/user/lsp/#lsp-semantic-highlight)可能覆盖 Tree-sitter。将 `@lsp.type.function` 和 `@lsp.type.method` 链接到 `Function`。`@lsp.mod.deprecated` 等修饰组只加样式。用 `:Inspect` 排查特定文件类型的覆盖，保留用户的[优先级](https://neovim.io/doc/user/lua/#vim.hl.priorities)、解析器和服务器设置。
+- **语法**沿用[扇面五色](DESIGN.zh-CN.md#扇面五色与题字)。[Tree-sitter](https://neovim.io/doc/user/treesitter/#treesitter-highlight-groups) 的 `@function` 和 `@function.method` 用粗斜体 `ink`，调用及 `@keyword.function` 用 `fn`。`@keyword.return` 与异常用斜体 `flow`，条件和循环用粗体 `number`，参数、运算符用常规 `number`，成员和属性用 `field`。只识别普通语法时，`Function`、`Keyword`、`String` 分别使用 `fn`、`keyword`、`str`，部分细分会消失。
+- **语言服务器**的[语义标记](https://neovim.io/doc/user/lsp/#lsp-semantic-highlight)可能覆盖语法色。函数和方法用 `fn`，带 `declaration` 或 `definition` 的用题字样式。属性用 `field`，参数用 `number`。`@lsp.mod.deprecated` 只加删除线。用 `:Inspect` 检查覆盖，保留用户的[优先级](https://neovim.io/doc/user/lua/#vim.hl.priorities)、解析器和服务器设置。
 - **诊断**按 [`DiagnosticError`、`DiagnosticWarn`、`DiagnosticInfo`、`DiagnosticHint`](https://neovim.io/doc/user/diagnostic/#diagnostic-highlights) 的顺序，分别用 `remove`、`number`、`fn`、`str`。符号、虚拟文本和浮窗消息沿用对应级别的颜色。`DiagnosticUnderline*` 只设置波浪线和同色的 `sp`。保留已启用的级别文字或符号。
 - **验收高亮冲突时**，在一条带警告的修改行上选中搜索命中的文字。核对屏幕上的文字，再退出可视模式、清除搜索高亮，依次确认匹配和诊断重新可见。只看高亮组定义无法验证叠加结果。
 
 ## 可选集成
 
-Alola 应能独立加载。插件、`termguicolors`、`cursorline`、`hlsearch`、`incsearch`、透明度、边框、符号和状态栏内容均由用户控制。
+Alola 可独立加载。插件、`termguicolors`、`cursorline`、`hlsearch`、`incsearch`、透明度、边框、符号和状态栏内容均由用户控制。
 
 - **Azalea.nvim** 使用的 [lazy.nvim](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/lazy.lua#L77-L90) 可能[重置 `runtimepath`](https://lazy.folke.io/configuration)。启动完成后，确认 Neovim 最先找到的是试用副本中的 `colors/alola.lua`，再仅在当前会话中选用。保留 [`catppuccin-mocha` 和回退方案 `default`](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/docs/PRD.md#L94-L95)。检查 `mini.statusline` 的进度文字，保留它自己的高亮组。
 - **Devon.nvim** 沿用 [Devon 默认映射](https://github.com/poryatlas/devon.nvim/blob/4cf867648d1e94c5e165c9962f5eead3babe3e5f/lua/devon/theme.lua#L26-L47)和 [Azalea 的链接](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/ui/theme.lua#L8-L20)。切换前后检查活动边框、标题和筛选匹配。由宿主管理 `Devon*`。
-- **Blink** 的[锁定版本](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91)中，类型图标的优先级 20000 高于选中行的 10000。若图标保留 `fn` 色，落在 `accent` 上的对比度仅为 Sun 1.03∶1、Moon 1.04∶1。只为 `BlinkCmpMenuSelection` 改用 `ink / row`，加粗并加下划线。分别测试 `ascii` 和 `glyph`，覆盖 Blink 先加载和后加载两种顺序，保留菜单配置。
+- **Blink** 的[锁定版本](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91)绘制类型图标时，优先级高于选中行的底色。实际读取界面单元格时，选中行的文字和图标都沿用了 `PmenuSel` 配色，下一行的函数图标保留了蓝色。因此由 Blink 管理 `BlinkCmpMenuSelection`。只有选中行图标仍保留蓝色时，才考虑[备选样式](../assets/neovim/blink-sun.svg)。
 
-## 拟议交付步骤
+## 实现与检查
 
-1. **生成色表**时只读 [Sun](../palette/sun.json) 和 [Moon](../palette/moon.json)，产出随仓库提交的 `lua/alola/palette.lua`。角色无效时停止写入，重复生成应无差异。
-2. **加载主题**时，根目录 `colors/` 下的三个入口共用一个 Lua 加载器。数据缺失时在 `:highlight clear` 前中止。用 [`nvim_set_hl`](https://neovim.io/doc/user/api/#nvim_set_hl%28%29) 在命名空间 0 先设置 `Normal`，再设置其他组。每组在直接定义属性和链接到另一组之间二选一。最后写入主题名。运行时无需读取 JSON、运行生成器或调用 `setup()`，也不嵌套加载主题或另设重载钩子。
-3. **无界面测试**覆盖浅 → 深 → 浅、两套固定外观与相反选项、重复加载、固定切回自动、退出并切到其他主题。断言名称、选项和解析后的颜色正确，每次加载触发一次 `ColorScheme`。退出后再改背景选项，Alola 不应重新接管。
-4. **实机验收**在本地和 SSH 下用日月两版复查 Lua 示例、中英文诊断、补全和差异。分别记录原生环境和可选集成的版本、截图、终端能力与失败项，覆盖 256 色及不支持波浪线的终端。
+[生成器](../scripts/generate-neovim.mjs)先校验两份 JSON 色表，再写出包含真彩色和 [256 色索引](DISPLAY.zh-CN.md)的 [Lua 模块](../lua/alola/palette.lua)。三个入口共用一个[加载器](../lua/alola/init.lua)。它在 `:highlight clear` 前准备好各组，先设置 `Normal`，再在命名空间 0 里定义其余属性或链接，最后写入主题名。只有启用朱印时才会监听 `ColorScheme`，并核对 `g:colors_name`。切换失败且 Alola 仍在生效时，朱印会保留。关闭朱印并重载、切换到其他主题或检测到状态栏已被替换后，监听会自行移除。
 
-## 离线证据与待审核取舍
+- **无界面检查。** Neovim 0.12.0、0.12.7 和 0.13.0 均通过[切换测试](../scripts/test-neovim.lua)。覆盖自动和固定外观、每次加载只触发一次 `ColorScheme`、真彩与索引色属性、色表异常和切回 `quiet`。
+- **界面网格检查。** 在这三个版本里，隔离的 Azalea 会话以 `catppuccin-mocha` 启动。Devon 弹窗标题和状态消息均能显示，日月两版中的宿主链接解析正确，原主题和非真彩下的 `default` 回退均能恢复。Blink 用指定的候选项测试了 ASCII 和图形图标两种布局，单独试用时还覆盖了早于和晚于 Alola 加载的顺序。检查范围为单元格颜色，字形覆盖仍取决于字体。
+- **安装检查。** 在隔离的 Neovim 0.13.0 数据目录里，原生软件包可被发现，启动时没有主动切换主题。选用 Moon、切回 `default` 并移除软件包后，新会话已找不到 Alola。
+- **终端检查。** 参见[运行实测](DISPLAY.zh-CN.md)。请用平常的字体打开示例。若 `theme` 看起来像普通文字，可用 `:Inspect` 查看。在本次环境中，在 Lua 缓冲区执行 `:lua vim.treesitter.start()` 后，定义和调用处都能识别为函数。
 
-在 Neovim 0.12.0、0.12.7、0.13.0 的干净无界面进程中，改变 `background` 时 `quiet` 重载一次。`morning` 加载后切深色，`Normal` 仍为浅底，主题名丢失。单独给 `Normal` 设置相反明暗的颜色，选项值和主题名都保留。在 0.12.0 和 0.13.0 中，Vim 语法未给示例里的 `theme` 名称分组，Tree-sitter 能识别其定义和调用。
+## 对比度与待办
 
 | 不透明色值组合 | Sun | Moon |
 | --- | --- | --- |
-| 正文或前景背景互换的选区 | 12.89∶1 | 14.41∶1 |
-| 普通搜索命中 | 6.13∶1 | 10.10∶1 |
-| 当前命中或原生补全选中行 | 6.03∶1 | 9.59∶1 |
-| `muted` 配 `row` | 4.82∶1 | 5.90∶1 |
+| 正文、反色选区、原生补全选中项 | 11.36∶1 | 10.16∶1 |
+| 普通搜索命中 | 10.13∶1 | 7.45∶1 |
+| 当前命中 | 5.34∶1 | 7.42∶1 |
+| `muted` 配 `row` | 4.88∶1 | 4.77∶1 |
+| 朱印文字 | 4.89∶1 | 4.85∶1 |
 
-Sun 的 `muted` 配 `line` 只有 4.00∶1。实测须按实际背景复核，正文至少 7∶1，次要文字、语法与高亮文字至少 4.5∶1。Alola 的加载、渲染、插件集成和 CI 均未验证。
+`muted` 配 `line` 在 Sun 和 Moon 上分别只有 3.03∶1 和 2.10∶1。`line` 仅用于装饰。正文对比度目标为 7∶1，其他文字为 4.5∶1。
 
-**待审核取舍**包括首版以 Neovim 0.12+ 真彩为目标，暂不承诺 256 色兼容。固定外观允许与插件底色不一致，选区优先保证对比度并暂时舍弃语法色。仅在图标实测确认冲突后保留 Blink 这一处例外。
+插件面向 Neovim 0.12+，目标环境为真彩或标准 xterm 256 色。发布前还需复查分屏差异中选区、诊断和搜索命中的叠加效果，以及双语文本、真实语言服务器和 SSH。更广泛的读者评审与 CI 仍待进行。

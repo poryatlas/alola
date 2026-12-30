@@ -4,13 +4,14 @@
 
 [Overview](../README.md) · [Design](DESIGN.md) · [Palette](PALETTE.md)
 
-**No releases yet.** The current work is a design review. All version numbers below are proposed milestones with no target dates.
+**No releases yet.** The standalone [Neovim plugin](NEOVIM.md) implements both palettes and the optional filetype seal. Use the [art guidelines](DESIGN.md#art-guidelines) as the baseline for revisions. All version numbers below are proposed milestones with no target dates.
 
-## Now · Review Sun and Moon
+## Now · Review the running theme
 
-- Compare the [Sun](../assets/fan-sun.svg) and [Moon](../assets/fan-moon.svg) emblems at 52 and 64 px on light and dark backgrounds. Check that the fan and its sun or moon are legible at both sizes.
-- Check that [Sun](../palette/sun.json) and [Moon](../palette/moon.json) define the same roles. Use the [Lua sample and one-line diff](PALETTE.md) to compare both appearances. Record text contrast on the canvas and current row. Flag any confusion between selection, addition and deletion.
-- Before implementing the Neovim plugin, list missing roles for diagnostics, search, selection, tool states and terminal colors. Record which need shared values and which depend on the client.
+1. Open the [Lua example](../examples/theme.lua) in a [clean session](../README.md). Alternate which appearance readers see first. Record what they notice in their own words before sharing the [design rationale](DESIGN.md).
+2. Ask readers to locate the current line, jump between `theme` matches, dismiss completion and identify the added line in the [patch](PALETTE.md). Repeat with a real file they read often. Record the terminal, multiplexer, font, color mode and any place they lost track.
+3. Keep the window and brightness fixed. Ask how the background feels after several minutes. If Sun feels too bright, compare one darker canvas with the original in the same client, then check the current line and menu again. In Moon, compare a single pane with a split before changing a color.
+4. Reproduce each issue under the same [display conditions](DISPLAY.md). Change one thing, repeat the task and check the other appearance. Keep observations about the running theme separate from comments on the [illustrations](../README.md) and emblems.
 
 ## Proposed milestones
 
@@ -18,7 +19,7 @@ Test each tool separately. Install Alola in a clean configuration and confirm th
 
 ### v0.1 · Neovim
 
-Review the [Neovim proposal](NEOVIM.md) for switching behavior, highlight mappings and the test plan.
+Use the [Neovim guide](NEOVIM.md) to reproduce the switching tests and review highlights in context. Check the [companion terminal profiles](TERMINAL.md) against the [display measurements](DISPLAY.md) with and without multiplexers. Treat embedded shells as a separate experiment.
 
 Load the standalone plugin in plain Neovim. Change `background` in both directions and try both fixed choices. Verify that syntax, diagnostics, search and diff highlights return to their original colors after a round trip. Check truecolor over SSH and record any loss of contrast with fewer colors.
 
@@ -38,4 +39,4 @@ Compare the same Lua edit, diff and bilingual messages across all three tools us
 
 ## Open decisions
 
-Choose minimum client versions and a fallback for limited-color terminals after the trials. Decide whether to bundle the Pi files via [`pi.themes`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md). Before distribution, settle the code license and review [artwork reuse](credits.md) separately.
+Confirm minimum client versions and decide how to handle terminals with fewer than 256 colors. Decide whether to bundle the Pi files via [`pi.themes`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md). Before distribution, settle the code license and review [artwork reuse](credits.md) separately.

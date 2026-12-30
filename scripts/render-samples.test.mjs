@@ -5,12 +5,29 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { fanInks, luaExample } from './neovim-scenes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const read = path => readFileSync(join(root, path), 'utf8')
 const names = ['edit', 'selection', 'search', 'completion', 'blink', 'diagnostics', 'diff']
 const appearances = ['sun', 'moon']
 const gallery = names.flatMap(name => appearances.map(side => `assets/neovim/${name}-${side}.svg`))
+
+test('the gallery uses the real Lua example and keeps the fan inks in reading order', () => {
+  const code = luaExample()
+  assert.equal(code.map(line => line.map(([word]) => word).join('')).join('\n') + '\n', read('examples/theme.lua'))
+  const token = value => code.flat().find(([word]) => word.trim() === value)
+  assert.deepEqual(['return', 'local', 'if', '"dark"', 'function'].map(word => token(word)[1]), fanInks)
+  assert.deepEqual(code[1].find(([word]) => word === 'theme'), ['theme', 'ink', 'title'])
+  assert.deepEqual(code[8].find(([word]) => word === 'theme'), ['theme', 'fn'])
+  assert.equal(token('return')[2], 'italic')
+  for (const side of appearances) {
+    const p = JSON.parse(read('palette/' + side + '.json'))
+    const edit = read(`assets/neovim/edit-${side}.svg`)
+    assert.ok(edit.includes(`fill="${p.seal}"`) && edit.includes('>LUA</text>'))
+    assert.ok(read(`assets/neovim/diff-${side}.svg`).includes('>DIFF</text>'))
+  }
+})
 
 test('the bilingual galleries show the same paired scenes and start with editing', () => {
   for (const page of ['README.md', 'README.zh-CN.md']) {

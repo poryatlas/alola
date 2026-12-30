@@ -1,14 +1,16 @@
-# Alola for Neovim · v0.1 proposal
+# Alola for Neovim · Standalone plugin
 
 **English** · [简体中文](NEOVIM.zh-CN.md)
 
-[Design](DESIGN.md) · [Palette and Lua example](PALETTE.md) · [Roadmap](ROADMAP.md)
+[Design](DESIGN.md) · [Palette and Lua example](PALETTE.md) · [Terminal profiles](TERMINAL.md) · [Roadmap](ROADMAP.md)
 
-**For review. No plugin is available yet.** In the Lua example, find the current `theme` match, select the call and pick a completion. Each step should be clear in Sun (indigo on warm paper) and Moon (ivory on deep indigo). Keep the five-color fan in the artwork and the code background flat.
+**Try the [standalone plugin](../README.md) from this checkout.** In the [paired studies](../README.md), find the current `theme` match, select the call and pick a completion. Each step should be clear in Sun (indigo on warm paper) and Moon (ivory on gray indigo). When the menu closes, the line number and a quiet tint should be enough to find the code again.
 
 ## Choosing and leaving a theme
 
-Installation would leave the active theme alone. The proposed [colorscheme](https://neovim.io/doc/user/syntax/#%3Acolorscheme) commands require a future plugin.
+Start with the [clean session](../README.md) and the [same Lua file](../examples/theme.lua) as the gallery. To try it in a running editor, start Neovim in the repository root and run `:lua vim.opt.rtp:prepend(vim.fn.getcwd())` after startup. The active theme stays in place until you choose a [colorscheme](https://neovim.io/doc/user/syntax/#%3Acolorscheme).
+
+For a persistent installation, add this checkout as a local plugin or place it at `site/pack/themes/start/alola` under the directory printed by `:echo stdpath('data')`. Keep [colors/](../colors/) and [lua/alola/](../lua/alola/) together. Select a theme in your configuration only if you want it on startup. No build, `setup()` or plugin dependencies are required.
 
 | Choice | First load and subsequent changes |
 | --- | --- |
@@ -20,52 +22,66 @@ Keep the exact entry name in `g:colors_name`. Forcing the option back on reload 
 
 Record `:colorscheme` and `:set background?` first. To leave, restore any option you changed and select the previous scheme. If loading fails, use `:colorscheme default`. A highlight reset discards one-off edits, so reapply overrides on [`ColorScheme`](https://neovim.io/doc/user/autocmd/#ColorScheme). Remove any startup selection before uninstalling and verify the original appearance after restart.
 
+## Optional filetype seal
+
+The seal is off by default. To try it with the native status line, set the flag before selecting the theme.
+
+```lua
+vim.g.alola_seal = true
+vim.cmd.colorscheme("alola")
+```
+
+The [seal module](../lua/alola/seal.lua) sets the filename in bold italic and places an ivory-on-vermilion label such as `LUA` beside it. Neovim keeps its read-only and modified flags, diagnostics and ruler. The stamp hides below 48 columns, in special buffers and for empty filetypes or names wider than 8 cells. Custom global formats and window-local overrides keep their own layout.
+
+Set `vim.g.alola_seal` to `false` and reload, or switch to another theme. The native format returns only if Alola still owns the status line. Custom status lines can use the `AlolaFilename` and `AlolaSeal` highlight groups directly.
+
 ## What the reader sees
 
-Pairs use **foreground / background** from the existing [15 roles](PALETTE.md).
+Pairs use **foreground / background** from the existing [20 roles](PALETTE.md).
 
-| Task | Proposed [native groups](https://neovim.io/doc/user/syntax/#highlight-groups) |
+| Task | [Native groups](https://neovim.io/doc/user/syntax/#highlight-groups) |
 | --- | --- |
 | Follow the cursor | `Normal` and `NormalNC` use `ink / canvas`. `LineNr` uses `muted`. Give `CursorLine` only `row` and `CursorLineNr` bold `accent`. Reserve `line` for decoration such as `WinSeparator`. |
 | Select text | `Visual` and `VisualNOS` use `canvas / ink`. Explicit colors sacrifice syntax hues inside the selection to keep comments legible. |
-| Find the next match | `Search` uses `canvas / number`. `CurSearch` and `IncSearch` use bold, underlined `canvas / accent`. Check the current hit after moving with `n` and `N`. |
-| Choose a completion | `Pmenu` uses `ink / panel`, `PmenuMatch` bold `fn`. Give `PmenuSel`, `PmenuKindSel`, `PmenuExtraSel` and `PmenuMatchSel` bold `canvas / accent`. Mark matched letters with an underline on the selected row. |
-| Read a popup or switch splits | `NormalFloat` uses `ink / panel`, `FloatBorder` uses `muted / panel`, `FloatTitle` uses bold `accent`. `StatusLine` uses bold `ink / panel` and `StatusLineNC` uses `muted / canvas`. |
+| Find the next match | `Search` uses underlined `ink / hit`. `CurSearch` and `IncSearch` use bold, underlined `canvas / accent`. Check the current hit after moving with `n` and `N`. |
+| Choose a completion | `Pmenu` uses `ink / panel`, `PmenuMatch` bold `fn`. Give `PmenuSel`, `PmenuKindSel`, `PmenuExtraSel` and `PmenuMatchSel` bold `canvas / ink`. Mark matched letters with an underline on the selected row. |
+| Read a popup or switch splits | `NormalFloat` uses `ink / panel`, `FloatBorder` uses `muted / panel`, `FloatTitle` uses bold italic `ink`. `StatusLine` uses regular `ink / panel` and `StatusLineNC` uses `muted / canvas`. |
 | Review a patch or [split diff](https://neovim.io/doc/user/diff/) | `Added` and `DiffAdd` use `add / plus`. `Removed` and `DiffDelete` use `remove / minus`. Preserve patch signs. In splits, `DiffDelete` marks filler. Give `DiffChange` a `panel` background, `DiffText` bold underlined `ink / row` and `DiffTextAdd` bold underlined `add / plus` when emitted. |
 
 ### When highlights overlap
 
-- **Syntax.** Use `Comment → muted`, `Identifier → ink`, `Statement → keyword`, `Keyword → keyword`, `Function → fn`, `String → str`, `Number → number`. Link [Tree-sitter](https://neovim.io/doc/user/treesitter/#treesitter-highlight-groups) captures to those groups. Cover `@function`, `@function.call`, `@function.method` and `@function.method.call`. Keep `@keyword.function` with keywords. Unclassified text retains the body color.
-- **Language servers.** [Semantic tokens](https://neovim.io/doc/user/lsp/#lsp-semantic-highlight) can overlay Tree-sitter. Link `@lsp.type.function` and `@lsp.type.method` to `Function`. Keep modifiers such as `@lsp.mod.deprecated` style-only. Use `:Inspect` to trace filetype overrides. Leave [priorities](https://neovim.io/doc/user/lua/#vim.hl.priorities), parsers and servers under user control.
+- **Syntax.** Follow the [five inks](DESIGN.md#five-inks-and-a-title). [Tree-sitter](https://neovim.io/doc/user/treesitter/#treesitter-highlight-groups) uses bold italic `ink` for `@function` and `@function.method`, and `fn` for calls and `@keyword.function`. Returns and exceptions use italic `flow`. Conditions and loops get bold `number`, parameters and operators regular `number`. Members and properties use `field`. With basic syntax, `Function`, `Keyword` and `String` use `fn`, `keyword` and `str`, with fewer distinctions.
+- **Language servers.** [Semantic tokens](https://neovim.io/doc/user/lsp/#lsp-semantic-highlight) may override syntax. Function and method tokens use `fn` unless marked `declaration` or `definition`, which take the title style. Properties use `field` and parameters use `number`. `@lsp.mod.deprecated` adds only a strikethrough. Use `:Inspect` to trace overrides. Leave [priorities](https://neovim.io/doc/user/lua/#vim.hl.priorities), parsers and servers under user control.
 - **Diagnostics.** Map [`DiagnosticError`, `DiagnosticWarn`, `DiagnosticInfo`, `DiagnosticHint`](https://neovim.io/doc/user/diagnostic/#diagnostic-highlights) to `remove`, `number`, `fn`, `str` respectively. Keep signs, virtual text and floating messages linked to severity. Give `DiagnosticUnderline*` only an undercurl and matching `sp`. Preserve labels or signs where enabled.
 - **Conflicts.** Select a search hit on a changed line with a warning. Check the rendered text, then exit Visual mode and clear search highlighting. The match and diagnostic should reappear in turn. Group definitions alone cannot confirm this.
 
 ## Optional hosts
 
-Alola would load independently. Users control plugins, `termguicolors`, `cursorline`, `hlsearch`, `incsearch`, blending, borders, signs and status line content.
+Alola loads independently. Users control plugins, `termguicolors`, `cursorline`, `hlsearch`, `incsearch`, blending, borders, signs and status line content.
 
 - **Azalea.nvim.** [lazy.nvim](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/lazy.lua#L77-L90) can [reset `runtimepath`](https://lazy.folke.io/configuration). After startup, verify that Neovim finds the trial copy's `colors/alola.lua` first. Select it for this session only. Preserve [`catppuccin-mocha` and the `default` fallback](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/docs/PRD.md#L94-L95). Check `mini.statusline` progress without overriding its groups.
 - **Devon.nvim.** Respect [Devon's defaults](https://github.com/poryatlas/devon.nvim/blob/4cf867648d1e94c5e165c9962f5eead3babe3e5f/lua/devon/theme.lua#L26-L47) and [Azalea's links](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/ui/theme.lua#L8-L20). Test active borders, titles and filter matches before and after a switch. Leave `Devon*` to the host.
-- **Blink.** The [pinned menu](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91) gives kind icons priority 20000 over the selected row's 10000. A surviving `fn` icon on `accent` measures just 1.03∶1 in Sun and 1.04∶1 in Moon. Give only `BlinkCmpMenuSelection` bold, underlined `ink / row`. Test both `ascii` and `glyph`, with Blink loaded before and after Alola. Leave menu options intact.
+- **Blink.** The [pinned menu](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91) draws kind icons at higher priority than its background. In the attached grid, the selected label and icon both took `PmenuSel` colors. A function icon on the next row kept its own blue. Leave `BlinkCmpMenuSelection` to Blink. The [alternative](../assets/neovim/blink-sun.svg) is worth revisiting only if an icon keeps its blue on the selected row.
 
-## Proposed delivery
+## Implementation and checks
 
-1. **Generate the palette.** Use [Sun](../palette/sun.json) and [Moon](../palette/moon.json) as the sole inputs to a checked-in `lua/alola/palette.lua`. Reject invalid roles before writing. Regeneration must leave no diff.
-2. **Load the scheme.** Three entry files in root `colors/` share one Lua loader. Abort on missing data before `:highlight clear`. Use [`nvim_set_hl`](https://neovim.io/doc/user/api/#nvim_set_hl%28%29) in namespace 0 for `Normal` first, then the remaining groups. Define each as attributes or a link. Set the name last. No runtime JSON, generator, `setup()`, nested theme loads or reload hooks.
-3. **Test headlessly.** Run light → dark → light, both fixed names against the opposite option, repeated loads, fixed → automatic and exit to another scheme. Assert the exact name, option, resolved colors and one `ColorScheme` event per load. A later background change must leave the other scheme in control.
-4. **Review real screens.** Repeat the Lua example, bilingual diagnostics, completion and diff in both appearances locally and over SSH. Check native and optional hosts separately. Record versions, screenshots, terminal capabilities and failures, including 256 colors and terminals without undercurl.
+The [generator](../scripts/generate-neovim.mjs) validates both JSON palettes and writes a [Lua module](../lua/alola/palette.lua) containing RGB values and [256-color indices](DISPLAY.md). The three entries share a [loader](../lua/alola/init.lua). It prepares the groups before `:highlight clear`, sets `Normal` first, then defines attributes or links in namespace 0 and sets the name last. The optional seal checks `g:colors_name` on `ColorScheme`. A failed switch that leaves Alola active keeps the seal. The listener removes itself when the seal is disabled on reload, another theme takes over or the status line has been replaced.
 
-## Offline evidence and open choices
+- **Headless.** [Switching tests](../scripts/test-neovim.lua) passed on Neovim 0.12.0, 0.12.7 and 0.13.0. They check automatic and fixed loads, one `ColorScheme` event per load, RGB and indexed attributes, invalid palette handling and switching back to `quiet`.
+- **Attached grid.** On those three versions, an isolated Azalea session started in `catppuccin-mocha`. Devon’s popup title and status message appeared, its host links resolved in both appearances and the original theme and non-RGB `default` fallback were recoverable. The Blink trial used supplied candidates with ASCII and glyph layouts, including standalone loads before and after Alola. Cell colors were checked. Glyph coverage depends on the font.
+- **Installation.** In an isolated Neovim 0.13.0 data directory the native package was discoverable without activating it. After selecting Moon, switching to `default` and removing the package, a fresh session no longer found Alola.
+- **Terminal.** See [live screen checks](DISPLAY.md). Try the sample with your own font. If `theme` looks like ordinary text, use `:Inspect`. In the test setup, `:lua vim.treesitter.start()` in the Lua buffer enabled captures on both the definition and call.
 
-In clean headless Neovim 0.12.0, 0.12.7 and 0.13.0, changing `background` reloaded `quiet` once. Setting dark after `morning` left a light `Normal` and no scheme name. Giving `Normal` opposite colors directly preserved the option and name. On 0.12.0 and 0.13.0, Vim syntax left `theme` unclassified while Tree-sitter captured its definition and call.
+## Contrast and remaining work
 
 | Opaque pair | Sun | Moon |
 | --- | --- | --- |
-| Body or inverted selection | 12.89∶1 | 14.41∶1 |
-| Ordinary search hit | 6.13∶1 | 10.10∶1 |
-| Current hit or native menu selection | 6.03∶1 | 9.59∶1 |
-| `muted` on `row` | 4.82∶1 | 5.90∶1 |
+| Body, inverted selection or selected native completion | 11.36∶1 | 10.16∶1 |
+| Ordinary search hit | 10.13∶1 | 7.45∶1 |
+| Current hit | 5.34∶1 | 7.42∶1 |
+| `muted` on `row` | 4.88∶1 | 4.77∶1 |
+| Filetype seal | 4.89∶1 | 4.85∶1 |
 
-Sun's `muted` on `line` reaches only 4.00∶1. Recheck actual surfaces against 7∶1 for body text and 4.5∶1 for secondary text, syntax and highlights. Alola loading, rendering, integrations and CI remain untested.
+`muted` on `line` reaches only 3.03∶1 in Sun and 2.10∶1 in Moon. Keep `line` decorative. Target 7∶1 for body text and 4.5∶1 for other text.
 
-**Decisions for review.** Target Neovim 0.12+ with RGB first and defer any 256-color guarantee. Accept a possible mismatch with plugin backgrounds in fixed mode, and trade syntax colors for contrast in selections. Keep the single Blink exception only if the icon test confirms it.
+The plugin targets Neovim 0.12+ with RGB or a standard xterm-256 palette. Check selection over a diagnostic and a search hit in a split diff, bilingual text, live language servers and SSH before release. Broader reader trials and CI remain open.
