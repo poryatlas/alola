@@ -1,0 +1,22 @@
+{
+  "name": "Alola Moon",
+  "foreground": "#FFF1D8",
+  "background": "#313B49",
+  "cursorColor": "#B2D5F7",
+  "black": "#0F2F4B",
+  "red": "#FFA79D",
+  "green": "#94D7A2",
+  "yellow": "#FFCF75",
+  "blue": "#98CEFD",
+  "purple": "#D8BAF0",
+  "cyan": "#75D6BE",
+  "white": "#FFF1D8",
+  "brightBlack": "#C6C1B1",
+  "brightRed": "#FFBAB3",
+  "brightGreen": "#ACE0B6",
+  "brightYellow": "#FFDA93",
+  "brightBlue": "#AFD9FD",
+  "brightPurple": "#E1C9F3",
+  "brightCyan": "#93DFCC",
+  "brightWhite": "#FFFFFF"
+}

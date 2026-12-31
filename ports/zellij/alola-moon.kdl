@@ -1,0 +1,124 @@
+themes {
+    alola-moon {
+        text_unselected {
+            base "#FFF1D8"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        text_selected {
+            base "#FFF1D8"
+            background "#414D5D"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        ribbon_unselected {
+            base "#FFF1D8"
+            background "#273545"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        ribbon_hover {
+            base "#FFF1D8"
+            background "#414D5D"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        ribbon_selected {
+            base "#313B49"
+            background "#FFF1D8"
+            emphasis_0 "#554D42"
+            emphasis_1 "#414D5D"
+            emphasis_2 "#273545"
+            emphasis_3 "#503843"
+        }
+        table_title {
+            base "#FFF1D8"
+            background "#273545"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        table_cell_unselected {
+            base "#FFF1D8"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        table_cell_selected {
+            base "#FFF1D8"
+            background "#414D5D"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        list_unselected {
+            base "#FFF1D8"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        list_selected {
+            base "#FFF1D8"
+            background "#414D5D"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        frame_unselected {
+            base "#C6C1B1"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        frame_selected {
+            base "#98CEFD"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        frame_highlight {
+            base "#B2D5F7"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        exit_code_success {
+            base "#94D7A2"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+        exit_code_error {
+            base "#FFA79D"
+            background "#313B49"
+            emphasis_0 "#FFCF75"
+            emphasis_1 "#98CEFD"
+            emphasis_2 "#75D6BE"
+            emphasis_3 "#FFA79D"
+        }
+    }
+}

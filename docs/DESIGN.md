@@ -4,7 +4,7 @@
 
 [Overview](../README.md) · [Palette](PALETTE.md) · [Roadmap](ROADMAP.md)
 
-**Neovim is ready for local trials.** Compare the [running theme](NEOVIM.md) with the studies below. Terminal profiles, T3 Code and Pi are proposals.
+**Try the [terminal profiles](TERMINAL.md), [Neovim plugin](NEOVIM.md) and [Pi themes](PI.md) locally.** Compare the running themes with the studies below. T3 Code remains planned.
 
 ## Art direction · Ink on paper
 
@@ -59,6 +59,19 @@ The definition name is the title of a passage. Give it bold italic body ink. Its
 3. Repeat with [RGB and 256 colors](DISPLAY.md), directly and through a multiplexer. Aim for at least 7∶1 for body text and 4.5∶1 for other text on its actual background. Check legibility with italics unavailable. Contrast alone cannot establish warmth or hierarchy.
 4. Return a change for revision if either appearance loses its warmth, decoration draws attention ahead of the code, or a state is identifiable by hue alone. Record the failing scene, host, observed effect and any deliberate platform exception. Attach paired examples and measurements using the [contributing guide](../CONTRIBUTING.md).
 
+## Reading priorities
+
+Keep the woodblock composition at text size. Use these priorities when the host has fewer controls than the [20 roles](PALETTE.md).
+
+| In reading order | Preserve | When the host cannot separate roles |
+| --- | --- | --- |
+| Page and continuous text | Broad opaque paper, ordinary names and punctuation in `ink`, quiet comments in `muted`. | Measure on the actual default background. Return long metadata or output to body ink before sacrificing legibility. |
+| Structure | A definition or heading in title weight. Use the five inks for a short exit, binding, test, string and call. Keep fields quieter. | Let repeated types, parameters and operators recede first. Keep a single function color if the host cannot distinguish calls. |
+| Momentary focus | A small accent, a visible pointer or underline and legible selected text. | When only the fill is configurable, test the original foreground on it. Preserve the native selection if needed. |
+| Evidence and decoration | Keep signs, labels and exit codes visible. Reserve `line` for decoration and the small optional seal for the filename. | Drop ornament first. Never turn an entire tool panel or prompt into a seal. |
+
+The fan table above describes the current Lua study. [Neovim trials](NEOVIM.md#cross-language-reading-trial) test changes to emphasis. Keep the underlying colors fixed while comparing the maps.
+
 ## What carries across tools
 
 Follow the [same Lua change](PALETTE.md) from editing to review. Replace a fixed `"dark"` argument with `vim.o.background`. In both appearances, the reader should be able to identify the change and return to the text after an interruption.
@@ -67,20 +80,22 @@ Follow the [same Lua change](PALETTE.md) from editing to review. Replace a fixed
 | --- | --- |
 | Edit in [Neovim](NEOVIM.md) | After dismissing completion, find the active line again. Its tint should leave the function and argument easy to distinguish. |
 | Run a test in a [terminal](TERMINAL.md) | Read the path and error together. Keep the prompt short and put emphasis on the exit status. Check the result [through a multiplexer and with fewer colors](DISPLAY.md). |
+| Inspect the diff in [Pi Coding Agent](PI.md) | Keep the explanation readable beside tool output. Use short status labels and preserve the signs on the two changed lines, even in monochrome. |
 | Discuss the patch in T3 Code | Keep long replies on a quiet surface. Give the code block a subtle change of background and reserve a clear focus cue for the composer. |
-| Inspect the diff in Pi Coding Agent | Keep the explanation readable beside tool output. Use short status labels and preserve the signs on the two changed lines, even in monochrome. |
 
 The [Sun](../palette/sun.json) and [Moon](../palette/moon.json) palettes share the same [roles](PALETTE.md). Keep the visual hierarchy across clients even when they expose fewer controls. Focus moves from vermilion to pale blue. Preserve the host’s signs, warning symbols and status labels.
 
 ## One repository, independent themes
 
-Keeping the palettes together lets us review a role change across all three tools. Each tool still needs its own mapping and loading tests. The Neovim entry points are in this checkout. The other two rows describe planned ports.
+[Terminal, Neovim and Pi](ROADMAP.md) share first priority. All three have loadable files in this checkout. Review each mapping on its own and keep installation separate from activation.
 
 | Target | Output and appearance selection | Example mapping |
 | --- | --- | --- |
+| [Terminal](TERMINAL.md) | [Sun and Moon files](../ports/terminal/) for kitty, Ghostty, Alacritty and WezTerm (live Linux trials) plus iTerm2, Windows Terminal, foot and Konsole (offline-validated, awaiting host trials) share one ANSI table. Try fixed choices in a new instance first. | Map `fn` to ANSI blue. An application can also request RGB directly. |
+| [Zellij](TERMINAL.md#try-zellij) · optional multiplexer UI | Two [KDL files](../ports/zellij/) offer fixed or paired selection. The active tab reverses paper and ink. Pane content keeps the outer terminal’s palette. | Map `fn` to the focused frame. |
 | Neovim | The root contains `colors/` and `lua/alola/` so Neovim can [load the plugin directly](https://neovim.io/doc/user/syntax/#%3Acolorscheme). On load, `alola` reads [`background`](https://neovim.io/doc/user/options/#%27background%27). `light` selects Sun and `dark` selects Moon. Use `alola-sun` and `alola-moon` as fixed choices. | Map `fn` to `Function`. |
-| T3 Code | Generate one theme in `ports/t3code/` for web and desktop only. Start with `canvas` and `accent`, override individual roles with `colors` and define the other appearance in `variants.light` or `variants.dark`. | Use `codeBackground` and `codeForeground` for the block. The theme guide exposes no separate function color. |
-| Pi Coding Agent | Generate two [JSON themes](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md) in `ports/pi/`. Allow either name alone or the light/dark pair `alola-sun/alola-moon`. If the terminal cannot signal changes reliably, use a fixed choice. | Map `fn` to `syntaxFunction`. |
+| [Pi Coding Agent](PI.md) · Pi 1.12 | Two [JSON themes](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md) live in `ports/pi/`. Select either name alone or the light/dark pair `alola-sun/alola-moon`. If the terminal cannot signal changes reliably, use a fixed choice. | Map `fn` to `syntaxFunction` for [tokens Pi recognizes](PI.md#code-highlighting-in-pi). |
+| T3 Code · later | Generate one theme in `ports/t3code/` for web and desktop only. Start with `canvas` and `accent`, override individual roles with `colors` and define the other appearance in `variants.light` or `variants.dark`. | Use `codeBackground` and `codeForeground` for the block. The theme guide exposes no separate function color. |
 
 ## Changing a color
 

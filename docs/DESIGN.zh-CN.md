@@ -4,7 +4,7 @@
 
 [项目概览](../README.zh-CN.md) · [配色说明](PALETTE.zh-CN.md) · [路线图](ROADMAP.zh-CN.md)
 
-**Neovim 版可以本地试用。** 请把 [实际运行的主题](NEOVIM.zh-CN.md)与下面的试样对照。配套终端主题、T3 Code 和 Pi 仍是提案。
+**[终端配色](TERMINAL.zh-CN.md)、[Neovim 插件](NEOVIM.zh-CN.md)和 [Pi 主题](PI.zh-CN.md)均可本地试用。** 请把实际运行的主题与下面的试样对照。T3 Code 留待后续。
 
 ## 美术风格 · 纸墨感
 
@@ -59,6 +59,19 @@
 3. 用[真彩和 256 色](DISPLAY.zh-CN.md)各试直连与经过复用器的情况。按文字实际所在底色计算，正文对比度至少 7∶1，其他文字至少 4.5∶1。再看没有斜体时是否易读。暖意和主次关系仍要靠实际阅读判断。
 4. 任一外观失去暖意、装饰先于代码吸引目光，或某个状态只能凭颜色辨认，都应退回调整。按[贡献指南](../CONTRIBUTING.md)记录具体场景、宿主、现象和有意保留的平台差异，附上日月对照和测量结果。
 
+## 阅读主次
+
+把木版画的构图落实到小字上。宿主无法分别控制 [20 个角色](PALETTE.zh-CN.md)时，按下表取舍。
+
+| 阅读顺序 | 要保住什么 | 宿主无法细分时 |
+| --- | --- | --- |
+| 纸面和连续正文 | 大块不透明纸色，名称和标点用 `ink`，注释用安静的 `muted`。 | 按实际默认底色测量。大段附加信息或输出难读时先恢复正文墨色。 |
+| 结构 | 定义或标题有题字的分量。扇面五色分别点出出口、绑定、判断、字符串和调用，字段轻一些。 | 优先减轻重复类型、参数和运算符的分量。无法区分定义与调用时共用一种函数色。 |
+| 临时焦点 | 小面积强调、可见的指针或下划线、清晰的选中文字。 | 只能调底色时，用原前景实测，必要时保留原生选区。 |
+| 证据和点缀 | 保留符号、标签和退出码。`line` 只作装饰，小朱印仅在文件名旁按需出现。 | 优先舍去装饰。工具面板和整条提示符都不铺成朱印。 |
+
+上面的扇色表描述现有 Lua 试样。[Neovim 跨语言试读](NEOVIM.zh-CN.md#跨语言试读)将比较不同的主次安排，对照映射时固定原色值。
+
 ## 不同工具里的阅读体验
 
 沿着[同一处 Lua 改动](PALETTE.zh-CN.md)从编辑走到审阅，把写死的 `"dark"` 换成 `vim.o.background`。在两种外观下，读者都应该能认出改动，也能在被打断后找到刚才读到的地方。
@@ -67,20 +80,22 @@
 | --- | --- |
 | 在 [Neovim](NEOVIM.zh-CN.md) 中编辑 | 关闭补全菜单后，仍能找到当前行。隔着行底色，函数和参数依旧容易区分。 |
 | 在[终端](TERMINAL.zh-CN.md)中跑测试 | 路径和报错能连起来读。提示符保持简短，突出退出状态。再看[经过复用器和降色后的表现](DISPLAY.zh-CN.md)。 |
+| 在 [Pi Coding Agent](PI.zh-CN.md) 中审阅差异 | 工具输出旁的解释仍容易通读。用简短文字标明状态，单色下也保留两行改动前的增删符号。 |
 | 在 T3 Code 中讨论补丁 | 长回复落在安静的底色上，代码块只稍稍换一层底色。输入框获得焦点时有清楚的标记。 |
-| 在 Pi Coding Agent 中审阅差异 | 工具输出旁的解释仍容易通读。用简短文字标明状态，单色下也保留两行改动前的增删符号。 |
 
 [Sun 色表](../palette/sun.json)与 [Moon 色表](../palette/moon.json)共用一套[颜色角色](PALETTE.zh-CN.md)。客户端可控制的细节有多有少，仍要保留相同的主次关系。焦点在 Sun 中用朱红，在 Moon 中用浅蓝。保留宿主的增删符号、警告标记和状态文字。
 
 ## 单仓库维护，按工具独立安装
 
-两套色表放在一起，便于同时审查一次改色对三端的影响。每个工具仍需单独维护字段映射和加载测试。Neovim 入口已在当前仓库中实现，其余两端为规划。
+[终端、Neovim 和 Pi](ROADMAP.zh-CN.md) 并列最高优先级。仓库已提供三端的可加载文件。各端单独评审映射，安装和启用分开。
 
 | 目标 | 产物与外观选择 | 映射示例 |
 | --- | --- | --- |
+| [终端](TERMINAL.zh-CN.md) | kitty、Ghostty、Alacritty 和 WezTerm（已完成 Linux 实测）以及 iTerm2、Windows Terminal、foot 和 Konsole（已离线校验，待实机验证）的[日月配色文件](../ports/terminal/)共用一张 ANSI 表。先在新实例试固定外观。 | 将 `fn` 映射到 ANSI 蓝。应用也可直接指定 RGB。 |
+| [Zellij](TERMINAL.zh-CN.md#试用-zellij) · 可选复用器界面 | 两份 [KDL 文件](../ports/zellij/)可固定选用或配对。当前标签互换纸墨，窗格内容沿用外层终端色表。 | 将 `fn` 映射到聚焦边框。 |
 | Neovim | `colors/` 和 `lua/alola/` 位于仓库根目录，供 Neovim [直接加载](https://neovim.io/doc/user/syntax/#%3Acolorscheme)。`alola` 加载时读取 [`background`](https://neovim.io/doc/user/options/#%27background%27)，`light` 选 Sun，`dark` 选 Moon。另提供固定外观 `alola-sun` 和 `alola-moon`。 | 将 `fn` 映射到 `Function`。 |
-| T3 Code | 在 `ports/t3code/` 生成一份供网页版和桌面版使用的主题。从 `canvas` 和 `accent` 起步，用 `colors` 覆盖个别角色，用 `variants.light` 或 `variants.dark` 定义另一套外观。移动端不在范围内。 | 用 `codeBackground` 和 `codeForeground` 控制代码块底色与前景色。主题指南未提供单独的函数色字段。 |
-| Pi Coding Agent | 在 `ports/pi/` 生成两份 [JSON 主题](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md)。可固定选用其中一套，也可按先浅后深的顺序配对为 `alola-sun/alola-moon`。终端无法可靠通知外观变化时，改用固定外观。 | 将 `fn` 映射到 `syntaxFunction`。 |
+| [Pi Coding Agent](PI.zh-CN.md) · Pi 1.12 | `ports/pi/` 中有两份 [JSON 主题](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md)。可固定选用其中一套，也可按先浅后深的顺序配对为 `alola-sun/alola-moon`。终端无法可靠通知外观变化时，改用固定外观。 | 对 [Pi 能识别的标记](PI.zh-CN.md#pi-内部的代码高亮)，将 `fn` 映射到 `syntaxFunction`。 |
+| T3 Code · 后续 | 在 `ports/t3code/` 生成一份供网页版和桌面版使用的主题。从 `canvas` 和 `accent` 起步，用 `colors` 覆盖个别角色，用 `variants.light` 或 `variants.dark` 定义另一套外观。移动端不在范围内。 | 用 `codeBackground` 和 `codeForeground` 控制代码块底色与前景色。主题指南未提供单独的函数色字段。 |
 
 ## 调整一个颜色角色
 

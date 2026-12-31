@@ -7,7 +7,7 @@
 
 [English](README.md) · **简体中文**
 
-Alola 是一套受木版画启发的 Neovim 配色。**独立插件已实现，尚未发布。** T3 Code 和 Pi Coding Agent 仍在规划中。
+Alola 把木版画的纸墨感带到 [kitty](docs/TERMINAL.zh-CN.md#试用-kitty)、[Ghostty](docs/TERMINAL.zh-CN.md#试用-ghostty)、[Alacritty](docs/TERMINAL.zh-CN.md#试用-alacritty)、[WezTerm](docs/TERMINAL.zh-CN.md#试用-wezterm)、[Zellij](docs/TERMINAL.zh-CN.md#试用-zellij)、[Neovim](#在-neovim-中试用) 和 [Pi Coding Agent](docs/PI.zh-CN.md#试用与恢复)，另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](docs/TERMINAL.zh-CN.md#其余已生成待实机验证的终端配色)。**各端均可独立在本地试用，尚未发布。**
 
 **Sun · 浅色**　暖意在纸上。靛墨落在米灰纸上，当前行薄铺一层杏色。
 
@@ -107,9 +107,9 @@ nvim --clean -c "lua vim.opt.rtp:prepend(vim.fn.getcwd())" -c "set number cursor
 
 ## 项目规划
 
-[路线图](docs/ROADMAP.zh-CN.md)从独立的 [Neovim 主题](docs/NEOVIM.zh-CN.md)开始。先根据读者的实际使用反馈调整日月配色，后续的 T3 Code 和 Pi 主题都计划支持独立选用。
+[路线图](docs/ROADMAP.zh-CN.md)将[终端配色](docs/TERMINAL.zh-CN.md)、[Neovim 跨语言试读](docs/NEOVIM.zh-CN.md#跨语言试读)和 [Pi Coding Agent](docs/PI.zh-CN.md)并列为最高优先级。日月两版可在三端分别试用。Neovim 和 Pi 都能沿用现有终端配色。使用 Pi 时请按终端底色选择明暗。可以离线回放，对照消息和文件预览中的[代码高亮](docs/PI.zh-CN.md#pi-内部的代码高亮)。T3 Code 留在后续计划中。
 
-[配套终端主题](docs/TERMINAL.zh-CN.md)也在设计中。[显示实测](docs/DISPLAY.zh-CN.md)记录了经过不同终端模拟器和复用器后，真彩、256 色和 ANSI 色的表现。
+[显示实测](docs/DISPLAY.zh-CN.md)记录了真彩、256 色和 ANSI 色的已有测量和下一轮检查。
 
 [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [美术与来源](docs/credits.md)
 

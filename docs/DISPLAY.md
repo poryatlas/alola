@@ -1,4 +1,4 @@
-# How Neovim colors reach the screen
+# How colors reach the screen
 
 **English** · [简体中文](DISPLAY.zh-CN.md)
 
@@ -37,7 +37,7 @@ All 18 paths reproduced all 30 requested RGB fills when forced and all 30 propos
 
 1. **RGB.** Preserve the [20 roles](PALETTE.md). Define GUI and `cterm` attributes together. Leave capability detection and `background` to Neovim. Never force `TERM` or rewrite the outer palette.
 2. **256 colors.** Supply deliberate indices on the standard xterm cube and gray ramp. Avoid 0–15 for these roles. Prefer a neutral dark surface with warm text over a saturated blue approximation. Maintain borders, signs and underlines when fills converge.
-3. **16 or 8 colors (proposal only).** Keep host foreground and background, use reverse for selection, underline for matches and explicit `E/W` and `+/-`. Use the proposed [paired ANSI roles](TERMINAL.md) only when chosen. Avoid assuming that 8 is a readable comment color. If 4 (functions) or 8 (comments) fails, fall back to default text with bold or italic where available. Use labels and attributes in monochrome.
+3. **16 or 8 colors (proposal only).** Keep host foreground and background, use reverse for selection, underline for matches and explicit `E/W` and `+/-`. Use the [paired ANSI roles](TERMINAL.md) only when chosen. Avoid assuming that 8 is a readable comment color. If 4 (functions) or 8 (comments) fails, fall back to default text with bold or italic where available. Use labels and attributes in monochrome.
 
 | Roles in order | Sun indices | Moon indices |
 | --- | --- | --- |
@@ -60,6 +60,37 @@ All 18 paths reproduced all 30 requested RGB fills when forced and all 30 propos
 | Removed / minus | 5.47 → 7.86 | 5.67 → 8.65 |
 
 For the eight example text colors across `canvas`, `row` and `panel`, the lowest ratios are 4.83 in Sun RGB and 4.81 in Sun 256. Moon reaches 4.77 and 4.54 respectively.
+
+## Verification matrix
+
+**End-to-end checks.** Start on stock hosts, then repeat with the [kitty, Ghostty, Alacritty and WezTerm profiles](TERMINAL.md#try-a-terminal-profile) where applicable. For each route test a plain shell first, then [Neovim](NEOVIM.md) and [Pi](PI.md) independently. An earlier cell probe, a stored escape sequence and a readable glyph are different kinds of evidence.
+
+| Route | What to vary | Evidence to keep |
+| --- | --- | --- |
+| Direct local | Both appearances, automatic capability detection, verified RGB, then 256 colors. Also try a different stock background. | Compare ANSI, indexed and RGB cells, cursor, selection and resets. Check the Lua fix and Pi transcript separately. |
+| Local → tmux, local → Zellij | Repeat each path separately. Split panes, move focus, select text, detach and reattach from another trial window. | Record per-client capability and background, unchanged jobs, status, active border and actual output. Check whether appearance reports reach the inner client. |
+| SSH with PTY → remote shell, then remote tmux or Zellij | Compare direct SSH with a local multiplexer before SSH. Reattach a disposable remote session. | [OpenSSH](https://man.openbsd.org/ssh_config.5#SendEnv) sends `TERM` with a PTY. Other environment forwarding such as `COLORTERM` depends on client and server policy. Verify remote terminfo at each hop. No profile file or RGB guarantee travels with `TERM`. |
+| 16, 8, monochrome or unknown | Use a genuinely limited host or a controlled test UI. Compare default text with styled output and no color. | Keep the host defaults, labels, signs, pointer and supported attributes. If even these fail, choose plain output or the previous client theme. Low-color adaptations remain proposals. |
+
+From the repository root in a disposable POSIX shell, run `sh scripts/terminal-cells.sh`. The [strip](../scripts/terminal-cells.sh) prints 16 swatches, numbered foregrounds, red variants, [function indices](#editor-colors-and-fallback) beside their RGB values, a mixed selection target and a plain exit status. Judge each blue pair on its intended background. Select across the patch and type after the reset. These sequences style output only.
+
+ANSI 30–37 and 90–97 address the first 16 slots. [SGR](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) `38;5;n` selects a foreground index, including the same low slots. In the standard xterm layout, 16–231 form a cube and 232–255 a gray ramp. `38;2;r;g;b` requests direct RGB. Use 48 for backgrounds. A multiplexer may convert the request. A host may remap or adjust it. If RGB fails, compare an explicit 256-color run in the trial session before considering fewer colors. Never export a guessed `TERM`, change SSH policy or reconfigure a running server to make a probe pass.
+
+**Rendered windows.** See the [terminal profile results](TERMINAL.md#evidence-and-next-checks), [cross-language trial](NEOVIM.md#cross-language-reading-trial) and [Pi startup and renderer checks](PI.md#client-evidence-and-remaining-checks). Pi can approximate RGB differently. Its [explicit indexed files](PI.md#when-only-256-colors-work) change Moon’s success fill to 238. Neovim keeps 236.
+
+**Matching WezTerm profiles and dim text (`SGR 2`).** In separate 90 × 36 windows on Linux under Xvfb, we opened the Lua example in Neovim 0.13.0 and the [synthetic session](PI.md#read-a-synthetic-session) in Pi 1.12.0. We used direct RGB, a fixed matching theme in each client and the [WezTerm test fonts](TERMINAL.md#evidence-and-next-checks). Both windows contained exact `canvas` and `ink` pixels in each appearance. The closest sample in Pi’s `1/11` counter was within three levels per channel of `ink`. By contrast, `SGR 2` in kitty 0.45.0 blended toward the background (`#CBCBCB` 1.62∶1 on white and `#BEBBB6` 1.58∶1 even on Alola Sun; `#ADA598` 4.65∶1 on Alola Moon), while Alacritty 0.16.1 scaled channels toward black (`#091F31` 13.86∶1 on Alola Sun; `#A89F8E` 4.33∶1 on Alola Moon). Check the host’s rendering of dim text before changing a theme key.
+
+**Single vs conflicting clients.** In plain kitty 0.45.0 under Xvfb, one client at a time in RGB let Pi 1.12.0 follow the new background after clean tmux 3.6 reattachment and keep the search position, and let both [Zellij 0.46.2](TERMINAL.md#try-zellij) bars and [Pi syntax colors](PI.md#code-highlighting-in-pi) follow white → black → white and black on reattachment. When a white client and a black client attached **simultaneously**, tmux 3.6 left Pi on `alola-sun` (breaking the black client) and Zellij 0.46.2 switched its paired UI bars session-wide to `alola-moon` (staying Moon on the white client even after the black client exited) while the shared Pi pane mismatched one of the two clients. Keep shared sessions on matching backgrounds or pin fixed themes.
+
+**Isolated loopback OpenSSH trials.** Using disposable unprivileged `sshd` instances on Linux (`127.0.0.1`) under Xvfb with kitty 0.45.0 (Alola Sun and Moon profiles) and OpenSSH PTY forwarding:
+
+- *Direct SSH, stock `AcceptEnv LANG LC_*` (`COLORTERM` unset).* `sh scripts/terminal-cells.sh` preserved all 16 slots, 256-color indices (24/117) and RGB probes. Neovim 0.13.0 auto-detected `termguicolors=true` and `background=light`/`dark` under both `TERM=xterm-kitty` and `TERM=xterm-256color`. Pi 1.12.0 detected light/dark appearance but silently dropped to approximate 256-color under both `TERM` values; enabling `SendEnv COLORTERM` with `AcceptEnv COLORTERM` or setting `PI_TRUE_COLOR=1` restored exact RGB, and `--pi-256 moon` replaced Pi’s approximate `plus` fill (23) with explicit 238.
+- *Local tmux 3.6 → SSH (stock `AcceptEnv`).* Outer tmux reported `xterm-kitty` with `RGB`; inside SSH `TERM=tmux-256color`, `COLORTERM` was unset and `tput colors` returned 256. Neovim 0.13.0 detected `background` and cleanly used Alola’s explicit 256-color indices (`termguicolors=false`); Pi 1.12.0 fell back to approximate 256-color, and `PI_TRUE_COLOR=1` restored exact RGB.
+- *Direct SSH → remote tmux 3.6 or Zellij 0.46.2.* Remote tmux 3.6 set `COLORTERM=truecolor` inside panes even when `client_termfeatures` omitted `RGB` under stock `AcceptEnv` (`SendEnv COLORTERM` added `RGB`); Neovim 0.13.0 rendered RGB in both. With clean `tmux detach-client`, Pi paired reattachment switched Alola Sun → Alola Moon in RGB over SSH. An abruptly closed client still lingering on tmux or Zellij left Pi mismatched, and remote Zellij without `COLORTERM` dropped Pi to 256-color. Cross-host SSH with different terminfo installations remains untested.
+
+**Earlier pane capture only.** In a detached tmux 3.6 test server, the strip retained all 16 slots, both high indices and both RGB requests. Neovim 0.13.0 (`TERM=tmux-256color`) showed Sun and Moon RGB attributes, a current search hit, then Moon and Sun indexed attributes with the seal. Returning to `quiet` removed the seal. No outer terminal rendered this capture.
+
+For each run record versions, route, initial profile, appearance, font, geometry, reported capability, requested and observed colors, contrast, surviving non-color cues and recovery. Mark unsupported and untested cells separately. A failure at one hop should narrow the support claim to the paths that passed.
 
 ## Next real-screen checks
 

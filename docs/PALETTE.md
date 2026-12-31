@@ -2,7 +2,7 @@
 
 **English** · [简体中文](PALETTE.zh-CN.md) · [Design](DESIGN.md)
 
-[Sun](../palette/sun.json) and [Moon](../palette/moon.json) define the same 20 roles as six-digit sRGB hex values. The plugin and illustrations use these JSON files as their source. See the [art guidelines](DESIGN.md#art-guidelines) for the reasoning behind them.
+[Sun](../palette/sun.json) and [Moon](../palette/moon.json) define the same 20 roles as six-digit sRGB hex values. The plugin, [terminal and Pi files](../scripts/generate-ports.mjs) and illustrations use these JSON files as their source. See the [art guidelines](DESIGN.md#art-guidelines) for the reasoning behind them.
 
 ## Where the warmth comes from
 
@@ -17,6 +17,8 @@ The five swatches follow `return`, `local`, `if`, `"dark"` and `function` from l
 
 ## Color roles
 
+These uses describe the current plugin. Hold the values fixed for the [reading trials](ROADMAP.md). Compare how often a role appears and how much of the page it covers. Record [ANSI slots](TERMINAL.md), [Neovim capture experiments](NEOVIM.md#cross-language-reading-trial) and [Pi tokens](PI.md) in their own guides. A host-specific fallback does not add a palette role.
+
 | Role | Sun | Moon | Use |
 | --- | --- | --- | --- |
 | `canvas` | `#EEE9DF` | `#313B49` | Warm paper / gray indigo |
@@ -28,7 +30,7 @@ The five swatches follow `return`, `local`, `if`, `"dark"` and `function` from l
 | `hit` | `#F7DAA0` | `#554D42` | Other matches, with underlined `ink` |
 | `flow` | `#B13115` | `#FFADA1` | Returns and exceptions |
 | `keyword` | `#A42654` | `#D8BAF0` | General keywords such as `local` |
-| `number` | `#835603` | `#FFCF75` | Numbers, conditions, parameters and operators |
+| `number` | `#835603` | `#FFCF75` | Numbers, conditions, parameter declarations and operators |
 | `str` | `#006B58` | `#75D6BE` | Strings |
 | `fn` | `#145C96` | `#98CEFD` | Calls and function keywords |
 | `field` | `#68418E` | `#B3CBD6` | Properties and member names |
@@ -72,4 +74,4 @@ For this design, aim for at least 7∶1 for body text and 4.5∶1 for secondary 
 | Added line | 5.23∶1 | 5.94∶1 |
 | Removed line | 5.47∶1 | 5.67∶1 |
 
-These calculations assume opaque fills. The [Neovim guide](NEOVIM.md) covers search and diagnostics. Compare the [proposed ANSI colors](TERMINAL.md) with [measurements from terminal emulators](DISPLAY.md). Check actual text and overlapping highlights in the running client.
+These calculations assume opaque fills. The [Neovim guide](NEOVIM.md) covers search and diagnostics. Compare the [shared ANSI colors](TERMINAL.md) with [measurements from terminal emulators](DISPLAY.md). Check actual text and overlapping highlights in the running client.

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { contrastRatio } from './contrast.mjs'
 import { readPalette, readNeovimPalette, roles } from './palettes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -50,32 +51,13 @@ test('Neovim generation is reproducible and rejects partial or invalid updates',
   }
 })
 
-// Convert the fixed xterm cube and gray ramp to sRGB. Low slots depend on the host.
-function xterm(index) {
-  assert.ok(index >= 16 && index <= 255)
-  if (index >= 232) return Array(3).fill(8 + 10 * (index - 232))
-  return [36, 6, 1].map(step => [0, 95, 135, 175, 215, 255][Math.floor((index - 16) / step) % 6])
-}
-
-function luminance(rgb) {
-  return rgb.reduce((sum, component, i) => {
-    const c = component / 255
-    return sum + [0.2126, 0.7152, 0.0722][i] * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-  }, 0.05)
-}
-
 for (const name of ['sun', 'moon']) {
   test(name + ' keeps text legible on the editor surfaces in RGB and xterm-256', () => {
     const palette = readNeovimPalette(join(root, 'palette'), name)
-    const rgb = {}, indexed = {}
-    for (const [role, value] of Object.entries(palette)) {
-      rgb[role] = luminance(value.rgb.slice(1).match(/../g).map(c => parseInt(c, 16)))
-      indexed[role] = luminance(xterm(value.cterm))
-    }
-    for (const [mode, colors] of Object.entries({ rgb, indexed })) {
+    for (const mode of ['rgb', 'cterm']) {
       const check = (fg, bg, min = 4.5) => {
-        const ratio = colors[fg] / colors[bg]
-        assert.ok(Math.max(ratio, 1 / ratio) >= min, mode + ' ' + fg + ' / ' + bg)
+        const ratio = contrastRatio(palette[fg][mode], palette[bg][mode])
+        assert.ok(ratio >= min, mode + ' ' + fg + ' / ' + bg)
       }
       for (const surface of ['canvas', 'panel', 'row']) {
         check('ink', surface, 7)
@@ -86,7 +68,7 @@ for (const name of ['sun', 'moon']) {
       check('add', 'plus')
       check('remove', 'minus')
       const distinct = keys => {
-        const values = keys.map(key => palette[key][mode === 'rgb' ? 'rgb' : 'cterm'])
+        const values = keys.map(key => palette[key][mode])
         assert.equal(new Set(values).size, keys.length, name + ' ' + mode + ' merges ' + keys.join(', '))
       }
       distinct(['canvas', 'panel', 'row'])

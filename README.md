@@ -7,7 +7,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Alola is a woodblock-inspired color scheme for Neovim. **The standalone plugin is implemented and unreleased.** T3 Code and Pi Coding Agent are planned.
+Alola brings the paper and ink of woodblock prints to [kitty](docs/TERMINAL.md#try-kitty), [Ghostty](docs/TERMINAL.md#try-ghostty), [Alacritty](docs/TERMINAL.md#try-alacritty), [WezTerm](docs/TERMINAL.md#try-wezterm), [Zellij](docs/TERMINAL.md#try-zellij), [Neovim](#try-it-in-neovim) and [Pi Coding Agent](docs/PI.md#trial-and-recovery), with additional offline-validated terminal profiles for [iTerm2, Windows Terminal, foot and Konsole](docs/TERMINAL.md#additional-terminal-profiles-awaiting-host-trials) awaiting live host checks. **Try each independently from this checkout. No releases yet.**
 
 **Sun · Light.** The warmth is in the paper. Indigo ink sits on warm gray paper with a thin wash of apricot under the current line.
 
@@ -107,9 +107,9 @@ Read `name` on line 9, then locate line number 4. Open **Search** to see the sam
 
 ## Project plan
 
-The [roadmap](docs/ROADMAP.md) starts with a standalone [Neovim theme](docs/NEOVIM.md). Reader feedback on the running theme will guide revisions to both palettes. The planned T3 Code and Pi themes will each work independently.
+The [roadmap](docs/ROADMAP.md) gives equal priority to [terminal profiles](docs/TERMINAL.md), [cross-language Neovim trials](docs/NEOVIM.md#cross-language-reading-trial) and [Pi Coding Agent](docs/PI.md). Try Sun and Moon in each client separately. Neovim and Pi work with your existing terminal profile. In Pi, match the theme to your terminal background. [Compare code highlighting](docs/PI.md#code-highlighting-in-pi) in messages and file previews with the offline replay. T3 Code is planned for a later stage.
 
-The [companion terminal profiles](docs/TERMINAL.md) are also proposals. See the [display study](docs/DISPLAY.md) for measured differences between truecolor, 256 colors and ANSI in terminal emulators and multiplexers.
+See the [display study](docs/DISPLAY.md) for existing measurements and the next checks in RGB, 256 colors and ANSI.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Artwork and credits](docs/credits.md)
 
