@@ -124,6 +124,22 @@ trial=$(mktemp -d) && (
 | 第二批 · 并行覆盖原生桌面设置 | [iTerm2](https://iterm2.com/documentation-preferences-profiles-colors.html)（已生成 `.itermcolors` 并通过 `plistlib` 校验；待在 macOS 实测选中文字替换、最低对比度、粗体和色立方映射）。[Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/color-schemes)（已生成 JSON 并通过官方 schema 校验，有意省略 `selectionBackground`；待在 PowerShell 与 WSL 实测）。 |
 | 第三批 · 桌面差异和能力受限的宿主 | [foot](https://manpages.debian.org/testing/foot/foot.ini.5.en.html)（已通过 `foot 1.25.0 --check-config`；待在 Wayland 实测）与 [Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/profiles.html)（已生成 `.colorscheme` 并通过离线校验；待在 KDE 实测）。[GNOME Terminal](https://help.gnome.org/gnome-terminal/app-colors.html)、GNOME Console、[xterm](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) 与 [Terminal.app](https://support.apple.com/guide/terminal/change-profiles-text-settings-trmltxt/mac) 仍为提案。 |
 
+## 试读命令行工作流
+
+在 POSIX 系统上分别打开 Sun 和 Moon 终端，从仓库根目录运行[试读脚本](../scripts/terminal-workflow.mjs)。只需 Node.js 22 以上和 Git 即可查看带正负号的差异。缺少可选工具或 Neovim 低于 0.12 时，对应步骤显示 `[skip]`。Neovim 0.12 及以上版本会执行下节断言并显示退出状态。可用 Starship 显示提示符，`TERM=dumb` 时跳过。
+
+```sh
+node scripts/terminal-workflow.mjs
+node scripts/terminal-workflow.mjs --pick
+NO_COLOR=1 node scripts/terminal-workflow.mjs
+```
+
+1. 从 `spec.lua:3` 和退出码 1 找到 ripgrep 在 `theme.lua` 中的两处命中。fzf 默认只筛选文件名。加上 `--pick` 后，将 `>` 指针移到 `theme.lua` 并回车，按 Esc 可跳过选择。选择结果不改变后面的修复。
+2. 看 bat 的 ANSI 高亮，找到修正后的调用。对照 Git 和 delta 的减号与加号，再找中文成功消息和退出码 0。经 tmux 重试，并与管道中的纯文本对照。
+3. 每次运行使用临时主目录和 [Lua 示例](../examples/theme.lua)的副本，结束时清理。试用样式只对本次生效，终端色表、shell 启动文件和分页器设置保持原样。
+
+在 Linux 隔离的 tmux 3.6 窗格中，Neovim 0.13.0 与 Starship 1.22.1 显示了两种状态。ripgrep 16.0.0 的路径为蓝色，fzf 0.67.0 为当前命中加下划线，bat 0.25.0 使用 ANSI 语法色。Git 2.53.0 与 delta 0.18.2 都保留正负号，删除用 1 号色，新增用 2 号色。重定向输出不含转义序列。本次检查了窗格与输出流，字体渲染、个人提示符和交互分页仍待读者试用。
+
 ## 用一个修复对照两块界面
 
 本项可选，用 shell 与 Neovim 对照。单测 shell 时，在 POSIX shell 中执行 `false` 后立刻运行 `printf '[!] exit %s\n' "$?"`，核对是否显示 `[!] exit 1`。

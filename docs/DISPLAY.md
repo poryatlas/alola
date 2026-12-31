@@ -72,7 +72,7 @@ For the eight example text colors across `canvas`, `row` and `panel`, the lowest
 | SSH with PTY → remote shell, then remote tmux or Zellij | Compare direct SSH with a local multiplexer before SSH. Reattach a disposable remote session. | [OpenSSH](https://man.openbsd.org/ssh_config.5#SendEnv) sends `TERM` with a PTY. Other environment forwarding such as `COLORTERM` depends on client and server policy. Verify remote terminfo at each hop. No profile file or RGB guarantee travels with `TERM`. |
 | 16, 8, monochrome or unknown | Use a genuinely limited host or a controlled test UI. Compare default text with styled output and no color. | Keep the host defaults, labels, signs, pointer and supported attributes. If even these fail, choose plain output or the previous client theme. Low-color adaptations remain proposals. |
 
-From the repository root in a disposable POSIX shell, run `sh scripts/terminal-cells.sh`. The [strip](../scripts/terminal-cells.sh) prints 16 swatches, numbered foregrounds, red variants, [function indices](#editor-colors-and-fallback) beside their RGB values, a mixed selection target and a plain exit status. Judge each blue pair on its intended background. Select across the patch and type after the reset. These sequences style output only.
+From the repository root in a disposable POSIX shell, run `sh scripts/terminal-cells.sh`. The [strip](../scripts/terminal-cells.sh) prints 16 swatches, numbered foregrounds, red variants, a dim counter between two normal ones, [function indices](#editor-colors-and-fallback) beside their RGB values, a mixed selection target and a plain exit status. Judge each blue pair on its intended background. Select across the patch and type after the reset. These sequences style output only.
 
 ANSI 30–37 and 90–97 address the first 16 slots. [SGR](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) `38;5;n` selects a foreground index, including the same low slots. In the standard xterm layout, 16–231 form a cube and 232–255 a gray ramp. `38;2;r;g;b` requests direct RGB. Use 48 for backgrounds. A multiplexer may convert the request. A host may remap or adjust it. If RGB fails, compare an explicit 256-color run in the trial session before considering fewer colors. Never export a guessed `TERM`, change SSH policy or reconfigure a running server to make a probe pass.
 
@@ -92,6 +92,35 @@ ANSI 30–37 and 90–97 address the first 16 slots. [SGR](https://invisible-isl
 
 For each run record versions, route, initial profile, appearance, font, geometry, reported capability, requested and observed colors, contrast, surviving non-color cues and recovery. Mark unsupported and untested cells separately. A failure at one hop should narrow the support claim to the paths that passed.
 
+## A faint Pi search counter
+
+Run `sh scripts/terminal-cells.sh` and compare the three copies of `1/11`. The middle one uses SGR 2. If it almost disappears, compare the same [Pi search](PI.md#read-a-synthetic-session) in a separate window with one temporary override. Choose the matching row below. Exit the trial shell to undo it.
+
+**kitty · Sun**
+
+```sh
+(
+  trial=$(mktemp -d) || exit 1
+  trap 'rm -rf -- "$trial"' EXIT
+  KITTY_CONFIG_DIRECTORY="$trial" kitty --config "$PWD/ports/terminal/kitty/alola-sun.conf" -o dim_opacity=0.9 sh
+)
+```
+
+**Alacritty · Moon**
+
+```sh
+alacritty --config-file "$PWD/ports/terminal/alacritty/alola-moon.toml" -o 'colors.primary.dim_foreground="#C6C1B1"' -e sh
+```
+
+In Linux Xvfb windows at 82 × 32 cells, we searched the same offline Pi 1.12.0 session for `sheets`. We sampled the interior of the digits in the search box against the actual canvas.
+
+| Host and appearance | Default counter | Temporary override |
+| --- | --- | --- |
+| kitty 0.45.0 · Sun | `#BEBBB6` · 1.58∶1 | `#555C68` · 5.57∶1 |
+| Alacritty 0.16.1 · Moon | `#A89F8E` · 4.33∶1 | `#C6C1B1` · 6.30∶1 |
+
+[kitty’s opacity](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.dim_opacity) affects all faint text. [Alacritty’s dim foreground](https://alacritty.org/config-alacritty.html#colors) here uses Moon’s `muted` for the default foreground. Keep it with Moon. Check whether dim text still looks secondary in other commands. Both overrides stay out of the distributed profiles.
+
 ## Next real-screen checks
 
 Reproduce the clean baseline first. Keep the glyph, font, zoom, pane width and wallpaper fixed. Capture the same region after changing one setting. If a host adjusts foreground contrast, compare actual text too. A reversed solid cell alone may miss that adjustment.
@@ -99,4 +128,4 @@ Reproduce the clean baseline first. Keep the glyph, font, zoom, pane width and w
 - On macOS compare [iTerm2](https://iterm2.com/documentation-preferences-profiles-colors.html) with [Terminal.app](https://support.apple.com/guide/terminal/change-profiles-text-settings-trmltxt/mac). Record minimum contrast, bold behavior, color space and whether iTerm2 remaps the 256-color cube. On Windows test [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance) with PowerShell and WSL, including profile overrides and color adjustment. Check [VS Code](https://code.visualstudio.com/docs/terminal/appearance) separately for its minimum contrast rule.
 - Repeat on [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/app-colors.html.en), Konsole and [foot](https://manpages.debian.org/testing/foot/foot.ini.5.en.html). Compare opaque and translucent cells, dimmed panes, font weight, CJK widths, undercurl, selection and cursor. Do not disable user accessibility settings.
 - Repeat locally and over [SSH](https://man.openbsd.org/ssh_config.5#SendEnv), including attaching to a running multiplexer. Record versions, inner and outer `TERM`, `COLORTERM`, `infocmp`, `tput colors`, `:set termguicolors?` and `:set background?`. In tmux record `tmux display-message -p '#{client_termname} #{client_termfeatures}'`. Check each client after reattaching.
-- Follow the same edit through a shell prompt (Starship or plain), `rg` results, fzf selection, Git diff and a pager such as delta or bat. Check tmux’s status line and inactive panes separately. Restore the previous profile and theme. These end-to-end workflows still need testing.
+- Repeat the [CLI workflow](TERMINAL.md#read-a-cli-workflow) with a personal prompt and interactive pager. Check tmux’s status line and inactive panes separately. Restore the previous profile and theme.

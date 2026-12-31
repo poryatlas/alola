@@ -72,7 +72,7 @@
 | 分配 PTY 的 SSH → 远端 shell，再进入远端 tmux 或 Zellij | 对照直接 SSH 和先进入本地复用器再 SSH。重连一次临时远端会话。 | [OpenSSH](https://man.openbsd.org/ssh_config.5#SendEnv) 请求 PTY 时传递 `TERM`。`COLORTERM` 等变量的转发取决于客户端和服务端策略。逐层核对远端 terminfo。`TERM` 不携带配色文件，也不保证真彩可用。 |
 | 16 色、8 色、单色或能力未知 | 用真实受限宿主或可控测试界面。对照默认文字、带样式输出和无色输出。 | 保留宿主默认色、标签、符号、指针和可用字形。仍难辨时选择纯文本或恢复客户端原主题。低色适配仍是提案。 |
 
-在临时 POSIX shell 的仓库根目录运行 `sh scripts/terminal-cells.sh`。[色条](../scripts/terminal-cells.sh)依次显示 16 个色块、带编号的前景、几种红色、[函数色索引](#编辑器配色与回退)及对应 RGB 值、供混色选中的一行和纯文本退出状态。两组蓝色只在各自适用的底色上判断。用鼠标跨色选中差异行，复位后试输入。这些序列只改变输出样式。
+在临时 POSIX shell 的仓库根目录运行 `sh scripts/terminal-cells.sh`。[色条](../scripts/terminal-cells.sh)依次显示 16 个色块、带编号的前景、几种红色、夹在两处普通计数之间的弱化计数、[函数色索引](#编辑器配色与回退)及对应 RGB 值、供混色选中的一行和纯文本退出状态。两组蓝色只在各自适用的底色上判断。用鼠标跨色选中差异行，复位后试输入。这些序列只改变输出样式。
 
 ANSI 30–37 和 90–97 使用前 16 个色槽。[SGR](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) 的 `38;5;n` 选择前景索引，低位仍指向这些色槽。标准 xterm 布局中，16–231 为色立方，232–255 为灰阶。`38;2;r;g;b` 直接请求 RGB。设背景时把 38 换成 48。复用器可能降色，宿主也可能重映射或修正。若真彩传递失败，先在试用会话中显式测 256 色，再考虑更少的颜色。不要为通过探针而导出猜测的 `TERM`、改 SSH 策略或重配运行中的服务。
 
@@ -92,6 +92,35 @@ ANSI 30–37 和 90–97 使用前 16 个色槽。[SGR](https://invisible-island
 
 每次记录版本、路径、初始配置、外观、字体、窗口尺寸、能力声明、请求色和实测色、对比度、仍可辨认的非颜色线索及恢复结果。区分不支持与未测试。某一层失败时，只对通过的路径声明支持。
 
+## Pi 搜索计数太淡
+
+运行 `sh scripts/terminal-cells.sh`，对照三处 `1/11`。中间一处使用 SGR 2 弱化文字。若几乎看不见，按下表选择对应命令，在新窗口里用一项临时设置复测[同一次 Pi 搜索](PI.zh-CN.md#试读模拟会话)。退出试用窗口即可撤销。
+
+**kitty · Sun**
+
+```sh
+(
+  trial=$(mktemp -d) || exit 1
+  trap 'rm -rf -- "$trial"' EXIT
+  KITTY_CONFIG_DIRECTORY="$trial" kitty --config "$PWD/ports/terminal/kitty/alola-sun.conf" -o dim_opacity=0.9 sh
+)
+```
+
+**Alacritty · Moon**
+
+```sh
+alacritty --config-file "$PWD/ports/terminal/alacritty/alola-moon.toml" -o 'colors.primary.dim_foreground="#C6C1B1"' -e sh
+```
+
+在 Linux Xvfb 的 82 × 32 窗口中，使用 Pi 1.12.0 的同一份离线会话搜索 `sheets`，在搜索框数字的笔画内部取样，与实际底色计算对比度。
+
+| 宿主与外观 | 默认计数 | 临时设置 |
+| --- | --- | --- |
+| kitty 0.45.0 · Sun | `#BEBBB6` · 1.58∶1 | `#555C68` · 5.57∶1 |
+| Alacritty 0.16.1 · Moon | `#A89F8E` · 4.33∶1 | `#C6C1B1` · 6.30∶1 |
+
+[kitty 的透明度选项](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.dim_opacity)会影响所有弱化文字。[Alacritty 的弱化前景](https://alacritty.org/config-alacritty.html#colors)在此取 Moon 的 `muted`，仅用于 Moon 的默认前景。请复查其他命令中的弱化文字是否仍有主次。分发的配色文件保留原有行为。
+
 ## 下一轮实机检查
 
 先复现干净配置下的基准。固定字形、字体、缩放、窗格宽度和壁纸，每次只改变一个设置，对照同一区域。若宿主会修正前景对比度，还要检查真实文字。仅测反色填充的空白格可能漏掉这类修正。
@@ -99,4 +128,4 @@ ANSI 30–37 和 90–97 使用前 16 个色槽。[SGR](https://invisible-island
 - macOS 对照 [iTerm2](https://iterm2.com/documentation-preferences-profiles-colors.html) 和 [Terminal.app](https://support.apple.com/guide/terminal/change-profiles-text-settings-trmltxt/mac)。记录最低对比度、粗体、色彩空间，以及 iTerm2 是否重映射 256 色。Windows 用 [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance) 分测 PowerShell 和 WSL，记录配置覆盖和颜色修正。单独检查 [VS Code](https://code.visualstudio.com/docs/terminal/appearance) 集成终端的最低对比度规则。
 - 在 [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/app-colors.html.en)、Konsole 和 [foot](https://manpages.debian.org/testing/foot/foot.ini.5.en.html) 复测。对照不透明和半透明单元格、失焦窗格、字重、中文宽度、波浪线、选区和光标。保留用户的辅助功能设置。
 - 对照本地和 [SSH](https://man.openbsd.org/ssh_config.5#SendEnv)，包括重连已有复用会话。记录版本、内外层 `TERM`、`COLORTERM`、`infocmp`、`tput colors`、`:set termguicolors?` 和 `:set background?`。在 tmux 中记录 `tmux display-message -p '#{client_termname} #{client_termfeatures}'`。重连后逐个客户端检查。
-- 用同一次修改检查 shell 提示符（原生或 Starship）、`rg` 结果、fzf 选区、Git 差异，以及 delta 或 bat 等分页显示。单独检查 tmux 状态栏和失焦窗格。最后恢复原配置和主题。这些完整工作流仍待验证。
+- 在个人提示符和交互分页器中复测[命令行工作流](TERMINAL.zh-CN.md#试读命令行工作流)。单独检查 tmux 状态栏和失焦窗格。最后恢复原配置和主题。

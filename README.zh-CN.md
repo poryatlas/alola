@@ -109,7 +109,7 @@ nvim --clean -c "lua vim.opt.rtp:prepend(vim.fn.getcwd())" -c "set number cursor
 
 [路线图](docs/ROADMAP.zh-CN.md)将[终端配色](docs/TERMINAL.zh-CN.md)、[Neovim 跨语言试读](docs/NEOVIM.zh-CN.md#跨语言试读)和 [Pi Coding Agent](docs/PI.zh-CN.md)并列为最高优先级。日月两版可在三端分别试用。Neovim 和 Pi 都能沿用现有终端配色。使用 Pi 时请按终端底色选择明暗。可以离线回放，对照消息和文件预览中的[代码高亮](docs/PI.zh-CN.md#pi-内部的代码高亮)。T3 Code 留在后续计划中。
 
-[显示实测](docs/DISPLAY.zh-CN.md)记录了真彩、256 色和 ANSI 色的已有测量和下一轮检查。
+从[命令行检查失败](docs/TERMINAL.zh-CN.md#试读命令行工作流)开始，在[编辑器](examples/theme.lua)和 [Pi 离线回放](docs/PI.zh-CN.md#试读模拟会话)中追踪同一处修复。[显示实测](docs/DISPLAY.zh-CN.md)记录了真彩、256 色和 ANSI 色的已有测量和下一轮检查。
 
 [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [美术与来源](docs/credits.md)
 

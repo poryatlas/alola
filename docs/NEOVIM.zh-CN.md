@@ -63,7 +63,7 @@ vim.cmd.colorscheme("alola")
 
 **Tree-sitter 改动。** `@type.builtin`、`@tag` 与 `@tag.builtin` 链接到正文墨色 `Identifier`，`@tag.delimiter` 保留金色 `Special` 以标出代码与文句的分界，`@tag.attribute` 链接到 `AlolaField`，JSX／TSX 自定义组件（`@tag.jsx`、`@tag.tsx`）链接到 `Function`（与函数调用一致）。Markdown 的 `@markup.quote` 与 `@markup.link.url` 链接到不带下划线的 `Comment`，`@markup.link` 到 `Function`，`@markup.link.label` 到 `Underlined`，`@markup.raw` 到 `String`，`@markup.raw.block` 到 `Identifier`，`@markup.list` 到 `Keyword`，不改动 `Special`。20 个角色色表和基础语法未改动。
 
-[原创试样](../examples/reading/)围绕一笔小印刷订单。在干净的 Neovim 0.12.0、0.12.7 和 0.13.0 中不接入 LSP，三个版本在全部九份文件上的网格计数完全一致。各列按最终前景统计非空白字符，箭头表示 Tree-sitter 原映射到当前映射的变化。基础语法单独作对照。日月两版以及 RGB 与索引色属性的计数均一致。
+[原创试样](../examples/reading/)围绕一笔小印刷订单。在干净的 Neovim 0.12.0、0.12.7 和 0.13.0 中不接入 LSP，三个版本在全部十一份文件上的网格计数完全一致。各列按最终前景统计非空白字符，箭头表示 Tree-sitter 原映射到当前映射的变化。基础语法单独作对照。日月两版以及 RGB 与索引色属性的计数均一致。
 
 | 文件和阅读任务 | 总数 | 基础语法金色 | Tree-sitter 金色 | Tree-sitter 墨色 |
 | --- | ---: | ---: | ---: | ---: |
@@ -71,6 +71,8 @@ vim.cmd.colorscheme("alola")
 | [C++](../examples/reading/prints.cpp) · 追进方法看同一处判断 | 219 | 6 | 69 → 37 | 55 → 87 |
 | [Go](../examples/reading/prints.go) · 追踪后端错误 | 240 | 12 | 42 → 20 | 63 → 85 |
 | [Python](../examples/reading/prints.py) · 读短脚本 | 216 | 21 | 62 → 43 | 75 → 94 |
+| [Rust](../examples/reading/prints.rs) · 追踪提前返回和方法调用 | 229 | 35 | 46 → 37 | 76 → 85 |
+| [TypeScript](../examples/reading/prints.ts) · 区分上限和异常出口 | 250 | 11 | 54 → 36 | 65 → 83 |
 | [TSX](../examples/reading/Prints.tsx) · 读前端组件 | 253 | 7 | 72 → 31 | 85 → 121 |
 | [HTML](../examples/reading/prints.html) · 读标签与行内代码 | 182 | 0 | 110 → 36 | 40 → 94 |
 | [TOML](../examples/reading/prints.toml) · 核对订单配置 | 92 | 6 | 11 → 11 | 6 → 6 |
@@ -79,7 +81,9 @@ vim.cmd.colorscheme("alola")
 
 从仓库根目录运行 `nvim --clean -i NONE -n -l scripts/read-neovim.lua`。[试读脚本](../scripts/read-neovim.lua)启动临时的 110 × 32 [界面网格](https://neovim.io/doc/user/api-ui-events/#ui-event-grid_line)，整份文件不折行显示，逐行对照网格与原文。略过空白和双宽字符的第二格，计入注释和字面量。每次单独试一个链接前都重载主题。缺少解析器时跳过该项。最后四列分两组，按同一批单元格的 RGB 和索引色属性分别统计金色、正文墨色。字形面积、屏幕实色和阅读舒适度另行评估。
 
-要复现九行数据，在命令末尾加一个包含 `parser/` 与 `queries/` 的运行时目录。本次用自带的 C、Lua、Markdown 和行内 Markdown，另按[固定版本](https://github.com/nvim-treesitter/nvim-treesitter/blob/a8431a648b04037e054facbc59e6f16d352aebc8/lua/nvim-treesitter/parsers.lua)补入 `cpp go python tsx html toml` 六种解析器及这些语言和 `ecma jsx typescript html_tags` 的[查询](https://github.com/nvim-treesitter/nvim-treesitter/tree/a8431a648b04037e054facbc59e6f16d352aebc8/runtime/queries)。脚本在子进程注册 TSX。对照 `previous` 和 `current` 两行。TSX 和 HTML 的 `previous-tags` 只还原旧标签链接，Markdown 和 HTML 的 `previous-markup` 只还原旧标记链接。以捕获名命名的试验各改一个链接。
+在 x86-64 Linux 上运行 `bash scripts/check-reading.sh` 可执行[完整检查](../scripts/check-reading.sh)。脚本在临时目录下载并校验固定版本的依赖。`--verify` 模式缺少解析器或查询时会报错。检查逐字核对日月两版实际网格的 RGB 与索引色属性。例如，C++ 第 7 行的 `sheets` 应为粗斜体正文墨色，第 8 行的 `if` 为粗体金色，第 9 行的出口用斜体，第 16 行的调用用常规蓝字。三个固定版本的输出应一致，不设字符占比目标。
+
+要用自己的运行时复现十一行数据，在命令末尾加一个包含 `parser/` 与 `queries/` 的运行时目录。本次用自带的 C、Lua、Markdown 和行内 Markdown，另按[固定版本](https://github.com/nvim-treesitter/nvim-treesitter/blob/a8431a648b04037e054facbc59e6f16d352aebc8/lua/nvim-treesitter/parsers.lua)补入 `cpp go python rust typescript tsx html toml` 八种解析器及这些语言和 `ecma jsx html_tags` 的[查询](https://github.com/nvim-treesitter/nvim-treesitter/tree/a8431a648b04037e054facbc59e6f16d352aebc8/runtime/queries)。脚本在子进程注册 TSX。对照 `previous` 和 `current` 两行。TSX 和 HTML 的 `previous-tags` 只还原旧标签链接，Markdown 和 HTML 的 `previous-markup` 只还原旧标记链接。以捕获名命名的试验各改一个链接。
 
 **画面试读。** 在 Linux 的 Xvfb 中使用未装 Alola 配色的 kitty 0.45.0，Neovim 0.13.0 的 130 × 37 四分屏同时显示 C++、Go、Python 和 TSX。日月两版均试真彩和显式 256 色。重复的 `unsigned` 和 `int` 退到正文层，粗斜体 `sheets` 题字、粗体判断与蓝色调用仍醒目。改动前，`strong`、`output` 各自的起止标签都会和印数上限争夺注意力。内置类型已回到正文墨色后，单改两个标签链接，TSX 的金色字符从 60 个降至 31 个，正文墨色从 97 个增至 121 个。另在 92 × 48 的 kitty 中（纯白／纯黑和配套 Alola 日月配色）将同一份 [Python](../examples/reading/prints.py) 和 [TSX](../examples/reading/Prints.tsx) 与 [Pi 1.12.0](PI.zh-CN.md#客户端实测与待测项) 并排对照；两端均无需改动色表色值就能看清上限、警告和定义。
 
@@ -102,7 +106,7 @@ nvim --clean -i NONE -n -l scripts/read-neovim.lua "$PARSER_RUNTIME" --lsp
 | Python · basedpyright 1.40.3 | 216 | 56 → 33 | 52 → 75 | `if` 保留粗体金色，`raise` 与 `return` 保留斜体流转色。服务器将 `int` 识别为类，因此显示具名类型色。 |
 | TSX · typescript-language-server 6.1.0，TypeScript 5.9.3，Node.js 22.22.2 | 253 | 48 → 31 | 104 → 121 | `number` 和 `string` 保留正文墨色。从 `job.title` 的字段追到 `title` 标签属性。 |
 
-四份试样中的 `spare` 声明保留金色，引用回到正文墨色。服务器若缺少声明修饰符，也可能让声明变淡。另把 `@operator` 改为正文墨色，C++ 只再减少 3 个金色字符，Go 减少 2 个。暂时保留粗体判断旁的金色比较符。这轮服务器规则未影响九份试样的基础语法和 Tree-sitter 计数。
+四份试样中的 `spare` 声明保留金色，引用回到正文墨色。服务器若缺少声明修饰符，也可能让声明变淡。另把 `@operator` 改为正文墨色，C++ 只再减少 3 个金色字符，Go 减少 2 个。暂时保留粗体判断旁的金色比较符。这轮服务器规则未影响最初九份试样的基础语法和 Tree-sitter 计数。后来加入的 Rust 和 TypeScript 试样未接入语言服务器。
 
 ### 后续试验
 
@@ -129,6 +133,20 @@ Alola 可独立加载。插件、`termguicolors`、`cursorline`、`hlsearch`、`
 - **Devon.nvim** 沿用 [Devon 默认映射](https://github.com/poryatlas/devon.nvim/blob/4cf867648d1e94c5e165c9962f5eead3babe3e5f/lua/devon/theme.lua#L26-L47)和 [Azalea 的链接](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/ui/theme.lua#L8-L20)。切换前后检查活动边框、标题和筛选匹配。由宿主管理 `Devon*`。
 - **Blink** 的[锁定版本](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91)绘制类型图标时，优先级高于选中行的底色。实际读取界面单元格时，选中行的文字和图标都沿用了 `PmenuSel` 配色，下一行的函数图标保留了蓝色。因此由 Blink 管理 `BlinkCmpMenuSelection`。只有选中行图标仍保留蓝色时，才考虑[备选样式](../assets/neovim/blink-sun.svg)。
 
+### 在 Azalea 窄窗口中试读
+
+用上面所列版本的 Azalea 隔离副本，事先备好插件。开启真彩，从 Alola 仓库根目录启动。启动后执行 `:lua vim.opt.rtp:prepend(vim.fn.getcwd())`，记下主题和 `:setglobal statusline?` 的结果。在临时缓冲区执行 `:colorscheme alola-sun`，再切换到 `alola-moon`，最后回到 `alola-sun`。每次切换后逐条执行以下命令。
+
+```vim
+:lua AlolaPopup = require("devon").popup({width=30, height=4, title="AlolaTest 试读"}); AlolaPopup:open()
+:lua AlolaPopup:destroy(); AlolaPopup=nil
+:lua require("devon").notify("AlolaProgress 裁纸", nil, {key="ReviewProbe"})
+```
+
+读完标题，在状态栏里找消息。用函数名前缀唤起 Blink，在两个候选项间移动选中行。关闭菜单，找回插入点。用 `:colorscheme catppuccin-mocha` 恢复原主题，核对状态栏表达式未变。在这次隔离会话中关闭再开启 `termguicolors`，应先回退到 `default`，再恢复 Mocha。
+
+在 Neovim 0.13.0 的 80 × 32 与 48 × 32 网格中，标题和消息均为 `panel` 上的 `ink`（Sun 10.51∶1，Moon 11.20∶1）。蓝色边框分别达到 5.36∶1 和 7.48∶1。给定两个函数候选项（`theme`、`there`）时，ASCII 和图形图标布局的选中行文字都保留了粗体反色。这些是 RGB 网格观察结果。实际字体回退与真实补全源仍需单独检查。
+
 ## 实现与检查
 
 [生成器](../scripts/generate-neovim.mjs)先校验两份 JSON 色表，再写出包含真彩色和 [256 色索引](DISPLAY.zh-CN.md)的 [Lua 模块](../lua/alola/palette.lua)。三个入口共用一个[加载器](../lua/alola/init.lua)。它在 `:highlight clear` 前准备好各组，先设置 `Normal`，再在命名空间 0 里定义其余属性或链接，最后写入主题名。只有启用朱印时才会监听 `ColorScheme`，并核对 `g:colors_name`。切换失败且 Alola 仍在生效时，朱印会保留。关闭朱印并重载、切换到其他主题或检测到状态栏已被替换后，监听会自行移除。
@@ -150,4 +168,4 @@ Alola 可独立加载。插件、`termguicolors`、`cursorline`、`hlsearch`、`
 
 `muted` 配 `line` 在 Sun 和 Moon 上分别只有 3.03∶1 和 2.10∶1。`line` 仅用于装饰。正文对比度目标为 7∶1，其他文字为 4.5∶1。
 
-插件面向 Neovim 0.12+，目标环境为真彩或标准 xterm 256 色。发布前还需复查分屏差异中选区、诊断和搜索命中的叠加效果，以及双语文本、真实语言服务器和 SSH。更广泛的读者评审与 CI 仍待进行。
+插件面向 Neovim 0.12+，目标环境为真彩或标准 xterm 256 色。发布前还需复查分屏差异中选区、诊断和搜索命中的叠加效果，以及双语文本、真实语言服务器和 SSH。[自动检查](../.github/workflows/checks.yml)的远端结果与读者反馈分开记录。

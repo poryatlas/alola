@@ -10,7 +10,8 @@ local servers = {
 local runtime = arg[1] and vim.fn.fnamemodify(arg[1], ":p") or ""
 assert(runtime == "" or vim.fn.isdirectory(runtime) == 1, "Expected a parser runtime directory")
 local with_lsp = arg[2] == "--lsp"
-assert(not arg[3] and (not arg[2] or with_lsp), "Usage: read-neovim.lua [runtime [--lsp]]")
+local verify = arg[2] == "--verify"
+assert(not arg[3] and (not arg[2] or with_lsp or verify), "Usage: read-neovim.lua [runtime [--lsp|--verify]]")
 local uv = vim.uv
 local input, output = uv.new_pipe(), uv.new_pipe()
 local child = assert(uv.spawn(vim.v.progpath, {
@@ -104,6 +105,57 @@ local function count(lines, palette)
   return total, numberCount, inkCount, indexedNumber, indexedInk
 end
 
+-- Check the final UI cells, including style and the indexed fallback. Aggregate
+-- counts alone cannot tell whether the definition and call exchanged colors.
+local function check_cells(lines, palette, language, file, side)
+  local function expect(line, text, role, style, suffix)
+    local source = lines[line]
+    local label = ("%s:%d %s %q"):format(file, line, side, text)
+    local pos = assert(source:find(text .. (suffix or ""), 1, true), label .. " moved")
+    local start = vim.fn.strdisplaywidth(source:sub(1, pos - 1))
+    for col = start, start + vim.fn.strdisplaywidth(text) - 1 do
+      local id = rows[line - 1][col][2]
+      local attrs = id == 0 and { rgb = {}, indexed = {} } or attributes[id]
+      assert((attrs.rgb.foreground or foreground) == tonumber(palette[role].rgb:sub(2), 16), label .. " RGB " .. role)
+      assert((attrs.indexed.foreground or indexedForeground) == palette[role].cterm, label .. " indexed " .. role)
+      for _, key in ipairs({ "bold", "italic", "underline" }) do
+        local expected = (style or ""):find(key, 1, true) ~= nil
+        assert((attrs.rgb[key] or false) == expected and (attrs.indexed[key] or false) == expected, label .. " " .. key)
+      end
+    end
+  end
+  -- Definition, test, early exit and call on the same print order.
+  local code = {
+    lua = { 2, 3, 4, 9, "theme" },
+    c = { 7, 8, 9, 15 }, cpp = { 7, 8, 9, 16 }, go = { 9, 10, 11, 17, "Sheets" },
+    py = { 1, 2, 3, 9, "sheets", "raise" }, rs = { 6, 7, 8, 16 },
+    ts = { 6, 7, 8, 14, "sheets", "throw" }, tsx = { 3, 8, 8, 9 },
+  }
+  if code[language] then
+    local def, test, exit, call, name, keyword = unpack(code[language])
+    name = name or "sheets"
+    expect(def, name, "ink", "bold italic")
+    expect(test, "if", "number", "bold")
+    expect(exit, keyword or "return", "flow", "italic")
+    -- Some lines also contain the word "sheets" in a bilingual string.
+    expect(call, name, "fn", nil, "(")
+  elseif language == "html" then
+    expect(3, "strong", "ink")
+    expect(3, "sheets", "str")
+    expect(4, "title", "field")
+  elseif language == "toml" then
+    expect(3, "折扇", "str")
+    expect(4, "copies", "field")
+    expect(4, "3", "number")
+  elseif language == "md" then
+    expect(3, "order", "fn", "underline")
+    expect(3, "prints.toml", "muted")
+    expect(12, "return", "flow", "italic")
+  else
+    error("No grid checks for " .. file)
+  end
+end
+
 -- Write an unwrapped line to stdout even when a count exceeds the message width.
 local function report(...)
   io.write(table.concat({ ... }, " "), "\n")
@@ -173,7 +225,10 @@ local function study()
   ]], runtime)
   local palettes = dofile("lua/alola/palette.lua")
   local files = { "examples/theme.lua" }
-  for _, name in ipairs({ "prints.c", "prints.cpp", "prints.go", "prints.py", "Prints.tsx", "prints.html", "prints.toml", "prints.md" }) do
+  for _, name in ipairs({
+    "prints.c", "prints.cpp", "prints.go", "prints.py", "prints.rs", "prints.ts",
+    "Prints.tsx", "prints.html", "prints.toml", "prints.md",
+  }) do
     table.insert(files, "examples/reading/" .. name)
   end
   report("file  syntax  appearance  trial  total  RGB-number  RGB-ink  256-number  256-ink")
@@ -203,6 +258,7 @@ local function study()
         vim.treesitter.get_parser():parse(true)
         return true
       ]]) then
+        if verify then error(file .. ": missing Tree-sitter parser or highlights query") end
         report(file, "treesitter skipped (missing parser or query)")
         break
       end
@@ -258,6 +314,9 @@ local function study()
           ]], side, trial)
           request("nvim_command", "redraw!")
           report(file, mode, side, trial, count(lines, palettes[side]))
+          if verify and mode == "treesitter" and trial == "current" then
+            check_cells(lines, palettes[side], language, file, side)
+          end
         end
       end
       if server then run("vim.lsp.get_client_by_id(...):stop()", server) end

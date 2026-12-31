@@ -53,7 +53,7 @@
 | [编辑补丁](https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/modes/interactive/components/diff.ts)与 shell 输出 | 编辑用带符号的差异色，行内变化的片段可能反色。普通 shell 输出不会自动按语言高亮。 |
 | 输入框草稿 | 实测在发送前键入一行 Python 时仍是单色。草稿和已渲染的消息分开验收。 |
 
-[组件检查](../scripts/check-pi.mjs)已在用户消息和助手回复中逐一验证七种带标签的试样，覆盖 C、C++、Go、Python、TSX、Lua 和 TOML。[离线测试](../scripts/ports.test.mjs)检查语法字色在相应纸色、用户行和三种工具底色上的对比度。实际终端底色单独测量。
+[组件检查](../scripts/check-pi.mjs)已在用户消息和助手回复中逐一验证九种带标签的试样，覆盖 C、C++、Go、Python、Rust、TypeScript、TSX、Lua 和 TOML。[离线测试](../scripts/ports.test.mjs)检查语法字色在相应纸色、用户行和三种工具底色上的对比度。实际终端底色单独测量。
 
 ## 试用与恢复
 
@@ -116,8 +116,9 @@ PI_TRUE_COLOR=0 pi --agent-dir "$trial" --offline --no-session --no-context-file
 - **启动。** Linux 的 Xvfb 上，用 kitty 0.45.0 分别开纯白底、纯黑底窗口，Pi 1.12.0 启动时的固定选择和明暗配对均符合预期。自动配对画面分别与相应固定版一致。仅加载未选择时与对照窗口一致。Sun → Moon → Sun 回到第一次的画面，未保存主题改动。两份显式索引版也分别启动成功。
 - **运行中切换。** 选择 `alola-sun/alola-moon` 后，只重载试用的 kitty 实例，将底色依次从白切到黑再切回白，前景明暗相反。直连与经单个已连接的 tmux 3.6 客户端都能切到 Moon 再切回，最终画面与起点一致。另在直连时，分别改动再恢复两份当前启用的临时用户主题里的 `vars.muted`，无需重启 Pi 就能看到文字重绘。
 - **渲染器。** 可选的[本地客户端检查](../scripts/check-pi.mjs)使用 Pi 自带校验器，逐一核对 56 个字段的 ANSI 输出。载入 12 条模拟消息，在 42、80、110 列检查对话、思考、Markdown 及折叠和展开的 shell 输出，另核对搜索样式和带增删符号的补丁。日月两版的 RGB 和显式索引色均通过。
+- **增量渲染。** 同一检查用[双语短文](../examples/reading/prints.md)模拟分段更新，交给 Pi 1.12.0 渲染。四种组合下，窗口从 80 列缩到 32 列再恢复时，尚未闭合的 Lua 围栏中 `12` 仍保留数字色。折叠再展开思考区后，完整回复在两种宽度下都与一次性渲染一致。中途取消时，已有代码和错误提示同时可见。Shell 输出未结束时保留等待底色，失败后换为错误底色。示例扩展回调在展开时从短标签切回 Pi 默认消息框。32 列搜索框的计数使用 SGR 2，再由 SGR 22 复位。以上使用模拟输入检查真实组件。在线模型传输、已安装的扩展及显示器上弱化文字的对比度仍需单独验证。
 - **全屏回放。** 上述普通底色的 90 × 36 kitty 窗口中，四种组合均通过直连与单个 tmux 3.6 客户端试读。每次重连都保留窗格进程，`sheets` 仍在 11/11。回车到 1/11 后，首个高亮问题与直连画面一致。能返回最后一条回复，核对失败命令、补丁和重试。另在 RGB 试验中展开并读到失败首行。以上为本地界面验证，阅读舒适度仍需独立试读。
-- **计数与弱化文字（SGR 2）。** Pi 的[搜索框](https://github.com/earendil-works/pi/blob/v1.12.0/packages/tui/src/alt-screen-search.ts)用 SGR 2 弱化计数，独立于主题的命中色。实测 kitty 0.45.0 会将 SGR 2 向底色混合：纯白底 `#CBCBCB`（1.62∶1），即使使用 Alola 自带的 Sun 配色也只有 `#BEBBB6`（1.58∶1），Alola Moon 为 `#ADA598`（4.65∶1），黑底为 `#AAAAAA`（9.04∶1）。Alacritty 0.16.1 则把各通道向黑色缩放：纯白底 `#000000`（21.00∶1），Alola Sun `#091F31`（13.86∶1），Alola Moon `#A89F8E`（4.33∶1，略低于 4.5∶1），黑底 `#A8A8A8`（8.83∶1）。请在实际宿主检查弱化文字，用反色命中定位当前项。
+- **计数与弱化文字（SGR 2）。** Pi 的[搜索框](https://github.com/earendil-works/pi/blob/v1.12.0/packages/tui/src/alt-screen-search.ts)用 SGR 2 弱化计数，独立于主题的命中色。实测 kitty 0.45.0 会将 SGR 2 向底色混合：纯白底 `#CBCBCB`（1.62∶1），即使使用 Alola 自带的 Sun 配色也只有 `#BEBBB6`（1.58∶1），Alola Moon 为 `#ADA598`（4.65∶1），黑底为 `#AAAAAA`（9.04∶1）。Alacritty 0.16.1 则把各通道向黑色缩放：纯白底 `#000000`（21.00∶1），Alola Sun `#091F31`（13.86∶1），Alola Moon `#A89F8E`（4.33∶1，略低于 4.5∶1），黑底 `#A8A8A8`（8.83∶1）。可试用[单窗口临时设置](DISPLAY.zh-CN.md#pi-搜索计数太淡)，用反色命中定位当前项。
 - **代码回放与 Neovim 对照。** 在纯白／纯黑和配套 Alola 日月配色的 kitty 窗口（92 × 48，RGB）中，将同一份 [Python](../examples/reading/prints.py) 和 [TSX](../examples/reading/Prints.tsx) 在 Pi 1.12.0 与 Neovim 0.13.0 里并排对照，另在 96 × 49 核对 RGB 和显式 256 色下展开的读取与写入预览。两端无需调整色表色值，都能看清上限（`12`）、警告与退出、定义（`sheets`、`Prints`）和字符串。差异来自宿主词法粒度：Pi 让关键字与 JSX 标签名（`strong`、`output`）共用 `syntaxKeyword`，调用（`sheets(...)`）和普通回复留在墨色或终端默认色，`int`、`print`、`number`、`string` 归入 `syntaxType`（`field`）。
 - **损坏重载与缺配对成员。** 在白底 kitty 0.45.0 中启用临时用户主题后，写入语法损坏的 JSON 或删除必填字段 `colors.text`，画面均与基准逐像素一致且 Pi 正常运行；随后写入有效改动会正常热重载，恢复原文件则逐像素回到基准。当 `alola-sun/alola-moon` 缺少 `alola-moon.json` 时，切到黑底会安全回退到内置 `system` 主题而不退出，切回白底则逐像素恢复 `alola-sun`。
 - **配对重连与多客户端冲突。** 单客户端逐次操作时（90 × 36，kitty，RGB），经 tmux 和 Zellij 正常分离重连均可切换配对主题。但白底与黑底两个客户端**同时**连入同一配对会话时，总有一端失效：tmux 3.6 中 Pi 停在 `alola-sun`（黑底上深靛字 `#0F2F4B` 几乎不可读）；Zellij 0.46.2 中配对标签栏和状态栏对整个会话切到 `alola-moon`，黑底客户端退出后白底端仍停在 Moon，而共享的 Pi 窗格要么留在 Sun（黑底难读）要么切到 Moon（白底上暖白字几乎消失）。共享会话时保持各客户端底色明暗一致，或固定为单套主题。

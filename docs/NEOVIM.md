@@ -63,7 +63,7 @@ Pairs use **foreground / background** from the existing [20 roles](PALETTE.md).
 
 **Tree-sitter changes.** `@type.builtin`, `@tag` and `@tag.builtin` link to `Identifier` (body ink), `@tag.delimiter` keeps `Special` (gold) so angle brackets mark the code/prose boundary, `@tag.attribute` links to `AlolaField`, and custom JSX/TSX components (`@tag.jsx`, `@tag.tsx`) link to `Function` (`fn`, like calls). Markdown `@markup.quote` and `@markup.link.url` link to `Comment` (un-underlined), `@markup.link` to `Function`, `@markup.link.label` to `Underlined`, `@markup.raw` to `String`, `@markup.raw.block` to `Identifier` and `@markup.list` to `Keyword`, without recoloring `Special`. The 20-role palette and basic syntax are unchanged.
 
-The [original fixtures](../examples/reading/) follow a small print order. Clean Neovim 0.12.0, 0.12.7 and 0.13.0 produced identical grid counts across all nine files without an LSP. Each number counts non-whitespace characters with the final foreground indicated. Arrows compare the former and current Tree-sitter mappings. The basic syntax pass is a separate control. Counts agreed across Sun and Moon and across the RGB and indexed attributes.
+The [original fixtures](../examples/reading/) follow a small print order. Clean Neovim 0.12.0, 0.12.7 and 0.13.0 produced identical grid counts across all eleven files without an LSP. Each number counts non-whitespace characters with the final foreground indicated. Arrows compare the former and current Tree-sitter mappings. The basic syntax pass is a separate control. Counts agreed across Sun and Moon and across the RGB and indexed attributes.
 
 | File and reading task | Total | Basic gold | Tree-sitter gold | Tree-sitter body ink |
 | --- | ---: | ---: | ---: | ---: |
@@ -71,6 +71,8 @@ The [original fixtures](../examples/reading/) follow a small print order. Clean 
 | [C++](../examples/reading/prints.cpp) · follow the same check into a method | 219 | 6 | 69 → 37 | 55 → 87 |
 | [Go](../examples/reading/prints.go) · follow a backend error | 240 | 12 | 42 → 20 | 63 → 85 |
 | [Python](../examples/reading/prints.py) · read a short script | 216 | 21 | 62 → 43 | 75 → 94 |
+| [Rust](../examples/reading/prints.rs) · follow the early exit and method call | 229 | 35 | 46 → 37 | 76 → 85 |
+| [TypeScript](../examples/reading/prints.ts) · distinguish the limit from the exception | 250 | 11 | 54 → 36 | 65 → 83 |
 | [TSX](../examples/reading/Prints.tsx) · read a component | 253 | 7 | 72 → 31 | 85 → 121 |
 | [HTML](../examples/reading/prints.html) · read markup and inline code | 182 | 0 | 110 → 36 | 40 → 94 |
 | [TOML](../examples/reading/prints.toml) · check an order | 92 | 6 | 11 → 11 | 6 → 6 |
@@ -79,7 +81,9 @@ The [original fixtures](../examples/reading/) follow a small print order. Clean 
 
 Run `nvim --clean -i NONE -n -l scripts/read-neovim.lua` from the root. The [study](../scripts/read-neovim.lua) starts a disposable 110 × 32 [UI grid](https://neovim.io/doc/user/api-ui-events/#ui-event-grid_line), reads complete unwrapped files and checks the grid against their text. It skips spaces and wide-character continuation cells, counts comments and literals, and reloads the scheme before each single-link experiment. Missing parsers are skipped. Compare the last four columns in pairs. They count gold and body ink from the RGB and indexed attributes of the same cells. A count cannot establish glyph area, physical color or reading comfort.
 
-To reproduce all nine rows, append a runtime directory with `parser/` and `queries/` to the command. We used bundled C, Lua, Markdown and inline Markdown, plus the [parser revisions](https://github.com/nvim-treesitter/nvim-treesitter/blob/a8431a648b04037e054facbc59e6f16d352aebc8/lua/nvim-treesitter/parsers.lua) for `cpp go python tsx html toml` and [queries](https://github.com/nvim-treesitter/nvim-treesitter/tree/a8431a648b04037e054facbc59e6f16d352aebc8/runtime/queries) for those languages and `ecma jsx typescript html_tags`. The script registers TSX in the child. Compare `previous` with `current`. For TSX and HTML, `previous-tags` restores only the old tag links; for Markdown and HTML, `previous-markup` restores only the old markup links. Trials named after a capture each change just that link.
+For the [full check](../scripts/check-reading.sh) run `bash scripts/check-reading.sh` on x86-64 Linux. It downloads and checks the pinned inputs in a temporary directory. In `--verify` mode a missing parser or query fails the run. The check reads actual cells in both appearances and checks both RGB and indexed attributes. For example, C++ line 7 must give `sheets` bold italic body ink, line 8 a bold gold `if`, line 9 an italic exit and line 16 a regular blue call. The output must agree across the three pinned versions. No target percentage is imposed.
+
+To reproduce all eleven rows with your own runtime, append a runtime directory with `parser/` and `queries/` to the command. We used bundled C, Lua, Markdown and inline Markdown, plus the [parser revisions](https://github.com/nvim-treesitter/nvim-treesitter/blob/a8431a648b04037e054facbc59e6f16d352aebc8/lua/nvim-treesitter/parsers.lua) for `cpp go python rust typescript tsx html toml` and [queries](https://github.com/nvim-treesitter/nvim-treesitter/tree/a8431a648b04037e054facbc59e6f16d352aebc8/runtime/queries) for those languages and `ecma jsx html_tags`. The script registers TSX in the child. Compare `previous` with `current`. For TSX and HTML, `previous-tags` restores only the old tag links; for Markdown and HTML, `previous-markup` restores only the old markup links. Trials named after a capture each change just that link.
 
 **Screen review.** In plain kitty 0.45.0 on Linux under Xvfb, a 130 × 37 four-way split in Neovim 0.13.0 showed C++, Go, Python and TSX in both appearances with RGB and explicit 256 colors. Repeated `unsigned` and `int` receded. The bold italic `sheets` title, bold condition and blue call still stood out. Before the tag change, both copies of `strong` and `output` competed with the limit. With built-in types already in body ink, changing just the two tag links took TSX from 60 gold characters to 31 and from 97 body-ink characters to 121. A separate 92 × 48 side-by-side review in kitty (plain white/black and matching Alola Sun/Moon) compared the same [Python](../examples/reading/prints.py) and [TSX](../examples/reading/Prints.tsx) files in Neovim 0.13.0 and [Pi 1.12.0](PI.md#client-evidence-and-remaining-checks); both kept the limit, warning and definitions clear without tuning any palette hex value.
 
@@ -102,7 +106,7 @@ Compare `previous-lsp` with `current`, holding the current Tree-sitter links fix
 | Python · basedpyright 1.40.3 | 216 | 56 → 33 | 52 → 75 | `if` stays bold gold and `raise` and `return` keep italic flow. The server classifies `int` as a class, so it takes the named type color. |
 | TSX · typescript-language-server 6.1.0, TypeScript 5.9.3, Node.js 22.22.2 | 253 | 48 → 31 | 104 → 121 | `number` and `string` stay in body ink. Follow `job.title` from the property to the `title` attribute. |
 
-In all four files the declaration of `spare` stays gold and its use returns to body ink. Servers that omit declaration modifiers can also dim the declaration. Changing `@operator` to body ink removed only three more gold characters in C++ and two in Go. Keep the gold comparison sign beside the bold test for now. All nine basic and Tree-sitter passes stayed unchanged by these server rules.
+In all four files the declaration of `spare` stays gold and its use returns to body ink. Servers that omit declaration modifiers can also dim the declaration. Changing `@operator` to body ink removed only three more gold characters in C++ and two in Go. Keep the gold comparison sign beside the bold test for now. The server rules left the original nine basic and Tree-sitter trials unchanged. The later Rust and TypeScript trials ran without language servers.
 
 ### Further experiments
 
@@ -129,6 +133,20 @@ Alola loads independently. Users control plugins, `termguicolors`, `cursorline`,
 - **Devon.nvim.** Respect [Devon's defaults](https://github.com/poryatlas/devon.nvim/blob/4cf867648d1e94c5e165c9962f5eead3babe3e5f/lua/devon/theme.lua#L26-L47) and [Azalea's links](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/ui/theme.lua#L8-L20). Test active borders, titles and filter matches before and after a switch. Leave `Devon*` to the host.
 - **Blink.** The [pinned menu](https://github.com/saghen/blink.cmp/blob/78336bc89ee5365633bcf754d93df01678b5c08f/lua/blink/cmp/config/completion/menu.lua#L59-L91) draws kind icons at higher priority than its background. In the attached grid, the selected label and icon both took `PmenuSel` colors. A function icon on the next row kept its own blue. Leave `BlinkCmpMenuSelection` to Blink. The [alternative](../assets/neovim/blink-sun.svg) is worth revisiting only if an icon keeps its blue on the selected row.
 
+### Read a narrow Azalea window
+
+Use an isolated, already provisioned copy of the Azalea revision above. Start in the Alola checkout with RGB enabled. After startup run `:lua vim.opt.rtp:prepend(vim.fn.getcwd())`. Note the theme and `:setglobal statusline?`. In a scratch buffer, try `:colorscheme alola-sun`, then `alola-moon`, then `alola-sun` again. At each stop, run these commands one at a time.
+
+```vim
+:lua AlolaPopup = require("devon").popup({width=30, height=4, title="AlolaTest 试读"}); AlolaPopup:open()
+:lua AlolaPopup:destroy(); AlolaPopup=nil
+:lua require("devon").notify("AlolaProgress 裁纸", nil, {key="ReviewProbe"})
+```
+
+Read the title, then find the message in the status line. Open Blink on a function prefix and move the selection between two candidates. Dismiss it and find the insertion point. Restore `:colorscheme catppuccin-mocha` and check that the status line expression is unchanged. In this disposable session, toggling `termguicolors` off and back on should select `default` and then restore Mocha.
+
+On Neovim 0.13.0 at 80 × 32 and 48 × 32 cells, the title and message used `ink` on `panel` (Sun 10.51∶1, Moon 11.20∶1). The blue border reached 5.36∶1 and 7.48∶1 respectively. With two supplied function candidates (`theme`, `there`), the selected label kept its bold inverted colors in ASCII and glyph layouts. These are RGB grid observations. Check actual font fallback and completion from a live provider separately.
+
 ## Implementation and checks
 
 The [generator](../scripts/generate-neovim.mjs) validates both JSON palettes and writes a [Lua module](../lua/alola/palette.lua) containing RGB values and [256-color indices](DISPLAY.md). The three entries share a [loader](../lua/alola/init.lua). It prepares the groups before `:highlight clear`, sets `Normal` first, then defines attributes or links in namespace 0 and sets the name last. The optional seal checks `g:colors_name` on `ColorScheme`. A failed switch that leaves Alola active keeps the seal. The listener removes itself when the seal is disabled on reload, another theme takes over or the status line has been replaced.
@@ -150,4 +168,4 @@ The [generator](../scripts/generate-neovim.mjs) validates both JSON palettes and
 
 `muted` on `line` reaches only 3.03∶1 in Sun and 2.10∶1 in Moon. Keep `line` decorative. Target 7∶1 for body text and 4.5∶1 for other text.
 
-The plugin targets Neovim 0.12+ with RGB or a standard xterm-256 palette. Check selection over a diagnostic and a search hit in a split diff, bilingual text, live language servers and SSH before release. Broader reader trials and CI remain open.
+The plugin targets Neovim 0.12+ with RGB or a standard xterm-256 palette. Check selection over a diagnostic and a search hit in a split diff, bilingual text, live language servers and SSH before release. Track hosted results for the [automated checks](../.github/workflows/checks.yml) separately from reader reports.
