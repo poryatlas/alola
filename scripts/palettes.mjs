@@ -26,12 +26,17 @@ const indices = {
   add: [22, 114], remove: [88, 217], plus: [194, 236], minus: [224, 235], line: [250, 242],
 }
 
-export function readNeovimPalette(dir, name) {
-  const colors = readPalette(dir, name)
+export function paletteIndices(name) {
   const side = ['sun', 'moon'].indexOf(name)
   return Object.fromEntries(roles.map(role => {
     const cterm = indices[role]?.[side]
     if (!Number.isInteger(cterm) || cterm < 16 || cterm > 255) throw Error('Invalid index for ' + role)
-    return [role, { rgb: colors[role], cterm }]
+    return [role, cterm]
   }))
+}
+
+export function readNeovimPalette(dir, name) {
+  const colors = readPalette(dir, name)
+  const slots = paletteIndices(name)
+  return Object.fromEntries(roles.map(role => [role, { rgb: colors[role], cterm: slots[role] }]))
 }

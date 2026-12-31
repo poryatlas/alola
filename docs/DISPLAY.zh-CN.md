@@ -1,4 +1,4 @@
-# Neovim 颜色怎样到达屏幕
+# 颜色怎样到达屏幕
 
 [English](DISPLAY.md) · **简体中文**
 
@@ -60,6 +60,37 @@
 | 删除 / 删除底色 | 5.47 → 7.86 | 5.67 → 8.65 |
 
 示例的八种字色在 `canvas`、`row` 和 `panel` 上的最低对比度，Sun 真彩为 4.83，256 色为 4.81。Moon 分别为 4.77 和 4.54。
+
+## 验证矩阵
+
+**端到端检查。** 先在宿主自带配置中试，适用时再用 [kitty、Ghostty、Alacritty 和 WezTerm 配色](TERMINAL.zh-CN.md#试用终端配色)复测。每条路径先试普通 shell，再分别试 [Neovim](NEOVIM.zh-CN.md) 和 [Pi](PI.zh-CN.md)。早期单元格探针、存下来的转义序列和屏幕上可读的字形分别记录。
+
+| 路径 | 改变的条件 | 保留的证据 |
+| --- | --- | --- |
+| 本地直连 | 两套外观，先自动判断，再测已确认可用的真彩和 256 色。另选一种自带底色。 | 对照 ANSI、索引和 RGB 单元格，检查光标、选区和复位。分别看 Lua 修复和 Pi 对话。 |
+| 本地 → tmux、本地 → Zellij | 每条单独复测。分窗、转移焦点、选字、分离，再从另一个试用窗口重连。 | 逐客户端记录能力、底色、原有任务、状态栏、活动边框和实际输出。检查明暗通知能否到达内层客户端。 |
+| 分配 PTY 的 SSH → 远端 shell，再进入远端 tmux 或 Zellij | 对照直接 SSH 和先进入本地复用器再 SSH。重连一次临时远端会话。 | [OpenSSH](https://man.openbsd.org/ssh_config.5#SendEnv) 请求 PTY 时传递 `TERM`。`COLORTERM` 等变量的转发取决于客户端和服务端策略。逐层核对远端 terminfo。`TERM` 不携带配色文件，也不保证真彩可用。 |
+| 16 色、8 色、单色或能力未知 | 用真实受限宿主或可控测试界面。对照默认文字、带样式输出和无色输出。 | 保留宿主默认色、标签、符号、指针和可用字形。仍难辨时选择纯文本或恢复客户端原主题。低色适配仍是提案。 |
+
+在临时 POSIX shell 的仓库根目录运行 `sh scripts/terminal-cells.sh`。[色条](../scripts/terminal-cells.sh)依次显示 16 个色块、带编号的前景、几种红色、[函数色索引](#编辑器配色与回退)及对应 RGB 值、供混色选中的一行和纯文本退出状态。两组蓝色只在各自适用的底色上判断。用鼠标跨色选中差异行，复位后试输入。这些序列只改变输出样式。
+
+ANSI 30–37 和 90–97 使用前 16 个色槽。[SGR](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) 的 `38;5;n` 选择前景索引，低位仍指向这些色槽。标准 xterm 布局中，16–231 为色立方，232–255 为灰阶。`38;2;r;g;b` 直接请求 RGB。设背景时把 38 换成 48。复用器可能降色，宿主也可能重映射或修正。若真彩传递失败，先在试用会话中显式测 256 色，再考虑更少的颜色。不要为通过探针而导出猜测的 `TERM`、改 SSH 策略或重配运行中的服务。
+
+**窗口渲染。** 见 [终端配色实测](TERMINAL.zh-CN.md#证据和下一步)、[跨语言试读](NEOVIM.zh-CN.md#跨语言试读)和 [Pi 启动与渲染检查](PI.zh-CN.md#客户端实测与待测项)。Pi 对 RGB 的近似可能不同。[显式索引版](PI.zh-CN.md#只有-256-色可用时)把 Moon 工具成功底色改为 238，Neovim 仍用 236。
+
+**与 WezTerm 同色试读及弱化文字（SGR 2）。** 在 Linux 的 Xvfb 下用独立的 90 × 36 窗口，分别在 Neovim 0.13.0 打开 Lua 示例，在 Pi 1.12.0 打开[模拟会话](PI.zh-CN.md#试读模拟会话)。使用直连真彩，各端固定选择同一套外观，沿用 [WezTerm 实测字体](TERMINAL.zh-CN.md#证据和下一步)。日月两版的两个窗口都采到与 `canvas`、`ink` 完全一致的像素。Pi 的 `1/11` 计数中，最接近 `ink` 的像素每通道相差不超过 3 级。相比之下，kitty 0.45.0 的 `SGR 2` 会向底色混合（纯白底 `#CBCBCB` 1.62∶1，Alola Sun 配色也只有 `#BEBBB6` 1.58∶1；Alola Moon 为 `#ADA598` 4.65∶1），Alacritty 0.16.1 则向黑色缩放（Alola Sun `#091F31` 13.86∶1；Alola Moon `#A89F8E` 4.33∶1）。改主题字段前先核对宿主如何绘制弱化文字。
+
+**单客户端与多客户端冲突。** 在 Xvfb 下用普通 kitty 0.45.0 逐次连接单个真彩客户端时，Pi 1.12.0 经 tmux 3.6 正常重连能跟随新底色并保留搜索位置；在 [Zellij 0.46.2](TERMINAL.zh-CN.md#试用-zellij) 中，标签栏与 [Pi 语法色](PI.zh-CN.md#pi-内部的代码高亮)均随白 → 黑 → 白及重连黑底切换。但白底与黑底两个客户端**同时**连入时，tmux 3.6 会让 Pi 留在 `alola-sun`（黑底端难读），Zellij 0.46.2 会把配对标签栏与状态栏对整个会话切到 `alola-moon`（黑底端退出后白底端仍停在 Moon），且共享 Pi 窗格总与其中一端错配。共享会话请保持底色一致或固定为单套主题。
+
+**本机回环 OpenSSH 隔离试验。** 在 Linux Xvfb 下使用临时无特权 `sshd`（`127.0.0.1`）配合 kitty 0.45.0（Alola 日月配色）与 OpenSSH PTY 转发：
+
+- *直连 SSH，默认 `AcceptEnv LANG LC_*`（不转发 `COLORTERM`）。* `sh scripts/terminal-cells.sh` 保留全部 16 色槽、256 色索引（24／117）和 RGB 探针。Neovim 0.13.0 在 `TERM=xterm-kitty` 和 `TERM=xterm-256color` 下均自动识别 `termguicolors=true` 和 `background=light`/`dark`。Pi 1.12.0 能识别明暗，但在两种 `TERM` 下都静默降级为 256 色近似；配置 `SendEnv COLORTERM` 与 `AcceptEnv COLORTERM` 或设置 `PI_TRUE_COLOR=1` 均可恢复准确 RGB，改用 `--pi-256 moon` 则将工具成功底色从近似索引 23 换为显式 238。
+- *本地 tmux 3.6 → SSH（默认 `AcceptEnv`）。* 外层 tmux 报告 `xterm-kitty` 含 `RGB`；SSH 内 `TERM=tmux-256color`、`COLORTERM` 未设置、`tput colors` 为 256。Neovim 0.13.0 识别出 `background` 并干净地回退到 Alola 显式 256 色索引（`termguicolors=false`）；Pi 1.12.0 降为 256 色近似，设置 `PI_TRUE_COLOR=1` 可恢复准确 RGB。
+- *直连 SSH → 远端 tmux 3.6 或 Zellij 0.46.2。* 远端 tmux 3.6 在默认 `AcceptEnv` 下 `client_termfeatures` 不含 `RGB`（转发 `COLORTERM` 后出现 `RGB`），但仍在窗格内设置了 `COLORTERM=truecolor`；两种情况下 Neovim 0.13.0 均渲染 RGB。正常执行 `tmux detach-client` 后，Pi 经 SSH 重连以 RGB 从 Alola Sun 切到 Alola Moon。若前一个客户端强行关闭尚未分离，tmux 与 Zellij 都会留下错配；远端 Zellij 未收到 `COLORTERM` 时也会让 Pi 降到 256 色。不同主机与缺失 terminfo 的真实跨机 SSH 仍待测。
+
+**早期窗格捕获。** 在独立且未连接外层客户端的 tmux 3.6 测试服务中，色条保留了 16 个色槽、两个高位索引和两组 RGB 请求。Neovim 0.13.0（`TERM=tmux-256color`）依次显示日月两版真彩属性、当前搜索命中，再显示带朱印的 Moon 和 Sun 索引色属性。切回 `quiet` 后朱印消失。此项没有经过外层终端渲染。
+
+每次记录版本、路径、初始配置、外观、字体、窗口尺寸、能力声明、请求色和实测色、对比度、仍可辨认的非颜色线索及恢复结果。区分不支持与未测试。某一层失败时，只对通过的路径声明支持。
 
 ## 下一轮实机检查
 

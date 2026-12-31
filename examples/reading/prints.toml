@@ -1,0 +1,7 @@
+# Print run / 印数
+[studio.order]
+title = "Fan / 折扇"
+copies = 3
+spare = 1
+proof = true
+inks = ["indigo", "vermilion"]

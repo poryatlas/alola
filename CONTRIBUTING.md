@@ -4,7 +4,7 @@ Read the [design](docs/DESIGN.md), [palette guide](docs/PALETTE.md) and [roadmap
 
 ## Check a change locally
 
-The checked-in Neovim runtime and design files need no build. From the repository root, use Git and Node.js 22 or later for the following offline checks. They read the two JSON files and the working tree without writing to application settings.
+The checked-in Neovim runtime, terminal profiles, Zellij themes and Pi themes need no build. From the repository root, use Git and Node.js 22 or later for the following offline checks. They read the two JSON files and the working tree without writing to application settings.
 
 ```sh
 node --input-type=module <<'JS'
@@ -18,12 +18,13 @@ for (const name of ['sun', 'moon']) {
   console.log(name, roles.length, 'roles')
 }
 JS
+node --test scripts/*.test.mjs
 git diff --check
 git diff --cached --check
 git status --short
 ```
 
-Expect `sun 20 roles` and `moon 20 roles`. The diff checks should print nothing. Review each file reported by Git. Update the role list alongside any deliberate schema change.
+Expect `sun 20 roles`, `moon 20 roles` and passing Node tests. The SGR probe test also uses a POSIX shell and skips Windows. The diff checks should print nothing. Review each file reported by Git. Update the role list alongside any deliberate schema change.
 
 ## Review the art direction
 
@@ -42,9 +43,19 @@ Follow the [art guidelines](docs/DESIGN.md#art-guidelines) ([简体中文](docs/
 
 ## Check the Neovim runtime
 
-Run `node --test scripts/*.test.mjs` for the generator, contrast and gallery checks. Run `nvim --clean -i NONE -n -l scripts/test-neovim.lua` from the root with Neovim 0.12 or later for headless checks of switching, highlights, the optional seal and status line recovery. Then try the [Lua example](examples/theme.lua) using the [preview instructions](README.md) and record the [display conditions](docs/DISPLAY.md). Keep terminal screenshots outside the repository.
+Run `nvim --clean -i NONE -n -l scripts/test-neovim.lua` from the root with Neovim 0.12 or later for headless checks of switching, highlights, the optional seal and status line recovery. Then try the [Lua example](examples/theme.lua) using the [preview instructions](README.md) and record the [display conditions](docs/DISPLAY.md). Keep terminal screenshots outside the repository.
+
+For the optional [cross-language reading trial](docs/NEOVIM.md#cross-language-reading-trial) ([简体中文](docs/NEOVIM.zh-CN.md#跨语言试读)), run `nvim --clean -i NONE -n -l scripts/read-neovim.lua` from the root. This reports RGB and 256-color grid counts for the included examples (including HTML and Markdown) and any missing parsers. Optionally append the path to a runtime containing `parser/` and `queries/`. Add `--lsp` after the runtime path to compare semantic tokens on temporary C++, Go, Python and TSX copies. The [server trial](docs/NEOVIM.md#read-with-a-language-server) uses the available `clangd`, `gopls` with Go, `basedpyright-langserver` and `typescript-language-server` with TypeScript. Record Neovim, parser, query and server versions. Treat the counts as observations, with no pass threshold.
 
 For palette changes, run `node scripts/generate-neovim.mjs` before testing. Include [the generated module](lua/alola/palette.lua) with the inputs. The [palette reader](scripts/palettes.mjs) holds the hand-picked 256-color indices. Document any adjustments in both display guides.
+
+## Check terminal profiles, Zellij and Pi
+
+After a palette or mapping change, run `node scripts/generate-ports.mjs` to rebuild Sun and Moon for [kitty](ports/terminal/kitty/), [Ghostty](ports/terminal/ghostty/), [Alacritty](ports/terminal/alacritty/), [WezTerm](ports/terminal/wezterm/), [iTerm2](ports/terminal/iterm2/), [Windows Terminal](ports/terminal/windows-terminal/), [foot](ports/terminal/foot/), [Konsole](ports/terminal/konsole/), [Zellij](ports/zellij/) and [Pi](ports/pi/). Include all twenty outputs with their inputs. The Node tests regenerate in a temporary directory, compare both guides and check contrast, including the optional [indexed Pi output](docs/PI.md#when-only-256-colors-work) and Konsole’s faint foreground. The [pinned list](scripts/pi-1.12.json) contains the required and optional color keys from the [published schema](https://pi.dev/schemas/theme.schema.json). When updating the pin, compare `properties.colors.required` and the remaining `properties.colors.properties` keys, then validate all outputs against the full schema.
+
+Follow the [terminal trials](docs/TERMINAL.md#try-a-terminal-profile) with `sh scripts/terminal-cells.sh` for each host. Check normal red, bold red and explicit bright red with the default and opt-in bright settings. Repeat through tmux and [Zellij](docs/TERMINAL.md#try-zellij) independently, then verify recovery with a separate untouched window. Run the [Pi trial](docs/PI.md#trial-and-recovery) independently.
+
+For optional offline Pi component checks with a local copy of `@earendil-works/pi-coding-agent` 1.12.0 and its dependencies, set `PI_PACKAGE_DIR` to the package root containing `package.json`. Run `node scripts/check-pi.mjs "$PI_PACKAGE_DIR"` from the repository root. The script uses version-specific renderer modules, disposable settings and the [synthetic transcript](scripts/pi-reading.mjs). Repeat the [fullscreen reading](docs/PI.md#read-a-synthetic-session) in a separate trial directory. Generate the [code comparison](docs/PI.md#code-highlighting-in-pi) with `node scripts/pi-reading.mjs --code`. Both replays use synthetic data and need no model. Test actual startup, appearance changes and restoration separately.
 
 ## Rebuild the palette studies
 

@@ -2,7 +2,7 @@
 
 [English](PALETTE.md) · **简体中文** · [设计说明](DESIGN.zh-CN.md)
 
-[Sun](../palette/sun.json) 和 [Moon](../palette/moon.json) 各定义相同的 20 个角色，以六位十六进制表示 sRGB 色值。插件和试样都从这两份 JSON 生成。配色取舍见[美术准则](DESIGN.zh-CN.md#美术准则)。
+[Sun](../palette/sun.json) 和 [Moon](../palette/moon.json) 各定义相同的 20 个角色，以六位十六进制表示 sRGB 色值。插件、[终端与 Pi 配色](../scripts/generate-ports.mjs)和试样都从这两份 JSON 生成。配色取舍见[美术准则](DESIGN.zh-CN.md#美术准则)。
 
 ## 暖意从哪里来
 
@@ -17,6 +17,8 @@
 
 ## 颜色角色
 
+下表用途描述当前插件。[试读](ROADMAP.zh-CN.md)时固定色值，对照每个角色出现的频率和占据的版面。[ANSI 色槽](TERMINAL.zh-CN.md)、[Neovim 捕获试验](NEOVIM.zh-CN.md#跨语言试读)与 [Pi 字段](PI.zh-CN.md)分别记录在各自指南里。宿主特有的回退不增加色表角色。
+
 | 角色 | Sun | Moon | 用途 |
 | --- | --- | --- | --- |
 | `canvas` | `#EEE9DF` | `#313B49` | 米灰纸 / 灰靛底 |
@@ -28,7 +30,7 @@
 | `hit` | `#F7DAA0` | `#554D42` | 其他命中底色，配带下划线的 `ink` |
 | `flow` | `#B13115` | `#FFADA1` | 返回和异常 |
 | `keyword` | `#A42654` | `#D8BAF0` | `local` 等普通关键字 |
-| `number` | `#835603` | `#FFCF75` | 数字、条件、参数和运算符 |
+| `number` | `#835603` | `#FFCF75` | 数字、条件、参数声明和运算符 |
 | `str` | `#006B58` | `#75D6BE` | 字符串 |
 | `fn` | `#145C96` | `#98CEFD` | 函数调用和函数关键字 |
 | `field` | `#68418E` | `#B3CBD6` | 属性和成员名 |
@@ -72,4 +74,4 @@ local name = theme(vim.o.background)
 | 新增行 | 5.23∶1 | 5.94∶1 |
 | 删除行 | 5.47∶1 | 5.67∶1 |
 
-上表使用不透明色值计算。[Neovim 指南](NEOVIM.zh-CN.md)列出了搜索和诊断的映射。可以对照[拟议的 ANSI 配色](TERMINAL.zh-CN.md)和[终端模拟器的实测结果](DISPLAY.zh-CN.md)。请在实际运行的客户端里复查文字和叠加高亮。
+上表使用不透明色值计算。[Neovim 指南](NEOVIM.zh-CN.md)列出了搜索和诊断的映射。可以对照[共用的 ANSI 配色](TERMINAL.zh-CN.md)和[终端模拟器的实测结果](DISPLAY.zh-CN.md)。请在实际运行的客户端里复查文字和叠加高亮。

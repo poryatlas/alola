@@ -1,0 +1,22 @@
+{
+  "name": "Alola Sun",
+  "foreground": "#0F2F4B",
+  "background": "#EEE9DF",
+  "cursorColor": "#A83820",
+  "black": "#0F2F4B",
+  "red": "#A12B3A",
+  "green": "#256842",
+  "yellow": "#835603",
+  "blue": "#145C96",
+  "purple": "#A42654",
+  "cyan": "#006B58",
+  "white": "#FFF1D8",
+  "brightBlack": "#45646A",
+  "brightRed": "#A73846",
+  "brightGreen": "#32714D",
+  "brightYellow": "#8A6012",
+  "brightBlue": "#22669C",
+  "brightPurple": "#A9335E",
+  "brightCyan": "#0F7462",
+  "brightWhite": "#FFFFFF"
+}
