@@ -109,7 +109,7 @@ Read `name` on line 9, then locate line number 4. Open **Search** to see the sam
 
 The [roadmap](docs/ROADMAP.md) gives equal priority to [terminal profiles](docs/TERMINAL.md), [cross-language Neovim trials](docs/NEOVIM.md#cross-language-reading-trial) and [Pi Coding Agent](docs/PI.md). Try Sun and Moon in each client separately. Neovim and Pi work with your existing terminal profile. In Pi, match the theme to your terminal background. [Compare code highlighting](docs/PI.md#code-highlighting-in-pi) in messages and file previews with the offline replay. T3 Code is planned for a later stage.
 
-See the [display study](docs/DISPLAY.md) for existing measurements and the next checks in RGB, 256 colors and ANSI.
+Follow one fix from a [failed shell check](docs/TERMINAL.md#read-a-cli-workflow) to the [editor](examples/theme.lua) and [Pi’s offline diff](docs/PI.md#read-a-synthetic-session). See the [display study](docs/DISPLAY.md) for existing measurements and the next checks in RGB, 256 colors and ANSI.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Artwork and credits](docs/credits.md)
 

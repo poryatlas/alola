@@ -6,17 +6,17 @@
 
 **设计评审中，尚未发布。** 独立的 Neovim 插件已实现日月两套外观、20 个共用角色、256 色回退和可选的文件类型朱印。kitty、Ghostty、Alacritty、WezTerm 配色、Zellij 界面及独立的 Pi 主题已可本地试用。**终端、Neovim、Pi 的设计和实现并列最高优先级**，T3 Code 留在后续计划中。
 
-## 三端各自的首个增量
+## 日常使用与发布准备
 
-先固定两套[色表](PALETTE.zh-CN.md)，在运行中的客户端看清各类语义的分量，再考虑调整色值。三端可以独立推进和交付。Neovim 和 Pi 都可以在普通终端上使用，无需安装 Alola 终端配色。
+试读同一组任务时，先固定两套[色表](PALETTE.zh-CN.md)。三端可独立交付。Neovim 和 Pi 都能沿用普通终端配色，Pi 的明暗应与底色相配。
 
-| 目标与依赖 | 当前仓库已有 | 下一步验收和回退 |
+| 目标 | 已有证据 | 下一步试读与恢复 |
 | --- | --- | --- |
-| [终端](TERMINAL.zh-CN.md) · 日月色表、ANSI 映射表及隔离实例 | kitty、Ghostty、Alacritty 和 WezTerm 已通过 Linux Xvfb 实测（kitty 另过回环 SSH）。iTerm2、Windows Terminal（省略 `selectionBackground`）、foot（`foot 1.25.0 --check-config`）与 Konsole（`ForegroundFaint` 设 `muted`）已生成并通过离线校验。 | 在 macOS（iTerm2）、Windows（PowerShell／WSL 下的 Windows Terminal）、Wayland（foot）与 KDE（Konsole）实机验证，并测真实桌面切换、重聚焦后中文字体回退及跨主机 SSH。关键信息消失时关闭试用窗口、保留原配置。 |
-| [Neovim](NEOVIM.zh-CN.md#跨语言试读) · 插件、原创试样、固定版本的查询和可选语言服务器 | 九份网格试样（Neovim 0.12.0、0.12.7 与 0.13.0 计数一致）推动了内置类型、HTML／TSX 标签（`@tag`、`@tag.jsx`/`@tag.tsx`）与 Markdown（`@markup.*` 且链接地址无下划线）调整。完成 [C++、Go、Python、TSX 语言服务器试读](NEOVIM.zh-CN.md#接入语言服务器试读)与 Pi 并排对照，20 角色色表保持固定。 | 开展独立人类读者对长代码、HTML、自定义组件与 Markdown 的试读。若定义、判断、出口或调用变得难找，恢复相关链接，记录覆盖层。 |
-| [Pi Coding Agent](PI.zh-CN.md) · 日月色表、固定字段清单及 Pi 1.12.0 | 两份真彩主题与按需生成的索引色版。已完成[语法色](PI.zh-CN.md#pi-内部的代码高亮)、与 Neovim 并排试读、损坏重载保护、缺配对成员回退 `system`、kitty／Alacritty 的 `SGR 2` 弱化实测、多客户端冲突及回环 SSH 恢复（`PI_TRUE_COLOR=1` 与 `--pi-256`）验证。 | 测真实模型流式输出、扩展、跨主机 SSH 及实体显示器。多客户端冲突或探测失灵时固定匹配主题；经 SSH 时用 `PI_TRUE_COLOR=1`、转发 `COLORTERM` 或改用 `--pi-256`。对比度不足或校验失败时恢复原选择。 |
+| [终端](TERMINAL.zh-CN.md) | 在 Linux Xvfb 下实测了 kitty、Ghostty、Alacritty 和 WezTerm。在 tmux 中用 Neovim、Starship、ripgrep、fzf、bat、Git 和 delta 跑通[命令行试读](TERMINAL.zh-CN.md#试读命令行工作流)。iTerm2、Windows Terminal、foot、Konsole 仅通过离线检查。 | 在 macOS 试用 iTerm2，在 Windows Terminal 中试用 PowerShell 和 WSL，在 Wayland 试用 foot，在 KDE 试用 Konsole。复查桌面明暗切换、重聚焦后的中文字体回退、个人提示符与跨主机 SSH。保留原窗口，若文字消失就关闭试用窗口。 |
+| [Neovim](NEOVIM.zh-CN.md#跨语言试读) | 包含 Rust 和 TypeScript 的十一份网格试样在 0.12.0、0.12.7 和 0.13.0 上结果一致。另做了四种[语言服务器试读](NEOVIM.zh-CN.md#接入语言服务器试读)，并在 [Azalea 窄窗口](NEOVIM.zh-CN.md#在-azalea-窄窗口中试读)检查了 Devon 和指定的 Blink 候选。 | 请独立读者在长代码中追踪定义、判断、出口和调用，覆盖 HTML、自定义组件、Markdown 和实际补全源。若主次失衡，记录捕获并恢复对应高亮链接。 |
+| [Pi Coding Agent](PI.zh-CN.md) | Pi 1.12.0 已加载真彩及索引色两套外观。[渲染器检查](PI.zh-CN.md#客户端实测与待测项)覆盖增量回复、中断和窄窗口。[计数太淡](DISPLAY.zh-CN.md#pi-搜索计数太淡)、多客户端冲突、回环 SSH 都有单独的恢复试验。 | 试用在线模型、已安装扩展、实体显示器与跨主机 SSH。多客户端冲突时固定匹配的主题。已确认支持真彩的路径可试 `PI_TRUE_COLOR=1`，否则试 `--pi-256`。对比度不足时恢复原选择。 |
 
-**建议落地次序。** 八款终端格式、九份 Neovim 试样和 Pi 的 SSH／多客户端恢复方案已就位，20 角色基础色表保持不变。下一步在 macOS（iTerm2 及 kitty／Ghostty／WezTerm 真桌面切换）、Windows（PowerShell／WSL 下的 Windows Terminal）、Wayland（foot）与 KDE（Konsole）完成实机验证，并行推进独立人类试读、Pi 真实模型流式输出与 CI。按[阅读主次](DESIGN.zh-CN.md#阅读主次)分项记录结果。
+**下一轮评审。** 在三端追踪同一次检查失败。先收集读者的第一印象，再说明[阅读主次](DESIGN.zh-CN.md#阅读主次)。对照生成文件、Neovim 网格和 Pi 组件的[自动检查](../.github/workflows/checks.yml)。远端结果在工作流实际运行后单独记录。
 
 ## 可复现的评审
 

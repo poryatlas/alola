@@ -333,6 +333,7 @@ test('the cell strip emits SGR only and resets after each sample', { skip: proce
   }
   for (const code of ['1;31', '38;5;1', '38;5;24', '38;5;117', '38;2;20;92;150', '38;2;152;206;253']) assert.ok(sgr.includes(code))
   assert.match(run.stdout, /\[!] exit 1/)
+  assert.ok(run.stdout.includes('normal 1/11   dim \x1b[2m1/11\x1b[0m   normal 1/11'))
 })
 
 test('the offline Pi reading is one linked transcript with a signed patch and a recovery', () => {

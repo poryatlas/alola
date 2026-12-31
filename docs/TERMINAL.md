@@ -124,6 +124,22 @@ Advance each adapter on its own evidence. Reuse one [ANSI table](#standalone-ter
 | 2 · Cover native desktop settings in parallel | [iTerm2](https://iterm2.com/documentation-preferences-profiles-colors.html) (`.itermcolors` generated & `plistlib`-validated; needs macOS trials for selected-text replacement, minimum contrast, bold and cube remapping). [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/color-schemes) (JSON schemes generated & schema-validated, intentionally omitting `selectionBackground`; needs PowerShell and WSL live trials). |
 | 3 · Cover desktop variants and constrained hosts | [foot](https://manpages.debian.org/testing/foot/foot.ini.5.en.html) (`foot 1.25.0 --check-config` passed; needs live Wayland trial) and [Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/profiles.html) (`.colorscheme` generated & validated; needs live KDE trial). [GNOME Terminal](https://help.gnome.org/gnome-terminal/app-colors.html), GNOME Console, [xterm](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) and [Terminal.app](https://support.apple.com/guide/terminal/change-profiles-text-settings-trmltxt/mac) remain proposals. |
 
+## Read a CLI workflow
+
+Run this [trial](../scripts/terminal-workflow.mjs) from the repository root in separate Sun and Moon terminals on a POSIX host. Node.js 22+ and Git suffice for the signed patch. Missing tools and Neovim versions below 0.12 print `[skip]`. With Neovim 0.12+, the trial runs the assertion below and shows its exit status. Starship can style the prompt unless `TERM=dumb`.
+
+```sh
+node scripts/terminal-workflow.mjs
+node scripts/terminal-workflow.mjs --pick
+NO_COLOR=1 node scripts/terminal-workflow.mjs
+```
+
+1. Follow `spec.lua:3` and exit 1 to the two ripgrep hits in `theme.lua`. By default fzf filters the filenames without opening its UI. With `--pick`, move the `>` pointer to `theme.lua` and press Enter. Esc skips selection. The same fix plays either way.
+2. Read the corrected call in bat’s ANSI output. Find the literal minus and plus in Git and delta, then the Chinese success message and exit 0. Repeat inside tmux. Compare with plain output in a pipe.
+3. Each run uses a temporary home and copies of the [Lua fixture](../examples/theme.lua), removes them on completion and leaves the terminal palette, shell startup and pager settings alone. These styles apply only to the trial.
+
+In an isolated Linux tmux 3.6 pane, Neovim 0.13.0 and Starship 1.22.1 showed both statuses. ripgrep 16.0.0 used blue paths, fzf 0.67.0 underlined the current match, and bat 0.25.0 used ANSI syntax colors. Git 2.53.0 and delta 0.18.2 kept both signs in slots 1 and 2. Redirected output contained no escapes. These are pane and stream checks. Font rendering, personal prompts and interactive pagers still need reader trials.
+
 ## One fix across two surfaces
 
 This optional exercise pairs a shell with Neovim. For a shell-only failure, run `false` followed immediately by `printf '[!] exit %s\n' "$?"` in a POSIX shell and check for `[!] exit 1`.
