@@ -4,7 +4,7 @@
 
 [项目概览](../README.zh-CN.md) · [设计说明](DESIGN.zh-CN.md) · [配色说明](PALETTE.zh-CN.md) · [显示检查](DISPLAY.zh-CN.md)
 
-**设计评审中，尚未发布。** 独立的 Neovim 插件已实现日月两套外观、20 个共用角色、256 色回退和可选的文件类型朱印。kitty、Ghostty、Alacritty、WezTerm 配色、Zellij 界面及独立的 Pi 主题已可本地试用。**终端、Neovim、Pi 的设计和实现并列最高优先级**，T3 Code 留在后续计划中。
+**设计评审中 · 首个试读预发布（[v0.1.0-alpha.1](V0.1_ALPHA_RELEASE.zh-CN.md)），尚未发布稳定版。** 独立的 Neovim 插件已实现日月两套外观、20 个共用角色、256 色回退和可选的文件类型朱印。kitty、Ghostty、Alacritty、WezTerm 配色、Zellij 界面及独立的 Pi 主题已可本地试用。**终端、Neovim、Pi 的设计和实现并列最高优先级**，T3 Code 留在后续计划中。
 
 ## 日常使用与发布准备
 
@@ -29,4 +29,4 @@
 
 - 分批扩展[终端宿主](TERMINAL.zh-CN.md)，复用器和 CLI 可选配色单独评审。内嵌 shell 实验保持可选。复查 Azalea、Devon 和 Blink，保留各自默认值。根据实测确定客户端版本、低色路径和 Pi 外观通知的支持范围。确认两份主题能独立加载后再考虑 [Pi 包分发](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md)。
 - **T3 Code** 仍计划支持网页版和桌面版。在一份主题中复核日月外观、侧栏悬停与选中、输入框焦点、长回复、代码块、终端输出、报错和差异。
-- 分发前用同一处修改和双语消息做跨端对照，公布实测版本、已知例外和恢复步骤，分别报告客户端和 CI 结果。确定代码许可，另行核对[图像使用范围](credits.md)。
+- 试读预发布阶段已确定代码许可（[MIT](../LICENSE)）与[图像使用范围](credits.md#reuse)，独立发行归档仅包含 MIT 许可下的运行时主题文件。正式发版前，仍需在实体显示器上用同一处修改和双语消息做跨端对照，并公布实测版本、已知例外和恢复步骤，分别报告客户端和 CI 结果。
