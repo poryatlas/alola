@@ -7,7 +7,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Alola brings the paper and ink of woodblock prints to [kitty](docs/TERMINAL.md#try-kitty), [Ghostty](docs/TERMINAL.md#try-ghostty), [Alacritty](docs/TERMINAL.md#try-alacritty), [WezTerm](docs/TERMINAL.md#try-wezterm), [Zellij](docs/TERMINAL.md#try-zellij), [Neovim](#try-it-in-neovim) and [Pi Coding Agent](docs/PI.md#trial-and-recovery), with additional offline-validated terminal profiles for [iTerm2, Windows Terminal, foot and Konsole](docs/TERMINAL.md#additional-terminal-profiles-awaiting-host-trials) awaiting live host checks. **Try each independently from this checkout. No releases yet.**
+Alola brings the paper and ink of woodblock prints to [kitty](docs/TERMINAL.md#try-kitty), [Ghostty](docs/TERMINAL.md#try-ghostty), [Alacritty](docs/TERMINAL.md#try-alacritty), [WezTerm](docs/TERMINAL.md#try-wezterm), [Zellij](docs/TERMINAL.md#try-zellij), [Neovim](#try-it-in-neovim) and [Pi Coding Agent](docs/PI.md#trial-and-recovery), with additional offline-validated terminal profiles for [iTerm2, Windows Terminal, foot and Konsole](docs/TERMINAL.md#additional-terminal-profiles-awaiting-host-trials) awaiting live host checks. **Design review · Try each independently from this checkout or see the [v0.1.0-alpha.1 pre-release notes](docs/V0.1_ALPHA_RELEASE.md). No stable release yet.**
 
 **Sun · Light.** The warmth is in the paper. Indigo ink sits on warm gray paper with a thin wash of apricot under the current line.
 
@@ -111,6 +111,10 @@ The [roadmap](docs/ROADMAP.md) gives equal priority to [terminal profiles](docs/
 
 Follow one fix from a [failed shell check](docs/TERMINAL.md#read-a-cli-workflow) to the [editor](examples/theme.lua) and [Pi’s offline diff](docs/PI.md#read-a-synthetic-session). See the [display study](docs/DISPLAY.md) for existing measurements and the next checks in RGB, 256 colors and ANSI.
 
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Artwork and credits](docs/credits.md)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Artwork and credits](docs/credits.md) · [Alpha pre-release notes](docs/V0.1_ALPHA_RELEASE.md)
 
-The project license is undecided. The artwork includes third-party characters and has separate reuse considerations.
+## License
+
+Alola's code, palettes, generated theme ports, documentation and original folding-fan diagrams are licensed under the [MIT License](LICENSE) (`Copyright (c) 2026-2027 Pory Atlas`).
+
+The banners (`assets/banner-*.webp`) and earlier twin portrait studies (`assets/alola-*.svg`) are unofficial personal fan artwork excluded from the MIT License, and no rights to third-party characters or marks are granted. Standalone release archives package only the MIT-licensed runtime theme files. See [artwork reuse](docs/credits.md#reuse).

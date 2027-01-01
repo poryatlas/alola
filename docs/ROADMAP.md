@@ -4,7 +4,7 @@
 
 [Overview](../README.md) · [Design](DESIGN.md) · [Palette](PALETTE.md) · [Display checks](DISPLAY.md)
 
-**Design review · No releases.** The standalone Neovim plugin already has Sun and Moon, 20 shared roles, a 256-color fallback and an optional filetype seal. You can also try Sun and Moon locally in kitty, Ghostty, Alacritty, WezTerm, Zellij and Pi. Terminal, Neovim and Pi have **equal first priority** for design and implementation. T3 Code follows later.
+**Design review · First alpha pre-release ([v0.1.0-alpha.1](V0.1_ALPHA_RELEASE.md)), no stable release yet.** The standalone Neovim plugin already has Sun and Moon, 20 shared roles, a 256-color fallback and an optional filetype seal. You can also try Sun and Moon locally in kitty, Ghostty, Alacritty, WezTerm, Zellij and Pi. Terminal, Neovim and Pi have **equal first priority** for design and implementation. T3 Code follows later.
 
 ## Daily use and release readiness
 
@@ -29,4 +29,4 @@ Keep both [palettes](PALETTE.md) fixed while readers compare the same tasks. Eac
 
 - Expand [terminal coverage](TERMINAL.md) by host and test optional multiplexer and CLI styling separately. Keep the embedded shell experiment opt-in. Repeat Azalea, Devon and Blink integration checks without changing their defaults. Decide which client versions, low-color paths and Pi appearance signals the evidence supports. Consider [Pi packaging](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) after independent file loading works.
 - **T3 Code** remains planned for web and desktop. Review both appearances in one theme, sidebar hover and selection, composer focus, replies, code blocks, terminal output, errors and diffs.
-- Before distribution, compare the same edit and bilingual messages across clients. Publish tested versions, known exceptions and recovery instructions with separate client and CI results. Settle the code license and review [artwork reuse](credits.md) separately.
+- The code license ([MIT](../LICENSE)) and [artwork reuse boundary](credits.md#reuse) are settled for the alpha pre-release; standalone release archives ship only MIT-licensed runtime theme files. Before a stable release, compare the same edit and bilingual messages across clients on physical displays and publish tested versions, known exceptions and recovery instructions with separate client and CI results.

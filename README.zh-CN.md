@@ -7,7 +7,7 @@
 
 [English](README.md) · **简体中文**
 
-Alola 把木版画的纸墨感带到 [kitty](docs/TERMINAL.zh-CN.md#试用-kitty)、[Ghostty](docs/TERMINAL.zh-CN.md#试用-ghostty)、[Alacritty](docs/TERMINAL.zh-CN.md#试用-alacritty)、[WezTerm](docs/TERMINAL.zh-CN.md#试用-wezterm)、[Zellij](docs/TERMINAL.zh-CN.md#试用-zellij)、[Neovim](#在-neovim-中试用) 和 [Pi Coding Agent](docs/PI.zh-CN.md#试用与恢复)，另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](docs/TERMINAL.zh-CN.md#其余已生成待实机验证的终端配色)。**各端均可独立在本地试用，尚未发布。**
+Alola 把木版画的纸墨感带到 [kitty](docs/TERMINAL.zh-CN.md#试用-kitty)、[Ghostty](docs/TERMINAL.zh-CN.md#试用-ghostty)、[Alacritty](docs/TERMINAL.zh-CN.md#试用-alacritty)、[WezTerm](docs/TERMINAL.zh-CN.md#试用-wezterm)、[Zellij](docs/TERMINAL.zh-CN.md#试用-zellij)、[Neovim](#在-neovim-中试用) 和 [Pi Coding Agent](docs/PI.zh-CN.md#试用与恢复)，另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](docs/TERMINAL.zh-CN.md#其余已生成待实机验证的终端配色)。**设计评审中：各端均可独立在本地试用，或查看 [v0.1.0-alpha.1 试读预发布说明](docs/V0.1_ALPHA_RELEASE.zh-CN.md)。尚未发布稳定版。**
 
 **Sun · 浅色**　暖意在纸上。靛墨落在米灰纸上，当前行薄铺一层杏色。
 
@@ -111,6 +111,10 @@ nvim --clean -c "lua vim.opt.rtp:prepend(vim.fn.getcwd())" -c "set number cursor
 
 从[命令行检查失败](docs/TERMINAL.zh-CN.md#试读命令行工作流)开始，在[编辑器](examples/theme.lua)和 [Pi 离线回放](docs/PI.zh-CN.md#试读模拟会话)中追踪同一处修复。[显示实测](docs/DISPLAY.zh-CN.md)记录了真彩、256 色和 ANSI 色的已有测量和下一轮检查。
 
-[贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [美术与来源](docs/credits.md)
+[贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [美术与来源](docs/credits.md) · [试读预发布说明](docs/V0.1_ALPHA_RELEASE.zh-CN.md)
 
-项目许可尚未确定。插画含第三方角色，使用范围需单独确认。
+## 许可证
+
+Alola 的代码、色表、生成的主题端口、文档及原创折扇与配色示意图采用 [MIT 许可证](LICENSE)（`Copyright (c) 2026-2027 Pory Atlas`）。
+
+顶部横幅（`assets/banner-*.webp`）与早期双子头像参考稿（`assets/alola-*.svg`）为个人非官方同人作品，不在 MIT 许可覆盖范围内，也不授予任何第三方角色或商标的使用权。独立发行归档仅打包 MIT 许可下的运行时配色与主题文件。详见[美术使用范围](docs/credits.md#reuse)。

@@ -32,7 +32,18 @@ The five syntax inks follow the fan panels in order, adjusted for readable small
 
 ## Reuse
 
-This is an unofficial fan project. Acknowledgment of sources does not grant permission to reuse third-party characters or marks. The project has not chosen a code license. Revisit artwork distribution separately before a public release.
+The [MIT License](../LICENSE) (`Copyright (c) 2026-2027 Pory Atlas`) covers Alola's code, JSON palettes, generated terminal/Zellij/Pi ports, scripts, examples, documentation and the original folding-fan emblems and generated palette studies (`assets/fan-sun.svg`, `assets/fan-moon.svg`, `assets/sample-sun.svg`, `assets/sample-moon.svg` and `assets/neovim/*.svg`).
+
+| Asset group | Paths | License and distribution boundary |
+| --- | --- | --- |
+| Code, palettes, ports and docs | `colors/`, `lua/`, `palette/`, `ports/`, `scripts/`, `examples/`, `docs/` | Covered by the [MIT License](../LICENSE). |
+| Folding-fan emblems and studies | `assets/fan-{sun,moon}.svg`, `assets/sample-{sun,moon}.svg`, `assets/neovim/*.svg` | Original vector drawings with no third-party character likenesses; covered by the [MIT License](../LICENSE). |
+| Dye-studio banners | `assets/banner-sun.webp`, `assets/banner-moon.webp` | Unofficial personal fan artwork (kimono silhouettes referencing the earlier twin portraits and the Pory Atlas Azalea print style); **excluded from the MIT License** and omitted from standalone release archives. |
+| Earlier twin portrait studies | `assets/alola-sun.svg`, `assets/alola-moon.svg` | Unofficial personal fan artwork inspired by *Fate/Grand Order* characters; kept in the repository as historical character-design references only, **excluded from the MIT License** and omitted from standalone release archives. |
+
+This is an unofficial fan project. Neither the MIT License nor acknowledgment of sources grants permission to reuse third-party characters, names or marks (*Pokémon* / *Fate/Grand Order*), and attribution does not imply endorsement.
+
+Standalone release archives published on GitHub Releases (`alola-<version>-themes.tar.gz`) package only the MIT-licensed runtime theme files (`colors/`, `lua/`, `palette/`, `ports/`, `LICENSE`, `SECURITY.md` and release notes) and exclude all fan-art banners and portrait studies. GitHub's automatic repository source archives mirror the full Git tree; downstream redistributors should use the standalone theme archive or omit the excluded fan-art assets.
 
 <details>
 <summary>Final prompt for the paired portrait study</summary>
