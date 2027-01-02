@@ -35,6 +35,8 @@ The [seal module](../lua/alola/seal.lua) sets the filename in bold italic and pl
 
 Set `vim.g.alola_seal` to `false` and reload, or switch to another theme. The native format returns only if Alola still owns the status line. Custom status lines can use the `AlolaFilename` and `AlolaSeal` highlight groups directly.
 
+For Neovim’s embedded `:terminal`, Alola also includes a separate opt-in experiment (`vim.g.alola_terminal = true` or `1`, off by default) that writes buffer-local ANSI slots 0–15 in RGB mode and isolates a claimed shell’s opening `ink / canvas` surface across Sun ↔ Moon switches. See [Neovim’s embedded terminal](TERMINAL.md#separate-experiment--neovims-embedded-terminal) for details and recovery.
+
 ## What the reader sees
 
 Pairs use **foreground / background** from the existing [20 roles](PALETTE.md).
@@ -149,9 +151,9 @@ On Neovim 0.13.0 at 80 × 32 and 48 × 32 cells, the title and message used `ink
 
 ## Implementation and checks
 
-The [generator](../scripts/generate-neovim.mjs) validates both JSON palettes and writes a [Lua module](../lua/alola/palette.lua) containing RGB values and [256-color indices](DISPLAY.md). The three entries share a [loader](../lua/alola/init.lua). It prepares the groups before `:highlight clear`, sets `Normal` first, then defines attributes or links in namespace 0 and sets the name last. The optional seal checks `g:colors_name` on `ColorScheme`. A failed switch that leaves Alola active keeps the seal. The listener removes itself when the seal is disabled on reload, another theme takes over or the status line has been replaced.
+The [generator](../scripts/generate-neovim.mjs) validates both JSON palettes and writes both [palette module](../lua/alola/palette.lua) (RGB values and [256-color indices](DISPLAY.md)) and [terminal palette module](../lua/alola/terminal_palette.lua) (shared ANSI slots 0–15). The three entries share a [loader](../lua/alola/init.lua). It validates the active palette and both terminal surface pairs before `:highlight clear`, sets `Normal` first, defines attributes, links and static `AlolaTerminalSun`/`AlolaTerminalMoon` groups in namespace 0, sets the name last, and invokes the optional [seal](../lua/alola/seal.lua) and [embedded terminal](../lua/alola/terminal.lua) modules. Both optional listeners check `g:colors_name` on `ColorScheme`, stay active across a failed switch that leaves Alola in place, and release themselves on opt-out or when another theme takes over.
 
-- **Headless.** [Switching tests](../scripts/test-neovim.lua) passed on Neovim 0.12.0, 0.12.7 and 0.13.0, including the updated `@markup.*` and `@tag*` links. They check automatic and fixed loads, one `ColorScheme` event per load, RGB and indexed attributes, invalid palette handling and switching back to `quiet`.
+- **Headless.** [Switching tests](../scripts/test-neovim.lua) passed on Neovim 0.12.0, 0.12.7 and 0.13.0, including the updated `@markup.*` and `@tag*` links and the opt-in `g:alola_terminal` lifecycle (real `sh` PTYs, split inheritance, custom namespaces/conflicts and recovery). They check automatic and fixed loads, one `ColorScheme` event per load, RGB and indexed attributes, invalid palette handling and switching back to `quiet`.
 - **Attached grid.** On those three versions, an isolated Azalea session started in `catppuccin-mocha`. Devon’s popup title and status message appeared, its host links resolved in both appearances and the original theme and non-RGB `default` fallback were recoverable. The Blink trial used supplied candidates with ASCII and glyph layouts, including standalone loads before and after Alola. Cell colors were checked. Glyph coverage depends on the font.
 - **Installation.** In an isolated Neovim 0.13.0 data directory the native package was discoverable without activating it. After selecting Moon, switching to `default` and removing the package, a fresh session no longer found Alola.
 - **Terminal.** See [live screen checks](DISPLAY.md). Try the sample with your own font. If `theme` looks like ordinary text, use `:Inspect`. In the test setup, `:lua vim.treesitter.start()` in the Lua buffer enabled captures on both the definition and call.

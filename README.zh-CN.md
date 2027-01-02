@@ -7,7 +7,7 @@
 
 [English](README.md) · **简体中文**
 
-Alola 把木版画的纸墨感带到 [kitty](docs/TERMINAL.zh-CN.md#试用-kitty)、[Ghostty](docs/TERMINAL.zh-CN.md#试用-ghostty)、[Alacritty](docs/TERMINAL.zh-CN.md#试用-alacritty)、[WezTerm](docs/TERMINAL.zh-CN.md#试用-wezterm)、[Zellij](docs/TERMINAL.zh-CN.md#试用-zellij)、[Neovim](#在-neovim-中试用) 和 [Pi Coding Agent](docs/PI.zh-CN.md#试用与恢复)，另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](docs/TERMINAL.zh-CN.md#其余已生成待实机验证的终端配色)。**设计评审中：各端均可独立在本地试用，或查看 [v0.1.0-alpha.1 试读预发布说明](docs/V0.1_ALPHA_RELEASE.zh-CN.md)。尚未发布稳定版。**
+Alola 把木版画的纸墨感带到 [kitty](docs/TERMINAL.zh-CN.md#试用-kitty)、[Ghostty](docs/TERMINAL.zh-CN.md#试用-ghostty)、[Alacritty](docs/TERMINAL.zh-CN.md#试用-alacritty)、[WezTerm](docs/TERMINAL.zh-CN.md#试用-wezterm)、[Zellij](docs/TERMINAL.zh-CN.md#试用-zellij)、[Neovim](#在-neovim-中试用) 和 [Pi Coding Agent](docs/PI.zh-CN.md#试用与恢复)，并提供可选的 [tmux 界面主题](docs/TERMINAL.zh-CN.md#试用-tmux)（`ports/tmux/`，已通过 tmux 3.6 无界面检查，待实体显示器复核）以及已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](docs/TERMINAL.zh-CN.md#其余已生成待实机验证的终端配色)。**设计评审中：各端均可独立在本地试用，或查看 [v0.1.0-alpha.1 试读预发布说明](docs/V0.1_ALPHA_RELEASE.zh-CN.md)。尚未发布稳定版。**
 
 **Sun · 浅色**　暖意在纸上。靛墨落在米灰纸上，当前行薄铺一层杏色。
 

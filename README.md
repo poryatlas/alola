@@ -7,7 +7,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Alola brings the paper and ink of woodblock prints to [kitty](docs/TERMINAL.md#try-kitty), [Ghostty](docs/TERMINAL.md#try-ghostty), [Alacritty](docs/TERMINAL.md#try-alacritty), [WezTerm](docs/TERMINAL.md#try-wezterm), [Zellij](docs/TERMINAL.md#try-zellij), [Neovim](#try-it-in-neovim) and [Pi Coding Agent](docs/PI.md#trial-and-recovery), with additional offline-validated terminal profiles for [iTerm2, Windows Terminal, foot and Konsole](docs/TERMINAL.md#additional-terminal-profiles-awaiting-host-trials) awaiting live host checks. **Design review · Try each independently from this checkout or see the [v0.1.0-alpha.1 pre-release notes](docs/V0.1_ALPHA_RELEASE.md). No stable release yet.**
+Alola brings the paper and ink of woodblock prints to [kitty](docs/TERMINAL.md#try-kitty), [Ghostty](docs/TERMINAL.md#try-ghostty), [Alacritty](docs/TERMINAL.md#try-alacritty), [WezTerm](docs/TERMINAL.md#try-wezterm), [Zellij](docs/TERMINAL.md#try-zellij), [Neovim](#try-it-in-neovim) and [Pi Coding Agent](docs/PI.md#trial-and-recovery), alongside optional [tmux UI themes](docs/TERMINAL.md#try-tmux) (`ports/tmux/`, checked headlessly on tmux 3.6, awaiting physical-display review) and additional offline-validated terminal profiles for [iTerm2, Windows Terminal, foot and Konsole](docs/TERMINAL.md#additional-terminal-profiles-awaiting-host-trials) awaiting live host checks. **Design review · Try each independently from this checkout or see the [v0.1.0-alpha.1 pre-release notes](docs/V0.1_ALPHA_RELEASE.md). No stable release yet.**
 
 **Sun · Light.** The warmth is in the paper. Indigo ink sits on warm gray paper with a thin wash of apricot under the current line.
 
