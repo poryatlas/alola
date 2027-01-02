@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { paletteIndices, readPalette } from './palettes.mjs'
+import { paletteIndices, portFiles, readPalette } from './palettes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const sun = readPalette(join(root, 'palette'), 'sun')
@@ -258,6 +258,10 @@ if (!args.length) {
     files['terminal/konsole/Alola ' + name + '.colorscheme'] = konsole(name, colors)
     files['zellij/alola-' + side + '.kdl'] = zellij(side, { sun, moon }[side])
     files['pi/alola-' + side + '.json'] = piTheme(side)
+  }
+  const generated = Object.keys(files).map(p => 'ports/' + p).sort()
+  if (generated.length !== portFiles.length || generated.some((p, i) => p !== portFiles[i])) {
+    throw Error('Generated port paths do not match portFiles in scripts/palettes.mjs')
   }
   for (const [path, contents] of Object.entries(files)) {
     const output = join(root, 'ports', path)

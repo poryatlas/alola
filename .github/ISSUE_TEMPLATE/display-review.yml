@@ -1,0 +1,84 @@
+name: Display review
+description: Record real-display reading impressions, color behavior, and recovery for Sun and Moon (记录真实显示器上的 Sun 与 Moon 试读印象、色彩表现与恢复情况)
+title: "[Display review]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the [display matrix](https://github.com/poryatlas/alola/blob/main/docs/DISPLAY.md) and [roadmap](https://github.com/poryatlas/alola/blob/main/docs/ROADMAP.md). Keep measurements, reader impressions, and automated checks separate.
+        （请参考显示矩阵与路线图，将测量结果、试读印象与自动化检查分开记录。）
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: Target client (目标客户端)
+      options:
+        - Neovim
+        - kitty
+        - Ghostty
+        - Alacritty
+        - WezTerm
+        - iTerm2
+        - Windows Terminal
+        - foot
+        - Konsole
+        - Zellij
+        - Pi Coding Agent
+        - Multiple / Cross-client
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and Alola ref (版本与 Alola 版本/提交)
+      description: Client version, multiplexer version (if any), and Alola tag, commit SHA, or release archive name.
+      placeholder: "e.g. Neovim 0.13.0, kitty 0.45.0, Alola v0.1.0-alpha.1 (alola-v0.1.0-alpha.1-themes.tar.gz)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Display environment (显示环境)
+      description: OS, display/compositor, multiplexer (tmux / Zellij / none), SSH route (if any), color mode (RGB / 256 / 16 / 8), font & size, and window geometry.
+      placeholder: |
+        - OS & display:
+        - Multiplexer / SSH route:
+        - Color mode (RGB / 256 / 16 / 8):
+        - Font, weight & size:
+        - Window geometry (cells):
+    validations:
+      required: true
+
+  - type: textarea
+    id: impressions
+    attributes:
+      label: Sun & Moon reading impressions (Sun 与 Moon 试读印象)
+      description: Compare both appearances with font, zoom, and brightness fixed. Note first impressions, source of warmth (dense page vs empty split), and how you found your place after search or completion.
+      placeholder: |
+        - Sun (first focal point, warmth, return-to-code after search/completion):
+        - Moon (first focal point, warmth, return-to-code after search/completion):
+    validations:
+      required: true
+
+  - type: textarea
+    id: contrast_recovery
+    attributes:
+      label: Contrast, exceptions & recovery (对比度、已知例外与恢复情况)
+      description: Note any illegible text, dim/SGR 2 or color-loss issues, intentional exceptions, and whether restoring your prior settings returned the client cleanly.
+      placeholder: |
+        - Contrast / non-color cues (underlines, signs, seal, narrow panes):
+        - Rollback & recovery result:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Privacy & trial hygiene (隐私与试读规范确认)
+      options:
+        - label: I kept private material, local settings, credentials, and non-sanitized screenshots out of this report. (我已确认不包含隐私内容、本地配置、凭据或未脱敏截图。)
+          required: true
+        - label: I recorded my prior settings before testing and verified rollback/recovery in a disposable session. (我已在临时会话中记录原设置并验证恢复正常。)
+          required: true

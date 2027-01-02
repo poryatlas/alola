@@ -43,7 +43,7 @@ The [MIT License](../LICENSE) (`Copyright (c) 2026-2027 Pory Atlas`) covers Alol
 
 This is an unofficial fan project. Neither the MIT License nor acknowledgment of sources grants permission to reuse third-party characters, names or marks (*Pokémon* / *Fate/Grand Order*), and attribution does not imply endorsement.
 
-Standalone release archives published on GitHub Releases (`alola-<version>-themes.tar.gz`) package only the MIT-licensed runtime theme files (`colors/`, `lua/`, `palette/`, `ports/`, `LICENSE`, `SECURITY.md` and release notes) and exclude all fan-art banners and portrait studies. GitHub's automatic repository source archives mirror the full Git tree; downstream redistributors should use the standalone theme archive or omit the excluded fan-art assets.
+Standalone release archives published on GitHub Releases (`alola-<version>-themes.tar.gz`, built by [the release packager](../scripts/package-release.mjs)) package only the MIT-licensed runtime theme files (`colors/`, `lua/`, `palette/`, `ports/`, `LICENSE`, `SECURITY.md` and release notes) and exclude all fan-art banners and portrait studies. GitHub's automatic repository source archives mirror the full Git tree; downstream redistributors should use the standalone theme archive or omit the excluded fan-art assets.
 
 <details>
 <summary>Final prompt for the paired portrait study</summary>
