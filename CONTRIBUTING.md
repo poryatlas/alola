@@ -68,6 +68,19 @@ For optional offline Pi component checks with a local copy of `@earendil-works/p
 
 After changing the color data or fan artwork, run `node scripts/render-samples.mjs` from the repository root with Node.js 22 or later. It rebuilds the two overview images in `assets/sample-*.svg` and the paired scenes in `assets/neovim/`. The diagrams illustrate the [Neovim design](docs/NEOVIM.md). Keep the scenes in the same order in both READMEs, with only editing open by default. Check the diagrams side by side at 388 px each and stacked on a phone. Run `node --test scripts/*.test.mjs` to verify the checked-in images, links and contrast labels.
 
+## Build and verify the release archive
+
+To build and verify the standalone MIT-only theme archive locally for a version tag (without writing into the repository):
+
+```sh
+(
+  out=$(mktemp -d) || exit 1
+  trap 'rm -rf -- "$out"' EXIT
+  node scripts/package-release.mjs --version v0.1.0-alpha.1 --out "$out"
+  (cd "$out" && sha256sum -c SHA256SUMS.txt && tar -tzf alola-v0.1.0-alpha.1-themes.tar.gz)
+)
+```
+
 ## Submit a change
 
 Start a topic branch from `main`. Use separate worktrees for concurrent changes. Keep a change focused, review the author identity and inspect the staged diff before committing. Exclude local profiles, credentials, personal paths, build caches and temporary screenshots.

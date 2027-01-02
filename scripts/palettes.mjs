@@ -40,3 +40,40 @@ export function readNeovimPalette(dir, name) {
   const slots = paletteIndices(name)
   return Object.fromEntries(roles.map(role => [role, { rgb: colors[role], cterm: slots[role] }]))
 }
+
+export const portFiles = Object.freeze([
+  'ports/pi/alola-moon.json',
+  'ports/pi/alola-sun.json',
+  'ports/terminal/alacritty/alola-moon.toml',
+  'ports/terminal/alacritty/alola-sun.toml',
+  'ports/terminal/foot/alola-moon.ini',
+  'ports/terminal/foot/alola-sun.ini',
+  'ports/terminal/ghostty/Alola Moon',
+  'ports/terminal/ghostty/Alola Sun',
+  'ports/terminal/iterm2/Alola Moon.itermcolors',
+  'ports/terminal/iterm2/Alola Sun.itermcolors',
+  'ports/terminal/kitty/alola-moon.conf',
+  'ports/terminal/kitty/alola-sun.conf',
+  'ports/terminal/konsole/Alola Moon.colorscheme',
+  'ports/terminal/konsole/Alola Sun.colorscheme',
+  'ports/terminal/wezterm/Alola Moon.toml',
+  'ports/terminal/wezterm/Alola Sun.toml',
+  'ports/terminal/windows-terminal/alola-moon.json',
+  'ports/terminal/windows-terminal/alola-sun.json',
+  'ports/zellij/alola-moon.kdl',
+  'ports/zellij/alola-sun.kdl',
+].sort())
+
+export const runtimeFiles = Object.freeze([
+  'LICENSE',
+  'SECURITY.md',
+  'colors/alola-moon.lua',
+  'colors/alola-sun.lua',
+  'colors/alola.lua',
+  'lua/alola/init.lua',
+  'lua/alola/palette.lua',
+  'lua/alola/seal.lua',
+  'palette/moon.json',
+  'palette/sun.json',
+  ...portFiles,
+].sort())
