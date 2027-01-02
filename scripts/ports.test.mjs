@@ -19,6 +19,7 @@ const iterm2Path = side => 'ports/terminal/iterm2/Alola ' + (side === 'sun' ? 'S
 const windowsTerminalPath = side => 'ports/terminal/windows-terminal/alola-' + side + '.json'
 const footPath = side => 'ports/terminal/foot/alola-' + side + '.ini'
 const konsolePath = side => 'ports/terminal/konsole/Alola ' + (side === 'sun' ? 'Sun' : 'Moon') + '.colorscheme'
+const tmuxPath = side => 'ports/tmux/alola-' + side + '.conf'
 const zellijPath = side => 'ports/zellij/alola-' + side + '.kdl'
 const alacrittyPath = side => 'ports/terminal/alacritty/alola-' + side + '.toml'
 
@@ -36,7 +37,7 @@ test('port generation is reproducible and validates both inputs before writing',
         'ports/pi/alola-' + side + '.json', 'ports/terminal/kitty/alola-' + side + '.conf',
         ghosttyPath(side), alacrittyPath(side), weztermPath(side),
         iterm2Path(side), windowsTerminalPath(side), footPath(side), konsolePath(side),
-        zellijPath(side),
+        tmuxPath(side), zellijPath(side),
       ]) {
         assert.equal(read(file, dir), read(file))
       }
@@ -284,6 +285,62 @@ test('Konsole schemes match shared ANSI slots, opaque background and legible fai
     }
     assert.deepEqual(colors, expected)
     contrast(colors.ForegroundFaint, colors.Background)
+  }
+})
+
+test('tmux files style UI options only, match the palette and meet contrast targets', () => {
+  const forbidden = [
+    'default-terminal', 'terminal-', 'window-style', 'window-active-style',
+    'status-left', 'status-right', 'window-status-format', 'window-status-current-format', 'bind',
+  ]
+  for (const side of sides) {
+    const p = readPalette(join(root, 'palette'), side)
+    const text = read(tmuxPath(side))
+    for (const token of forbidden) {
+      assert.equal(text.includes(token), false, side + ' must not contain ' + token)
+    }
+    const expected = {
+      'status-style': `fg=${p.ink},bg=${p.panel}`,
+      'window-status-style': `fg=${p.muted},bg=${p.panel}`,
+      'window-status-current-style': `fg=${p.canvas},bg=${p.ink},bold`,
+      'window-status-activity-style': `fg=${p.accent},bg=${p.panel},bold`,
+      'window-status-bell-style': `fg=${p.remove},bg=${p.panel},bold`,
+      'pane-border-style': `fg=${p.line}`,
+      'pane-active-border-style': `fg=${p.accent},bold`,
+      'display-panes-colour': p.muted,
+      'display-panes-active-colour': p.accent,
+      'message-style': `fg=${p.ink},bg=${p.panel}`,
+      'message-command-style': `fg=${p.ink},bg=${p.row}`,
+      'mode-style': `fg=${p.canvas},bg=${p.ink}`,
+      'copy-mode-match-style': `fg=${p.ink},bg=${p.hit},underscore`,
+      'copy-mode-current-match-style': `fg=${p.canvas},bg=${p.accent},bold,underscore`,
+      'menu-style': `fg=${p.ink},bg=${p.panel}`,
+      'menu-border-style': `fg=${p.muted},bg=${p.panel}`,
+      'menu-selected-style': `fg=${p.canvas},bg=${p.ink},bold`,
+      'clock-mode-colour': p.accent,
+    }
+    const parsed = {}
+    const lines = text.trimEnd().split('\n')
+    for (const line of lines) {
+      const match = /^set -g ([a-z-]+) "([^"]+)"$/.exec(line)
+      assert.ok(match, line)
+      const [, option, value] = match
+      assert.ok(Object.hasOwn(expected, option) && !Object.hasOwn(parsed, option), line)
+      parsed[option] = value
+    }
+    assert.deepEqual(parsed, expected)
+    // Body / current-tab / selection / match / menu / message >= 7:1
+    contrast(p.ink, p.panel, 7)
+    contrast(p.canvas, p.ink, 7)
+    contrast(p.ink, p.row, 7)
+    contrast(p.ink, p.hit, 7)
+    // Muted / accent / remove / current-match / menu-border >= 4.5:1 on actual fills
+    contrast(p.muted, p.panel)
+    contrast(p.accent, p.panel)
+    contrast(p.remove, p.panel)
+    contrast(p.canvas, p.accent)
+    contrast(p.muted, p.canvas)
+    contrast(p.accent, p.canvas)
   }
 })
 

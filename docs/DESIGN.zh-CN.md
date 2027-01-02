@@ -92,6 +92,7 @@
 | 目标 | 产物与外观选择 | 映射示例 |
 | --- | --- | --- |
 | [终端](TERMINAL.zh-CN.md) | kitty、Ghostty、Alacritty 和 WezTerm（已完成 Linux 实测）以及 iTerm2、Windows Terminal、foot 和 Konsole（已离线校验，待实机验证）的[日月配色文件](../ports/terminal/)共用一张 ANSI 表。先在新实例试固定外观。 | 将 `fn` 映射到 ANSI 蓝。应用也可直接指定 RGB。 |
+| [tmux](TERMINAL.zh-CN.md#试用-tmux) · 可选复用器界面 | 两份 [`.conf` 文件](../ports/tmux/)仅设置状态栏、边框、复制模式命中、消息和菜单样式（已通过 tmux 3.6 无界面检查，待实体显示器复核）。保留快捷键、`TERM`、格式串且不弱化失焦窗格。 | 将 `ink / panel` 映射到 `status-style`，将粗体 `accent` 映射到 `pane-active-border-style`。 |
 | [Zellij](TERMINAL.zh-CN.md#试用-zellij) · 可选复用器界面 | 两份 [KDL 文件](../ports/zellij/)可固定选用或配对。当前标签互换纸墨，窗格内容沿用外层终端色表。 | 将 `fn` 映射到聚焦边框。 |
 | Neovim | `colors/` 和 `lua/alola/` 位于仓库根目录，供 Neovim [直接加载](https://neovim.io/doc/user/syntax/#%3Acolorscheme)。`alola` 加载时读取 [`background`](https://neovim.io/doc/user/options/#%27background%27)，`light` 选 Sun，`dark` 选 Moon。另提供固定外观 `alola-sun` 和 `alola-moon`。 | 将 `fn` 映射到 `Function`。 |
 | [Pi Coding Agent](PI.zh-CN.md) · Pi 1.12 | `ports/pi/` 中有两份 [JSON 主题](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/themes.md)。可固定选用其中一套，也可按先浅后深的顺序配对为 `alola-sun/alola-moon`。终端无法可靠通知外观变化时，改用固定外观。 | 对 [Pi 能识别的标记](PI.zh-CN.md#pi-内部的代码高亮)，将 `fn` 映射到 `syntaxFunction`。 |

@@ -4,7 +4,7 @@
 
 [Neovim 指南](NEOVIM.zh-CN.md) · [配色说明](PALETTE.zh-CN.md) · [路线图](ROADMAP.zh-CN.md)
 
-**可本地试用。** 为 [kitty](#试用-kitty)、[Ghostty](#试用-ghostty)、[Alacritty](#试用-alacritty) 或 [WezTerm](#试用-wezterm) 选用 Sun 或 Moon（已在 Linux Xvfb 实测）。另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](#其余已生成待实机验证的终端配色)。[Zellij 界面](#试用-zellij)、[Neovim 插件](NEOVIM.zh-CN.md)和 [Pi 主题](PI.zh-CN.md)均可独立使用。GNOME Terminal、xterm、Terminal.app 与内嵌终端改动仍是提案。
+**可本地试用。** 为 [kitty](#试用-kitty)、[Ghostty](#试用-ghostty)、[Alacritty](#试用-alacritty) 或 [WezTerm](#试用-wezterm) 选用 Sun 或 Moon（已在 Linux Xvfb 实测）。另提供已通过离线校验、待实机验证的 [iTerm2、Windows Terminal、foot 和 Konsole 配色](#其余已生成待实机验证的终端配色)。可选的 [tmux](#试用-tmux) 与 [Zellij](#试用-zellij) 界面、[Neovim 插件](NEOVIM.zh-CN.md)（含默认关闭的 [`g:alola_terminal`](#附项--neovim-内嵌终端实验) 实验）和 [Pi 主题](PI.zh-CN.md)均可独立使用。GNOME Terminal、xterm、Terminal.app、shell 提示符和各 CLI 主题仍是提案。
 
 在[单窗编辑试样](../README.zh-CN.md)旁打开 shell，保持字号相同。Sun 让米灰纸面延伸到分屏另一侧。Moon 的命令和输出正文沿用暖象牙白，路径用蓝色，时间戳再淡一些。成片的蓝色路径和时间戳会让整页偏冷。给小字选择 ANSI 色槽前，先看[真彩、256 色和 ANSI 的显示实测](DISPLAY.zh-CN.md)。
 
@@ -74,6 +74,23 @@ wezterm --config-file "$config" start --always-new-process --cwd "$PWD" -- sh
 - 单独测 tmux 时，在未进入 tmux 的新试用窗口运行 `tmux -L "alola-$$" -f /dev/null new-session`，在里面运行[色条](DISPLAY.zh-CN.md#验证矩阵)，最后退出测试 shell。
 - 使用持久配置前，先记录原主题、导入项及自动规则，避免覆盖同名文件。先恢复这些设置，再仅移除本次新增的文件。重新打开窗口，与未改动的窗口核对。避免全局重载、发送调色转义序列或改动共享服务。
 
+## 试用 tmux
+
+可选的 [Sun](../ports/tmux/alola-sun.conf) 和 [Moon](../ports/tmux/alola-moon.conf) 文件只为 tmux 界面元素上色：状态栏（`ink / panel`）、活动窗口（粗体 `canvas / ink`）、活动／响铃提示、窗格边框（`line` 与粗体 `accent`）、窗格编号、消息栏、复制模式选区与搜索命中、菜单及计时器。文件**不**写入任何快捷键、**不**覆盖 `default-terminal` 或 `terminal-*`、**不**修改 `status-left`/`status-right`/`window-status-format` 文本，也**不**设置 `window-style`/`window-active-style`，因此窗格内容沿用外层终端色表，失焦代码不会被压暗。
+
+在日常 tmux 之外，用隔离服务试用两套外观：
+
+```sh
+sock="alola-$$"
+tmux -L "$sock" -f /dev/null new-session -d
+tmux -L "$sock" source-file "$PWD/ports/tmux/alola-sun.conf"
+tmux -L "$sock" attach
+```
+
+在试用会话内（子 shell 会继承 `$TMUX`），运行 `tmux source-file "$PWD/ports/tmux/alola-moon.conf"` 切到 Moon，再运行 `tmux source-file "$PWD/ports/tmux/alola-sun.conf"` 切回 Sun。运行 `sh scripts/terminal-cells.sh`，分窗并进入复制模式（`Ctrl+b [`）搜索，核对 `mode-style`、`copy-mode-match-style` 和 `copy-mode-current-match-style`。退出会话内的各 shell（或在外层 shell 中执行 `tmux -L "$sock" kill-server`）即可清理。若要长期使用，先记录当前的 `tmux show-options -g` 与 `tmux show-options -gw` 选项值，再在 `tmux.conf` 中加入 `source-file /path/to/alola-sun.conf`（或 `alola-moon.conf`）。仅移除该 `source-file` 行并重载 `tmux.conf` 时，若 `tmux.conf` 未显式覆盖这些选项，它们仍会留在运行中的服务里；要干净恢复原样式，请移除该行后用 `tmux set -gu` / `tmux set -gwu` 取消 Alola 写入的选项（或按之前记录的 `show-options -g` / `show-options -gw` 值还原），或者重启 tmux 服务。
+
+**无界面检查。** 在隔离的 tmux 3.6（`-f /dev/null`）中依次 `source-file` 加载 `alola-sun.conf` 与 `alola-moon.conf`，18 项界面选项全部生效（通过 `show-options -g` 与 `show-options -gw` 核对），`window-style`、`window-active-style`、`status-left` 与 `status-right` 保持默认。实体显示器视觉复核仍待进行。
+
 ## 试用 Zellij
 
 可选的 [Sun](../ports/zellij/alola-sun.kdl) 和 [Moon](../ports/zellij/alola-moon.kdl) 文件为复用器界面上色。当前标签互换纸墨，聚焦边框用蓝色，窗格模式用强调色，退出提示保留状态码。窗格底色与 ANSI 色槽仍由外层模拟器提供。文件省略了仅用于独立宿主 `zellij terminal` 的 [`terminal_colors`](https://zellij.dev/documentation/themes.html)。
@@ -100,12 +117,12 @@ trial=$(mktemp -d) && (
 
 ## 谁给文字上色
 
-从命令失败时的退出码，一路追到屏幕上的单元格。每一层都可以单独测试或撤销。已有 Zellij 可选配色，shell、tmux 和各 CLI 的配置仍是提案。
+从命令失败时的退出码，一路追到屏幕上的单元格。每一层都可以单独测试或撤销。Alola 已提供可选的 [tmux](#试用-tmux) 与 [Zellij](#试用-zellij) 界面主题，shell 和各 CLI 的配置仍是提案。
 
 | 层次 | 可调或需观察的内容 | 边界 |
 | --- | --- | --- |
 | 终端模拟器 | 默认前景和背景、光标、鼠标选区及 0–15 号色槽。检查粗体、暗色、最低对比度和不透明度。 | 模拟器接收单元格和控制序列，无法识别路径、退出成功或语法标记。改动 ANSI 蓝后，直接指定 RGB 的路径可能仍是原来的蓝。 |
-| [tmux](https://man7.org/linux/man-pages/man1/tmux.1.html) | 状态栏、活动窗格边框、复制模式选区和窗格样式。逐客户端核对内层 `TERM` 与[外层 RGB 能力](https://github.com/tmux/tmux/wiki/FAQ#how-do-i-use-rgb-colour)。 | 状态栏主题修复不了错误的能力声明。窗格捕获和最终屏幕分开检查。 |
+| [tmux](https://man7.org/linux/man-pages/man1/tmux.1.html) | [试用日月两版界面](#试用-tmux)。状态栏、活动窗格边框、复制模式选区、消息与菜单。逐客户端核对内层 `TERM` 与[外层 RGB 能力](https://github.com/tmux/tmux/wiki/FAQ#how-do-i-use-rgb-colour)。 | 状态栏主题修复不了错误的能力声明。窗格捕获和最终屏幕分开检查。 |
 | [Zellij](https://zellij.dev/documentation/themes.html) | [试用日月两版界面](#试用-zellij)，检查边框、模式标签、标签条和命令退出提示。 | 界面和窗格内容分开测。插件可能自行绘字。另查窗格中的 Pi 能否收到明暗通知。 |
 | Shell 和提示符 | [Bash](https://man7.org/linux/man-pages/man1/bash.1.html) 提示符用 `\[`、`\]` 包住非打印序列。[Starship](https://starship.rs/config/) 有色表和模块样式。试用 4 号色写短路径，输入用默认色，失败状态以 1 号色写明。 | 提示符只控制自己的分段。输入前复位。检查长路径、中文、折行和历史命令编辑。保留启动文件。 |
 | 目录和查找 | 对照 [GNU ls](https://man7.org/linux/man-pages/man1/ls.1.html) 的 `--color=auto` 和纯文本输出。用 [ripgrep](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md) 的 `--colors` 试路径、行号与命中。在 [fzf](https://github.com/junegunn/fzf/blob/master/man/man1/fzf.1) 里对照当前行、匹配字母、指针和多选标记。 | 保留行号和标记。终端输出和管道输出分开测，避免强制向管道写入转义序列。 |
@@ -220,16 +237,22 @@ ANSI 前景和背景共 256 种有序组合，含同槽的 1.00。达到 4.5 的
 
 - **宿主终端模拟器。** 记下原来的配色和自动规则。可固定选一套，也可在宿主支持时由它跟随系统。先恢复原设置，再移除配色。以 [WezTerm 格式](https://wezterm.org/config/appearance.html)为例，分别对应 `foreground/background`、`cursor_fg/cursor_bg/cursor_border`、`selection_fg/selection_bg` 和 `ansi/brights`。每个宿主都需主动选用。
 - **编辑器。** `alola` 在加载时读取 [`background`](https://neovim.io/doc/user/options/#%27background%27)，固定的 `alola-sun` 和 `alola-moon` 忽略它。允许两端有意不同。不回写宿主、不发送调色指令、不强制开启真彩色、不另设外观监听。退出时选回原主题。
-- **复用器。** 先核对外层能力，再检查窗格内的终端类型。状态栏、边框和失焦窗格独立取色。默认保留用户设置。后续 tmux 提案考虑状态栏用 `ink / panel`、活动窗格标题用粗体 `accent`、分隔线用 `line`。用窗格编号标明焦点，保留失焦代码的原文字色。
+- **复用器。** 先核对外层能力，再检查窗格内的终端类型。状态栏、边框和失焦窗格独立取色。默认保留用户设置。[tmux](#试用-tmux)（`ports/tmux/alola-{sun,moon}.conf`）和 [Zellij](#试用-zellij)（`ports/zellij/alola-{sun,moon}.kdl`）界面文件均让窗格内容沿用外层终端色表，不压暗失焦代码。
 
 ## 附项 · Neovim 内嵌终端实验
 
-- **新建 `:terminal`。** 默认不接管。用户主动开启且支持 RGB 时，拟在 [`TermOpen`](https://neovim.io/doc/user/terminal/#terminal-colors) 按编辑器实际外观为当前缓冲区设置 16 色。若已有任何局部或全局色槽，整套跳过。此前已开的缓冲区保持原样。[Neovim 实现](https://github.com/neovim/neovim/blob/v0.13.0/src/nvim/terminal.c#L618-L660)先取局部值，再取全局值。`Normal`、`TermCursor` 和 Visual 选区由编辑器单独控制。
-- **运行中的 shell。** 日月互切后，保留它创建时的 `ink / canvas` 和色槽。两张底色的对比度为 9.37∶1，夹在中间的同一前景在较差一侧最多达到 √9.37 ≈ 3.06。需要新颜色时另开会话，保留现有进程，不重放命令。
+**已提供可选实现（`vim.g.alola_terminal = true` 或 `1`，默认关闭）。** 在加载 Alola 前开启：
 
-对已选择适配的缓冲区，只在窗口局部的 [`winhighlight`](https://neovim.io/doc/user/options/#%27winhighlight%27) 中追加 `Normal` 和 `NormalNC`，保留已有状态栏映射。已有冲突映射或高亮命名空间时跳过。每次显示和主题重载时逐窗复核，光标与选区单独测试。窗口更换缓冲区时只撤销仍由我们持有且未被修改的映射。关闭适配或换走 Alola 时也要清理，停止处理新会话。退出后，仍在运行的终端可能发生色槽与背景冲突。保留进程，并说明如何另开会话。
+```lua
+vim.g.alola_terminal = true
+vim.cmd.colorscheme("alola")
+```
 
-[Azalea 1f80ebc](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/core/terminal.lua#L13-L44) 在打开终端后才写入标记，适配应按缓冲区身份识别。测试打开 → 隐藏 → 切换外观 → 重显 → 输入 → 退出 → 再开。还要测试同一缓冲区的第二个窗口，并确认编辑窗口没有继承旧底色。
+- **新建 `:terminal`。** 默认不接管。在 Alola（`alola`、`alola-sun` 或 `alola-moon`）下主动开启且 `termguicolors` 为真时，[`lua/alola/terminal.lua`](../lua/alola/terminal.lua) 会在 [`TermOpen`](https://neovim.io/doc/user/terminal/#terminal-colors) 按编辑器实际外观（`alola-sun` → Sun、`alola-moon` → Moon、`alola` → `background`）从 [`lua/alola/terminal_palette.lua`](../lua/alola/terminal_palette.lua) 写入缓冲区局部的 `b:terminal_color_0..15`。若**任意**局部（`b:terminal_color_0..15`）或全局（`g:terminal_color_0..15`）色槽已配置，则整套跳过并保持 `winhighlight` 原样。开启前已打开的缓冲区不会被追溯接管。[Neovim 实现](https://github.com/neovim/neovim/blob/v0.13.0/src/nvim/terminal.c#L618-L660)先取局部值，再取全局值。`Normal`、`TermCursor` 和 Visual 选区由编辑器单独控制。
+- **运行中的 shell。** [`lua/alola/init.lua`](../lua/alola/init.lua) 静态定义 `AlolaTerminalSun` 与 `AlolaTerminalMoon` 高亮组，使已接管的终端在 Sun ↔ Moon `:highlight clear` 重载后仍保留创建时的 `ink / canvas` 和色槽。两张底色对比度为 9.37∶1，夹在中间的同一前景在较差一侧最多只有 √9.37 ≈ 3.06。需要新外观的配色时另开会话，Alola 绝不终止或重放进程。
+- **窗口隔离与恢复。** 对显示已接管缓冲区的窗口，Alola 仅在窗口局部 [`winhighlight`](https://neovim.io/doc/user/options/#%27winhighlight%27) 追加 `Normal:AlolaTerminal<Side>,NormalNC:AlolaTerminal<Side>`，保留已有映射（如 Azalea 的 `StatusLine*`）。遇到自定义窗口高亮命名空间（经 `nvim_win_set_hl_ns` 设置，区别于 Neovim 内部的 `winhighlight` 命名空间）或已有非 Alola 的 `Normal`/`NormalNC` 映射（不区分大小写）时跳过；从终端分屏打开普通编辑缓冲区时立即剥离继承的底色；切换缓冲区时只移除仍由 Alola 持有且未被用户覆盖的条目。关闭或恢复时，设 `vim.g.alola_terminal = false` 并重载 Alola，或切换到其他主题：Alola 会移除自身未改动的 `winhighlight` 项、保留用户覆盖与正在运行的 PTY 进程，并清空 `AlolaTerminal` 自动命令组。
+
+[Azalea 1f80ebc](https://github.com/poryatlas/azalea.nvim/blob/1f80ebcd6a08d7d291711929c9502b2453bbfafe/lua/azalea/core/terminal.lua#L13-L44) 在打开终端后才写入标记，因此 `terminal.lua` 直接跟踪缓冲区身份。在 Neovim 0.12.0、0.12.7 和 0.13.0 上的无界面生命周期测试（`scripts/test-neovim.lua`）已验证默认关闭、历史缓冲区不追溯、非 RGB 与已有色槽跳过、打开 → 隐藏 → 切换 → 重显 → 真实 `sh` 输入 → 分屏防继承 → 自定义命名空间／冲突跳过 → 退出 → 重开、主题切换失败保活以及退出清理；实体显示器与真实 Azalea 会话复核仍待进行。
 
 ## 证据和下一步
 
@@ -244,4 +267,5 @@ ANSI 前景和背景共 256 种有序组合，含同槽的 1.00。达到 4.5 的
 - **明暗与字体。** 用模拟的 Linux 桌面门户通知让同一 WezTerm 窗口按 Sun → Moon → Sun 切换。主背景与 16 个色槽均重绘，同一个 `cat` 进程继续接收输入。用 JetBrains Mono 并显式指定 Noto Sans Mono CJK SC 回退字体时，独立对照窗口像素完全一致。未指定回退字体时，有一次重新聚焦后汉字变成方框，需单独核对字形覆盖。
 - **回环 OpenSSH 与多客户端冲突。** 用 kitty 0.45.0 的 Alola 日月配色经隔离的本机 OpenSSH（`AcceptEnv LANG LC_*`）运行 `sh scripts/terminal-cells.sh`，全部 16 个 ANSI 色槽、256 色索引（24／117）和直接 RGB 探针均保留。经 SSH 进入 Neovim、Pi、tmux 和 Zellij，以及明暗客户端同时连接的结果见[显示检查](DISPLAY.zh-CN.md#验证矩阵)。
 - **第二／三批离线校验。** `foot 1.25.0 --check-config` 通过了两份 foot 配置的直接加载与 `include=` 加载。Python `plistlib` 解析通过了两份 iTerm2 `.itermcolors`；微软官方 `profiles.schema.json`（`SchemeList.items`）校验通过了两份 Windows Terminal JSON；Python `configparser` 与对比度测试校验通过了两份 Konsole `.colorscheme`（含 `ForegroundFaint` = `muted`，Sun 5.29∶1／Moon 6.30∶1）。macOS、Windows、Wayland 与 KDE 实机渲染仍待测。
-- **待测。** 真实桌面的明暗切换、iTerm2（macOS）、Windows Terminal（PowerShell／WSL）、foot（Wayland）、Konsole（KDE）实机渲染、跨主机 SSH、用户对比度调整、仅有索引色的 Zellij、`zellij terminal` 与实体显示器。已有[编辑器实测](DISPLAY.zh-CN.md)另列。
+- **无界面 tmux 界面主题与可选 Neovim `:terminal`。** 隔离的 tmux 3.6 顺利载入 `ports/tmux/alola-sun.conf` 与 `ports/tmux/alola-moon.conf` 并切换全部 18 项界面选项，未改动 `window-style`、`window-active-style` 或状态栏格式。`scripts/test-neovim.lua` 在 Neovim 0.12.0、0.12.7 和 0.13.0 上用真实 `sh` PTY 跑通了可选 `g:alola_terminal` 生命周期测试。两者均不能替代实体显示器或真实 Azalea 会话的视觉检查。
+- **待测。** 真实桌面的明暗切换、iTerm2（macOS）、Windows Terminal（PowerShell／WSL）、foot（Wayland）、Konsole（KDE）实机渲染、实体显示器上的 tmux 界面主题与 `g:alola_terminal`（含真实 Azalea 会话）、跨主机 SSH、用户对比度调整、仅有索引色的 Zellij、`zellij terminal`、16／8 色回退与实体显示器。已有[编辑器实测](DISPLAY.zh-CN.md)另列。

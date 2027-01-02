@@ -9,7 +9,7 @@ import { contrastRatio } from './contrast.mjs'
 import { readPalette, readNeovimPalette, roles } from './palettes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const output = 'lua/alola/palette.lua'
+const outputs = ['lua/alola/palette.lua', 'lua/alola/terminal_palette.lua']
 
 test('both palette guides and display tables match the runtime inputs', () => {
   const palettes = ['sun', 'moon'].map(side => readNeovimPalette(join(root, 'palette'), side))
@@ -35,11 +35,14 @@ test('Neovim generation is reproducible and rejects partial or invalid updates',
     cpSync(join(root, path), join(dir, path), { recursive: true })
   }
   const run = () => spawnSync(process.execPath, ['scripts/generate-neovim.mjs'], { cwd: dir, encoding: 'utf8' })
-  const generated = () => readFileSync(join(dir, output), 'utf8')
+  const verify = () => {
+    for (const file of outputs) {
+      assert.equal(readFileSync(join(dir, file), 'utf8'), readFileSync(join(root, file), 'utf8'), file)
+    }
+  }
   const first = run()
   assert.equal(first.status, 0, first.stderr)
-  const source = readFileSync(join(root, output), 'utf8')
-  assert.equal(generated(), source)
+  verify()
   const palette = join(dir, 'palette')
   const sun = readPalette(palette, 'sun')
   const moon = readPalette(palette, 'moon')
@@ -47,7 +50,29 @@ test('Neovim generation is reproducible and rejects partial or invalid updates',
   for (const bad of [{ ink: undefined }, { seal: undefined }, { row: 'red' }, { other: '#112233' }]) {
     writeFileSync(join(palette, 'moon.json'), JSON.stringify({ ...moon, ...bad }))
     assert.match(run().stderr, /moon: (Missing or invalid|Unexpected) role/)
-    assert.equal(generated(), source)
+    verify()
+  }
+})
+
+test('Neovim terminal palette matches the shared kitty ANSI slots 0-15', () => {
+  const source = readFileSync(join(root, 'lua/alola/terminal_palette.lua'), 'utf8')
+  for (const side of ['sun', 'moon']) {
+    const block = new RegExp(`  ${side} = \\{\\n([\\s\\S]*?)\\n  \\},`).exec(source)
+    assert.ok(block, side)
+    const slots = {}
+    for (const line of block[1].split('\n')) {
+      const match = /^    \[(\d+)\] = "(#[\dA-F]{6})",$/i.exec(line)
+      assert.ok(match, line)
+      slots[Number(match[1])] = match[2]
+    }
+    assert.equal(Object.keys(slots).length, 16)
+    const kitty = Object.fromEntries(
+      readFileSync(join(root, 'ports/terminal/kitty/alola-' + side + '.conf'), 'utf8')
+        .trimEnd().split('\n').map(line => line.split(' ')),
+    )
+    for (let i = 0; i < 16; i++) {
+      assert.equal(slots[i], kitty['color' + i], side + ' slot ' + i)
+    }
   }
 })
 

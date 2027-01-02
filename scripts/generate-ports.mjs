@@ -1,29 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { paletteIndices, portFiles, readPalette } from './palettes.mjs'
+import { paletteIndices, portFiles, readPalette, terminalColors } from './palettes.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const sun = readPalette(join(root, 'palette'), 'sun')
 const moon = readPalette(join(root, 'palette'), 'moon')
-
-function brighten(hex, amount) {
-  return hex.replace(/[0-9a-f]{2}/gi, channel => {
-    const c = parseInt(channel, 16)
-    return Math.round(c + (255 - c) * amount).toString(16).padStart(2, '0').toUpperCase()
-  })
-}
-
-function terminalColors(p, amount) {
-  // Explicit black and white keep their polarity across appearances. See docs/TERMINAL.md.
-  const hues = [p.remove, p.add, p.number, p.fn, p.keyword, p.str]
-  return {
-    foreground: p.ink, background: p.canvas,
-    cursor: p.accent, cursorText: p.canvas,
-    selectionText: p.canvas, selection: p.ink,
-    slots: [sun.ink, ...hues, moon.ink, p.muted, ...hues.map(c => brighten(c, amount)), '#FFFFFF'],
-  }
-}
 
 function kitty(c) {
   return [
@@ -169,6 +151,30 @@ function konsole(name, c) {
   return sections.join('\n\n') + '\n'
 }
 
+// Multiplexer UI only. Leave keybindings, TERM/overrides, format strings and pane dimming alone.
+function tmux(p) {
+  return [
+    `set -g status-style "fg=${p.ink},bg=${p.panel}"`,
+    `set -g window-status-style "fg=${p.muted},bg=${p.panel}"`,
+    `set -g window-status-current-style "fg=${p.canvas},bg=${p.ink},bold"`,
+    `set -g window-status-activity-style "fg=${p.accent},bg=${p.panel},bold"`,
+    `set -g window-status-bell-style "fg=${p.remove},bg=${p.panel},bold"`,
+    `set -g pane-border-style "fg=${p.line}"`,
+    `set -g pane-active-border-style "fg=${p.accent},bold"`,
+    `set -g display-panes-colour "${p.muted}"`,
+    `set -g display-panes-active-colour "${p.accent}"`,
+    `set -g message-style "fg=${p.ink},bg=${p.panel}"`,
+    `set -g message-command-style "fg=${p.ink},bg=${p.row}"`,
+    `set -g mode-style "fg=${p.canvas},bg=${p.ink}"`,
+    `set -g copy-mode-match-style "fg=${p.ink},bg=${p.hit},underscore"`,
+    `set -g copy-mode-current-match-style "fg=${p.canvas},bg=${p.accent},bold,underscore"`,
+    `set -g menu-style "fg=${p.ink},bg=${p.panel}"`,
+    `set -g menu-border-style "fg=${p.muted},bg=${p.panel}"`,
+    `set -g menu-selected-style "fg=${p.canvas},bg=${p.ink},bold"`,
+    `set -g clock-mode-colour "${p.accent}"`,
+  ].join('\n') + '\n'
+}
+
 // Multiplexer UI only. The outer terminal keeps the pane's ANSI slots.
 function zellij(side, p) {
   const normal = ['ink', 'canvas']
@@ -246,8 +252,9 @@ const args = process.argv.slice(2)
 if (!args.length) {
   // Resolve all inputs before touching any distributed files.
   const files = {}
-  for (const [name, colors] of [['Sun', terminalColors(sun, 0.06)], ['Moon', terminalColors(moon, 0.22)]]) {
-    const side = name.toLowerCase()
+  for (const [name, side] of [['Sun', 'sun'], ['Moon', 'moon']]) {
+    const colors = terminalColors(sun, moon, side)
+    const palette = { sun, moon }[side]
     files['terminal/kitty/alola-' + side + '.conf'] = kitty(colors)
     files['terminal/ghostty/Alola ' + name] = ghostty(colors)
     files['terminal/alacritty/alola-' + side + '.toml'] = alacritty(colors)
@@ -256,7 +263,8 @@ if (!args.length) {
     files['terminal/windows-terminal/alola-' + side + '.json'] = windowsTerminal(name, colors)
     files['terminal/foot/alola-' + side + '.ini'] = foot(colors)
     files['terminal/konsole/Alola ' + name + '.colorscheme'] = konsole(name, colors)
-    files['zellij/alola-' + side + '.kdl'] = zellij(side, { sun, moon }[side])
+    files['tmux/alola-' + side + '.conf'] = tmux(palette)
+    files['zellij/alola-' + side + '.kdl'] = zellij(side, palette)
     files['pi/alola-' + side + '.json'] = piTheme(side)
   }
   const generated = Object.keys(files).map(p => 'ports/' + p).sort()

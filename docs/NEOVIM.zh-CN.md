@@ -35,6 +35,8 @@ vim.cmd.colorscheme("alola")
 
 将 `vim.g.alola_seal` 设为 `false` 并重载主题，或直接切换到其他主题。只有状态栏仍是 Alola 写入的格式时，才恢复原生格式。使用自己的状态栏时，可以单独引用 `AlolaFilename` 和 `AlolaSeal` 两个高亮组。
 
+针对 Neovim 内嵌 `:terminal`，Alola 另提供默认关闭的可选实验（`vim.g.alola_terminal = true` 或 `1`）：仅在真彩模式下为新建终端写入缓冲区局部的 0–15 号 ANSI 色槽，并在日月切换时保持该会话创建时的 `ink / canvas` 底色。详见 [Neovim 内嵌终端实验](TERMINAL.zh-CN.md#附项--neovim-内嵌终端实验)。
+
 ## 编辑时看到什么
 
 以下按**前景 / 背景**列出，沿用现有的 [20 个颜色角色](PALETTE.zh-CN.md)。
@@ -149,9 +151,9 @@ Alola 可独立加载。插件、`termguicolors`、`cursorline`、`hlsearch`、`
 
 ## 实现与检查
 
-[生成器](../scripts/generate-neovim.mjs)先校验两份 JSON 色表，再写出包含真彩色和 [256 色索引](DISPLAY.zh-CN.md)的 [Lua 模块](../lua/alola/palette.lua)。三个入口共用一个[加载器](../lua/alola/init.lua)。它在 `:highlight clear` 前准备好各组，先设置 `Normal`，再在命名空间 0 里定义其余属性或链接，最后写入主题名。只有启用朱印时才会监听 `ColorScheme`，并核对 `g:colors_name`。切换失败且 Alola 仍在生效时，朱印会保留。关闭朱印并重载、切换到其他主题或检测到状态栏已被替换后，监听会自行移除。
+[生成器](../scripts/generate-neovim.mjs)先校验两份 JSON 色表，再写出包含真彩色与 [256 色索引](DISPLAY.zh-CN.md)的[色表模块](../lua/alola/palette.lua)以及共享 ANSI 0–15 色槽的[终端色表模块](../lua/alola/terminal_palette.lua)。三个入口共用一个[加载器](../lua/alola/init.lua)。它在 `:highlight clear` 前校验当前色表和日月终端底色对，先设置 `Normal`，再在命名空间 0 里定义其余属性、链接和静态的 `AlolaTerminalSun`/`AlolaTerminalMoon` 高亮组，最后写入主题名，并调用可选的[朱印](../lua/alola/seal.lua)与[内嵌终端](../lua/alola/terminal.lua)模块。两项可选监听均在 `ColorScheme` 上核对 `g:colors_name`，切换失败且 Alola 仍在生效时保持原状，关闭开关重载或切换到其他主题时自行清理。
 
-- **无界面检查。** Neovim 0.12.0、0.12.7 和 0.13.0 均已通过包含新版 `@markup.*` 与 `@tag*` 链接的[切换测试](../scripts/test-neovim.lua)。覆盖自动和固定外观、每次加载只触发一次 `ColorScheme`、真彩与索引色属性、色表异常和切回 `quiet`。
+- **无界面检查。** Neovim 0.12.0、0.12.7 和 0.13.0 均已通过包含新版 `@markup.*` 与 `@tag*` 链接及可选 `g:alola_terminal` 生命周期（真实 `sh` PTY、分屏继承防护、自定义命名空间／冲突保护与恢复）的[切换测试](../scripts/test-neovim.lua)。覆盖自动和固定外观、每次加载只触发一次 `ColorScheme`、真彩与索引色属性、色表异常和切回 `quiet`。
 - **界面网格检查。** 在这三个版本里，隔离的 Azalea 会话以 `catppuccin-mocha` 启动。Devon 弹窗标题和状态消息均能显示，日月两版中的宿主链接解析正确，原主题和非真彩下的 `default` 回退均能恢复。Blink 用指定的候选项测试了 ASCII 和图形图标两种布局，单独试用时还覆盖了早于和晚于 Alola 加载的顺序。检查范围为单元格颜色，字形覆盖仍取决于字体。
 - **安装检查。** 在隔离的 Neovim 0.13.0 数据目录里，原生软件包可被发现，启动时没有主动切换主题。选用 Moon、切回 `default` 并移除软件包后，新会话已找不到 Alola。
 - **终端检查。** 参见[运行实测](DISPLAY.zh-CN.md)。请用平常的字体打开示例。若 `theme` 看起来像普通文字，可用 `:Inspect` 查看。在本次环境中，在 Lua 缓冲区执行 `:lua vim.treesitter.start()` 后，定义和调用处都能识别为函数。

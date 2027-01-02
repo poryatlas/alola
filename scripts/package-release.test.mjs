@@ -156,7 +156,7 @@ test('archive completeness and zero artwork or dev-file leak', { skip: !isPosix 
     'docs/V0.1_ALPHA_RELEASE.zh-CN.md',
   ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
 
-  assert.equal(expectedRels.length, 32)
+  assert.equal(expectedRels.length, 36)
   assert.deepEqual(rels, expectedRels)
 
   for (const rel of rels) {
@@ -567,7 +567,7 @@ test('missing required anchors and empty allowlisted directory fail and preserve
     assert.equal(readFileSync(sentinelSums, 'utf8'), 'keep-sums')
   }
 
-  for (const missingRel of ['lua/alola/seal.lua', 'colors/alola-sun.lua', 'colors/alola-moon.lua']) {
+  for (const missingRel of ['lua/alola/seal.lua', 'lua/alola/terminal.lua', 'colors/alola-sun.lua', 'colors/alola-moon.lua', 'ports/tmux/alola-sun.conf']) {
     const fixture = join(work, `missing-${missingRel.replace(/\//g, '_')}`)
     copyRepoFixture(fixture)
     rmSync(join(fixture, missingRel))

@@ -1,11 +1,20 @@
 local M = {}
 
-local function highlights(palette)
+local function validate_color(role, value)
+  assert(type(value) == "table"
+    and type(value.rgb) == "string" and value.rgb:match("^#%x%x%x%x%x%x$")
+    and type(value.cterm) == "number" and value.cterm >= 16 and value.cterm <= 255 and value.cterm % 1 == 0,
+    "Invalid Alola color: " .. role)
+end
+
+local function highlights(palette, sun, moon)
   for role, value in pairs(palette) do
-    assert(type(value.rgb) == "string" and value.rgb:match("^#%x%x%x%x%x%x$")
-      and type(value.cterm) == "number" and value.cterm >= 16 and value.cterm <= 255 and value.cterm % 1 == 0,
-      "Invalid Alola color: " .. role)
+    validate_color(role, value)
   end
+  validate_color("sun.ink", sun.ink)
+  validate_color("sun.canvas", sun.canvas)
+  validate_color("moon.ink", moon.ink)
+  validate_color("moon.canvas", moon.canvas)
 
   local function color(fg, bg, style)
     local hl = style or {}
@@ -25,6 +34,14 @@ local function highlights(palette)
   local groups = {
     Normal = color("ink", "canvas"),
     NormalNC = { link = "Normal" },
+    AlolaTerminalSun = {
+      fg = sun.ink.rgb, bg = sun.canvas.rgb,
+      ctermfg = sun.ink.cterm, ctermbg = sun.canvas.cterm,
+    },
+    AlolaTerminalMoon = {
+      fg = moon.ink.rgb, bg = moon.canvas.rgb,
+      ctermfg = moon.ink.cterm, ctermbg = moon.canvas.cterm,
+    },
     Cursor = color("canvas", "accent"),
     CursorLine = color(nil, "row"),
     CursorColumn = { link = "CursorLine" },
@@ -177,7 +194,11 @@ function M.load(name)
     side = vim.o.background == "light" and "sun" or "moon"
   end
   -- Resolve all roles before clearing the previous scheme.
-  local groups = highlights(assert(require("alola.palette")[side], "Missing Alola palette"))
+  local palettes = require("alola.palette")
+  local active = assert(palettes[side], "Missing Alola palette")
+  local sun = assert(palettes.sun, "Missing Alola sun palette")
+  local moon = assert(palettes.moon, "Missing Alola moon palette")
+  local groups = highlights(active, sun, moon)
   vim.cmd("highlight clear")
   vim.api.nvim_set_hl(0, "Normal", groups.Normal)
   groups.Normal = nil
@@ -186,6 +207,7 @@ function M.load(name)
   end
   vim.g.colors_name = name
   require("alola.seal")()
+  require("alola.terminal")()
 end
 
 return M

@@ -60,6 +60,8 @@ export const portFiles = Object.freeze([
   'ports/terminal/wezterm/Alola Sun.toml',
   'ports/terminal/windows-terminal/alola-moon.json',
   'ports/terminal/windows-terminal/alola-sun.json',
+  'ports/tmux/alola-moon.conf',
+  'ports/tmux/alola-sun.conf',
   'ports/zellij/alola-moon.kdl',
   'ports/zellij/alola-sun.kdl',
 ].sort())
@@ -73,7 +75,39 @@ export const runtimeFiles = Object.freeze([
   'lua/alola/init.lua',
   'lua/alola/palette.lua',
   'lua/alola/seal.lua',
+  'lua/alola/terminal.lua',
+  'lua/alola/terminal_palette.lua',
   'palette/moon.json',
   'palette/sun.json',
   ...portFiles,
 ].sort())
+
+function brighten(hex, amount) {
+  return hex.replace(/[0-9a-f]{2}/gi, channel => {
+    const c = parseInt(channel, 16)
+    return Math.round(c + (255 - c) * amount).toString(16).padStart(2, '0').toUpperCase()
+  })
+}
+
+export function terminalColors(sun, moon, side) {
+  if (side !== 'sun' && side !== 'moon') throw Error('Invalid palette side: ' + side)
+  const p = side === 'sun' ? sun : moon
+  const amount = side === 'sun' ? 0.06 : 0.22
+  // Explicit black and white keep their polarity across appearances. See docs/TERMINAL.md.
+  const hues = [p.remove, p.add, p.number, p.fn, p.keyword, p.str]
+  return {
+    foreground: p.ink, background: p.canvas,
+    cursor: p.accent, cursorText: p.canvas,
+    selectionText: p.canvas, selection: p.ink,
+    slots: [sun.ink, ...hues, moon.ink, p.muted, ...hues.map(c => brighten(c, amount)), '#FFFFFF'],
+  }
+}
+
+export function readTerminalColors(dir) {
+  const sun = readPalette(dir, 'sun')
+  const moon = readPalette(dir, 'moon')
+  return {
+    sun: terminalColors(sun, moon, 'sun'),
+    moon: terminalColors(sun, moon, 'moon'),
+  }
+}
